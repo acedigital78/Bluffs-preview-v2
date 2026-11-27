@@ -82,6 +82,14 @@ section[data-page=amenities] .olob .row{display:none}
 .deckv img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .staffpill{background:#e7e2d4;color:#5d655b}
+.price-t{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:10px;font-size:16px;min-width:620px}
+.price-t th,.price-t td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.price-t th:first-child,.price-t td:first-child{text-align:left;white-space:normal}
+.price-t th{font-size:15px;background:var(--green);color:var(--stone)}.price-t th span{font-weight:500;font-size:13px;color:#d0d6c7}
+.price-t tr.tot td{font-weight:800;background:#f1e3d8;color:var(--ink)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
+.terms div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.terms span{display:block;color:var(--muted);font-size:13.5px}.terms b{font:600 26px Fraunces,serif}
+.fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:90ch}
 /* pages */
 section[data-page]{display:none}
 section[data-page].on{display:block}
@@ -212,9 +220,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   <div class="band"><div class="wrap">
     <div class="kicker">Homes &amp; living options</div>
-    <h2>Three ways to make The Bluffs home.</h2>
-    <p class="lead">Every option includes everything in One Life. One Bill. Homesites are leased, so you get the land and the views without the cost of buying acreage.</p>
+    <h2>Three paths to residency.</h2>
+    <p class="lead">Your home. Your lifestyle. Your choice. Every option includes everything in One Life. One Bill.</p>
     <div class="grid g3 opts" style="margin-top:26px"></div>
+    <div class="row" style="margin-top:22px"><a class="btn ghost" href="#homesites" style="color:var(--green)">See the full pricing breakdown</a></div>
   </div></div>
 
   <div class="band dark"><div class="wrap olob" data-olob="full"></div></div>
@@ -280,8 +289,23 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- ============ HOMESITES ============ -->
 <section data-page="homesites">
-  <div class="phero"><div class="wrap"><div class="kicker">Homes &amp; homesites</div><h1>12 private homesites. Three ways to live here.</h1><p class="lead">Two homesite types, both fenced and gated, and both with everything in One Life. One Bill.</p></div></div>
-  <div class="band"><div class="wrap"><div class="grid g3 opts"></div></div></div>
+  <div class="phero"><div class="wrap"><div class="kicker">Homes &amp; homesites</div><h1>12 private homesites. Three paths to residency.</h1><p class="lead">Two homesite types, both fenced and gated, and both with everything in One Life. One Bill.</p></div></div>
+  <div class="band"><div class="wrap"><div class="kicker">Three paths to residency</div><h2>Your home. Your lifestyle. Your choice.</h2><div class="grid g3 opts" style="margin-top:22px"></div></div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="kicker">Full pricing transparency</div><h2>Monthly breakdown</h2>
+    <div class="scroll"><table class="price-t"><thead><tr><th></th><th>Option 1<br><span>Homesite Lease</span></th><th>Option 2<br><span>Home &amp; Homesite Lease</span></th><th>Option 3<br><span>Lease-to-Own</span></th></tr></thead><tbody>
+      <tr><td>Homesite lease</td><td>$1,500</td><td>$1,500</td><td>$1,500</td></tr>
+      <tr><td>Tiny home payment</td><td>Resident-owned</td><td>$500</td><td>$1,035.79</td></tr>
+      <tr><td>Utilities &amp; community amenities</td><td>Included</td><td>Included</td><td>Included</td></tr>
+      <tr class="tot"><td>Initial monthly total</td><td>$1,500</td><td>$2,000</td><td>$2,535.79</td></tr>
+      <tr><td>Home purchase down payment</td><td>None</td><td>None</td><td>$16,250</td></tr>
+      <tr><td>Homeownership</td><td>Resident-owned</td><td>Not included</td><td>After 5 years*</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:34px">Lease-to-Own purchase terms</h3>
+    <div class="terms"><div><span>Purchase price</span><b>$65,000</b></div><div><span>25% down</span><b>$16,250</b></div><div><span>Amount financed</span><b>$48,750</b></div><div><span>Annual interest</span><b>10%</b></div><div><span>Term</span><b>60 months</b></div></div>
+    <p class="fine">*Homeownership upon successful completion of purchase terms. Rates shown are initial monthly payments; home purchase payments are fixed. Option 2 is proposed. Annual lease increases, deposits and any other required or optional charges will be disclosed before signing; final terms pending.</p>
+    <p style="font:italic 20px Fraunces,serif;margin:18px 0 0">One Life. One Bill. Full transparency. No hidden costs.</p>
+  </div></div>
   <div class="band alt"><div class="wrap">
     <div class="kicker">Homesite types</div><h2>Standard and corner homesites</h2>
     <div class="grid g2" style="margin-top:20px" data-padtypes></div>
@@ -381,7 +405,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="grid g2" style="gap:0 16px"><div class="f"><label for="tn">Full name</label><input id="tn" required autocomplete="name"></div><div class="f"><label for="tp">Phone</label><input id="tp" type="tel" autocomplete="tel"></div></div>
       <div class="f"><label for="te">Email</label><input id="te" type="email" required autocomplete="email"></div>
       <div class="grid g2" style="gap:0 16px">
-        <div class="f"><label for="to">Living option</label><select id="to"><option>Homesite Lease</option><option>Homesite and Tiny Home Lease</option><option>Lease to Own</option><option>Not sure yet</option></select></div>
+        <div class="f"><label for="to">Living option</label><select id="to"><option>Homesite Lease</option><option>Home &amp; Homesite Lease</option><option>Lease-to-Own</option><option>Not sure yet</option></select></div>
         <div class="f"><label for="tl">Homesite</label><select id="tl"><option>Any homesite</option></select></div>
       </div>
       <div class="f"><label for="td">Preferred tour date</label><input id="td" type="date"></div>
@@ -429,30 +453,25 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <p style="margin:30px 0 0;font-size:13.5px;color:#9aa293">© 2026 The Bluffs at New Era · Linden, Tennessee</p>
 </div></footer>
 
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v3)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v4)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v3: what changed</h3>
-  <p style="font-size:15px;color:var(--muted)">Jake, this version adds your logo, drone video, pad designs and the names from your whiteboard map. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
+  <h3 style="margin-top:6px">Preview v4: what changed</h3>
+  <p style="font-size:15px;color:var(--muted)">Jake, this version adds your Three Paths to Residency sheet. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
   <ol style="font-size:15px">
-    <li>New Bluffs logo in the header and footer.</li>
-    <li>Your drone video now plays across the top of the home page.</li>
-    <li>Homes &amp; Homesites now shows the <b>Standard Private Pad</b> (homesites 2–5 and 8–12) and <b>Corner / Premium Pad</b> (6 and 7) with your illustrations and features, plus the community layout.</li>
-    <li>The site map uses your whiteboard names: Mama's Shady Lane, Smoosh Pass, Fonz's Trail, Harry's Hallway, Bubba's Outlook, Garden &amp; Coops, Common Area Pole Barn, Apiary, Helipad, Gazebo, Community Board, Office &amp; Yoga, Trash Enclosure and Future Animal Sanctuary.</li>
-    <li>The amenities list now includes every amenity from your deck, one per bullet.</li>
-    <li>The Life Flight section uses your deck's wording and fine print.</li>
-    <li>The Deck page now pages through your presentation.</li>
-    <li>Earlier fixes are all still in place: no age restriction, no conservation information, $1,500 Homesite Lease, Lease to Own, and Info@bluffsnewera.com.</li>
+    <li>The three options now use your names and prices: <b>Homesite Lease $1,500</b>, <b>Home &amp; Homesite Lease $2,000</b> and <b>Lease-to-Own $2,535.79</b>.</li>
+    <li>Homes &amp; Homesites now has the <b>full pricing breakdown</b> table, the <b>Lease-to-Own purchase terms</b> ($65,000, $16,250 down, 10%, 60 months) and your fine print.</li>
+    <li>One Life. One Bill. now matches your "Included with every residency" list, with septic cleaning and pump-outs added and each item as its own bullet.</li>
+    <li>Corner pads now show $1,500 too, since the Homesite Lease covers any homesite.</li>
+    <li>New FAQs: how Lease-to-Own works, and whether there are hidden costs.</li>
+    <li>The logo, drone video, pad designs, site map names and deck from v3 are all still in place.</li>
   </ol>
-  <h3>Please confirm</h3>
+  <h3>Still to confirm</h3>
   <ol style="font-size:15px">
-    <li><b>Homesite sizes:</b> the deck says 6,000 sq. ft. lots, but the pad drawings say 5,100 sq. ft. for standard and 6,000 for corner. The site now says "5,100–6,000 sq. ft." Is that right?</li>
-    <li><b>Homes count:</b> the deck says 11 homes, your layout shows 11 resident homesites plus a staff home in spot 1, and you asked for "12 home sites." Is homesite 1 for staff?</li>
-    <li>What's the monthly price for the corner / premium pads (6 and 7)?</li>
-    <li>What does the Homesite and Tiny Home Lease include, and what does it cost?</li>
-    <li>Lease to Own: does the resident end up owning the tiny home only, with the homesite still leased?</li>
+    <li><b>Homesite sizes:</b> the deck says 6,000 sq. ft. lots, while the pad drawings say 5,100 (standard) and 6,000 (corner). The site says "5,100–6,000 sq. ft." Is that right?</li>
+    <li><b>Homesite 1:</b> is it the staff home, with 11 homesites for residents?</li>
     <li>On the whiteboard, does one note say "Goat Lake"? And what is the blue trail to the horse barn called?</li>
-    <li>Your deck pages still say "30+" and "11 homes." Should we update the deck, or hide those pages on the website?</li>
+    <li>Your deck pages still say "30+." Should we update the deck, or hide those pages on the website?</li>
   </ol>
   <p style="font-size:14px;color:var(--muted)">More photos from your album will replace the remaining placeholders next round.</p>
 </aside>
@@ -463,33 +482,20 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---- One source of truth: edit here, it updates everywhere ---- */
-const SERVICES=["Underground electric service","City water","Underground high-speed fiber internet","Garbage pickup, weekly","Mail and packages delivered daily to your door"];
-const AMENITIES=["Private homesite with 5,100–6,000 sq. ft. of private space","Private driveway and homesite footprint","1 private garden plot per resident","1 private chicken coop per resident","AirMedCare Life Flight membership for your household","Onsite helipad for emergency evacuation","Weekly provision pick-up (grocery and pharmacy)","Home Stewardship Program (exterior checks, seasonal readiness, travel monitoring)","24/7 onsite staff for support and security","Gated private drive with controlled access","Common-area and grounds maintenance","Road and trail maintenance","140-acre private nature reserve","½ mile of Tennessee River with bluff-top views","Panoramic elevated viewing points","Miles of groomed walking and hiking trails","Dedicated riding trails","Forested privacy buffers between homes","Open meadow recreation spaces","Wildlife viewing and birding areas","Scenic fire-circle gathering areas","Community apiary (managed bee colonies)","Access to the Bluffs Eagle Camera","Common area pole barn and gazebo"];
+const SERVICES=["Electricity included (underground power)","City water included","High-speed fiber internet included","Weekly garbage pickup included","Septic cleaning and pump-outs included","Daily mail and package delivery to your door","Weekly grocery and pharmacy pickup runs","No separate utility bills or accounts to set up"];
+const AMENITIES=["12 homesites within a 140-acre private nature reserve","Private homesite with 5,100–6,000 sq. ft. of private space","Private garden plot","Private chicken coop","24/7 onsite management and resident support","AirMedCare Network membership","Onsite LifeFlight-approved helipad","Home Stewardship Program (exterior checks, seasonal readiness, travel monitoring)","Gated entrance","Private driveways","Wooded privacy buffers","Common grounds, roads and trails maintained","Miles of walking, hiking and riding trails","Half-mile of Tennessee River frontage","Fishing","Overlooks","Bluff-top fire circles","Open meadows","Wildlife viewing","Community apiary","Eagle-nest camera access","Common area pole barn and gazebo"];
 const ADDONS=["Hobby barn (workshop and maker space)","Storage barn (lockable unit)","Horse boarding with pasture and trail access","Small livestock area"];
 const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
 const OPTIONS=[
- {id:"lease",tag:"Most popular",name:"Homesite Lease",sub:"Homesite only. Bring your own home.",price:"$1,500",unit:"/ month",intro:"A private, fenced and gated homesite for your own tiny home, with every service and amenity included in one monthly payment.",items:null,btn:"Inquire About the Homesite Lease"},
- {id:"thl",tag:"Move-in ready",name:"Homesite and Tiny Home Lease",sub:"We provide the home.",price:"Details",unit:"on request",intro:"Lease a homesite with a tiny home already on it. No home to buy or bring.",items:["A tiny home on your private homesite","Everything in the Homesite Lease","One monthly payment for home, homesite and services"],details:"Home models, sizes and monthly pricing are shared during your private tour.",btn:"Details"},
- {id:"lto",tag:"Path to ownership",name:"Lease to Own",sub:"Live here now, own your home later.",price:"Details",unit:"on request",intro:"Start with a homesite and tiny home lease and work toward owning your tiny home.",items:["Move in right away","Work toward owning your tiny home","Everything in the Homesite Lease"],details:"Terms are shared during your private tour. Homesites are leased, not sold.",btn:"Details"}
+ {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"initial monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","No down payment"],btn:"Inquire About the Homesite Lease"},
+ {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"initial monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500","Utilities and community amenities included","No down payment"],btn:"Inquire About the Home & Homesite Lease"},
+ {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"initial monthly payment",intro:"Purchase your tiny home over five years while leasing your homesite.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","$16,250 down payment","You own your tiny home after 5 years*"],btn:"Inquire About Lease-to-Own"}
 ];
 const PADS={
  std:{name:"Standard Private Pad",lots:"Homesites 2–5 and 8–12",img:"pad-standard.jpg",space:"5,100 sq. ft. (.12 acres)",price:"$1,500 / mo",feats:["3,500 sq. ft. private-use pad","40 × 40 fenced rear yard","Front and rear gated access","Direct trail access","Landscaping buffers","All utilities included: city water, fiber internet, power, waste","One private chicken coop","One private garden plot","Life Flight medical transport membership"]},
- corner:{name:"Corner / Premium Pad",lots:"Homesites 6 and 7",img:"pad-corner.jpg",space:"6,000 sq. ft.",price:"Inquire",feats:["6,000 sq. ft. fully fenced pad","Electric gated access","Private carport","Direct trail access (rear gate)","One private chicken coop","One private garden plot","Life Flight 1-year membership included","All utilities included"]}
+ corner:{name:"Corner / Premium Pad",lots:"Homesites 6 and 7",img:"pad-corner.jpg",space:"6,000 sq. ft.",price:"$1,500 / mo",feats:["6,000 sq. ft. fully fenced pad","Electric gated access","Private carport","Direct trail access (rear gate)","One private chicken coop","One private garden plot","Life Flight 1-year membership included","All utilities included"]}
 };
 const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>n===1?{n,staff:true,status:"On-site staff"}:{n,type:(n===6||n===7)?"corner":"std",status:"Available"});
-const POIS_OLD=[
- {id:"ledge",name:"The Ledge",x:150,y:395,ic:"fire",d:"The western bluff edge. Fire circles and camping spots sit right on the rim, about 200 feet above the river."},
- {id:"bubba",name:"Bubba's Bluff",x:205,y:235,ic:"look",d:"A lookout facing west across the Tennessee River. One of the best sunset views on the property."},
- {id:"north",name:"North Lookout",x:400,y:150,ic:"look",d:"A lookout at the north end of the red trail loop, with views up the river."},
- {id:"south",name:"South Lookout",x:150,y:560,ic:"look",d:"A lookout at the south end of The Ledge trail."},
- {id:"camp",name:"Camping Spots",x:205,y:470,ic:"camp",d:"Campsites along The Ledge for nights under the stars."},
- {id:"barn",name:"Gathering Barn",x:345,y:505,ic:"barn",d:"The community barn for gatherings, music and celebrations."},
- {id:"coop",name:"Gardens & Chicken Coops",x:590,y:300,ic:"coop",d:"Each resident's private garden plot and chicken coop."},
- {id:"bees",name:"Community Apiary",x:665,y:345,ic:"bee",d:"Staff-managed hives that produce honey for residents."},
- {id:"heli",name:"Helipad",x:745,y:255,ic:"heli",d:"Landing area for emergency air transport."},
- {id:"horse",name:"Horse Barn & Pasture",x:872,y:470,ic:"horse",d:"Barn and pasture for horse boarding, next to the blue trail."},
- {id:"gate",name:"Entrance & Driveway",x:815,y:640,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community."}
-];
 const POIS=[
  {id:"ledge",name:"The Ledge",x:150,y:395,ic:"fire",d:"The western bluff edge, with fire circles and campsites right on the rim above the river."},
  {id:"bubba",name:"Bubba's Outlook",x:205,y:235,ic:"look",d:"A bluff-top lookout facing west across the Tennessee River. One of the best sunset views on the property."},
@@ -508,12 +514,6 @@ const POIS=[
  {id:"sanct",name:"Future Animal Sanctuary",x:870,y:540,ic:"paw",d:"Planned animal sanctuary (coming in the future)."},
  {id:"gate",name:"Entrance & Driveway",x:790,y:650,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community."}
 ];
-const TRAILS_OLD=[
- {name:"The Ledge Trail",c:"#1f2620",d:"M150 575 C140 520 150 470 170 430 S195 340 230 300"},
- {name:"Fonz's Trail",c:"#c79a1e",d:"M190 600 C230 500 260 420 330 350 S470 250 560 250 C620 260 680 330 700 410"},
- {name:"Smoosh Pass",c:"#b5452f",d:"M330 140 C420 150 470 170 520 180 C600 200 680 230 720 290 C730 350 700 380 660 400"},
- {name:"Harry's Hallway",c:"#2f5fa8",d:"M700 410 C760 405 830 360 900 280 C885 380 865 480 840 590 C815 560 800 520 805 470"}
-];
 const TRAILS=[
  {name:"The Ledge",c:"#1f2620",d:"M150 575 C140 520 150 470 170 430 S195 340 230 300"},
  {name:"Mama's Shady Lane",c:"#b5452f",d:"M250 160 C330 150 420 140 470 160 C540 190 620 200 660 240 C690 280 680 330 650 370"},
@@ -521,17 +521,6 @@ const TRAILS=[
  {name:"Fonz's Trail",c:"#c79a1e",d:"M240 590 C270 520 300 440 350 380 S460 280 540 250"},
  {name:"Harry's Hallway",c:"#e0a91f",d:"M170 620 C175 560 200 470 250 400 C290 350 330 300 380 260"},
  {name:"Riding Trail",c:"#2f5fa8",d:"M650 370 C720 380 800 330 900 280 C885 380 870 480 850 590 C825 560 815 520 830 470"}
-];
-const GAL_OLD=[
- ["Driveway entrance, facing northwest","The first view as you turn onto the mile-long driveway",["#6d7b55","#2f3b30"]],
- ["Bubba's Bluff, facing west","Sunset over the Tennessee River",["#d9894f","#3f4a3f"]],
- ["Drone view of the river bend","Half a mile of limestone bluff from above",["#8aa0a0","#2f3b30"]],
- ["Fire circle on The Ledge","Evenings 200 feet above the water",["#b5562a","#1f2820"]],
- ["Gardens and coops","Private plots and fresh eggs",["#8d9b5e","#3d4b3c"]],
- ["Trails through the hardwoods","Miles of walking and riding trails",["#5b6d4f","#1f2820"]],
- ["Morning mist on the river","Dawn from the bluff",["#c9c3b0","#5a5850"]],
- ["Homesite clearing","Room for your tiny home",["#9a9a6a","#3d4b3c"]],
- ["Gathering barn","Where the community comes together",["#8a5a3a","#2f3b30"]]
 ];
 const GAL=[
  ["Limestone bluff over the Tennessee River","Drone view along the property's half mile of river bluff","still-3.jpg"],
@@ -547,7 +536,7 @@ const GAL=[
 ];
 const DECK=[1,2,4,5,6,7,8,9,12,13].map(n=>"d-"+String(n).padStart(2,"0")+".jpg");
 const DIST=[["Linden, TN","~12 miles","Dining, pharmacy, groceries"],["Mousetail Landing State Park","~15 miles","Trails and boat slips"],["Jackson, TN","~55 miles","Regional hospital and shopping"],["Nashville, TN","~85 miles","Airport (BNA), arts and dining"]];
-const PAGES=[["home","Home","Drone video banner, living options, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, named places on the property"],["homesites","Homes & Homesites","Living options, standard and corner homesite types, community layout and every homesite"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit, optional add-ons"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works and what management handles"],["gallery","Gallery","Photos and drone footage"],["location","Location","Two rivers, address, GPS, distances"],["deck","The Deck","Page through The Bluffs presentation"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Tour request form and direct contact"],["resident","Resident Login","Lease documents and DocuSign forms for residents"],["sitemap","Website Sitemap","This page"]];
+const PAGES=[["home","Home","Drone video banner, living options, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms, standard and corner homesite types, community layout and every homesite"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit, optional add-ons"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works and what management handles"],["gallery","Gallery","Photos and drone footage"],["location","Location","Two rivers, address, GPS, distances"],["deck","The Deck","Page through The Bluffs presentation"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Tour request form and direct contact"],["resident","Resident Login","Lease documents and DocuSign forms for residents"],["sitemap","Website Sitemap","This page"]];
 
 /* ---- renderers ---- */
 const ticks=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
@@ -565,12 +554,11 @@ $$('[data-list=addons]').forEach(e=>e.innerHTML=ticks(ADDONS));
 $$('[data-list=rental]').forEach(e=>e.innerHTML=ticks(RENTAL));
 
 const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
-  <span class="tag">${esc(o.tag)}</span><h3 style="margin-bottom:6px">${esc(o.name)}</h3><div class="sub">${esc(o.sub)}</div>
-  <div class="price">${esc(o.price)} <small>${esc(o.unit)}</small></div>
-  <p style="font-size:15.5px;margin-top:8px">${esc(o.intro)}</p>
-  <div class="grow"><ul class="ticks">${o.items?ticks(o.items):ticks([...SERVICES,"Private garden plot","Private chicken coop","AirMedCare Life Flight membership","24/7 on-site management"])}</ul></div>
-  ${o.details?`<div class="details" id="det-${o.id}"><p style="margin:0 0 10px">${esc(o.details)}</p><a href="#tour" data-pick="${esc(o.name)}" style="font-weight:700;color:var(--orange)">Ask about ${esc(o.name)} →</a></div>`:''}
-  ${o.details?`<button class="btn ghost" data-det="${o.id}" aria-expanded="false" style="justify-content:center;color:var(--green)">Details</button>`:`<a class="btn" href="#tour" data-pick="${esc(o.name)}" style="justify-content:center">${esc(o.btn)}</a>`}
+  <span class="tag">${esc(o.num)}</span><h3 style="margin-bottom:6px">${esc(o.name)}</h3><div class="sub">${esc(o.tag)}</div>
+  <div class="price">${esc(o.price)}</div><div style="color:var(--muted);font-size:14.5px">${esc(o.unit)}</div>
+  <p style="font-size:15.5px;margin-top:10px">${esc(o.intro)}</p>
+  <div class="grow"><ul class="ticks">${ticks(o.items)}</ul></div>
+  <a class="btn" href="#tour" data-pick="${esc(o.name)}" style="justify-content:center">${esc(o.btn)}</a>
  </div>`).join('');
 $$('.opts').forEach(e=>e.innerHTML=optHTML);
 
@@ -594,10 +582,12 @@ $('#tl').innerHTML='<option>Any homesite</option>'+LOTS.filter(l=>!l.staff).map(
 const FAQ=[
  ["What is The Bluffs at New Era?","A boutique tiny-home community of 12 homesites (11 for residents, 1 for on-site staff) inside a 140-acre private nature reserve, with half a mile of limestone bluff above the Tennessee River in Linden, Perry County, Tennessee."],
  ["How large are the homesites?","Standard homesites (2–5 and 8–12) have 5,100 sq. ft. of private space, with a 3,500 sq. ft. pad and a 40 × 40 fenced rear yard. Corner / premium homesites (6 and 7) have a 6,000 sq. ft. fully fenced pad with a private carport."],
- ["What are the living options?","Three: the Homesite Lease (homesite only, bring your own home, $1,500/month), the Homesite and Tiny Home Lease, and Lease to Own. Homesites are leased, not sold."],
- ["Can I bring my own tiny home?","Yes. That's the Homesite Lease. If you'd rather not bring a home, the Homesite and Tiny Home Lease includes one."],
+ ["What are the three paths to residency?","1) Homesite Lease, $1,500 initial monthly payment: bring your own approved tiny home. 2) Home & Homesite Lease, $2,000: lease a tiny home provided by the Bluffs with your homesite. 3) Lease-to-Own, $2,535.79 with $16,250 down: purchase your tiny home over five years while leasing your homesite. Utilities and community amenities are included in all three."],
+ ["How does Lease-to-Own work?","The tiny home's purchase price is $65,000. You put 25% down ($16,250) and finance $48,750 at 10% annual interest over 60 months, which is $1,035.79 a month (fixed), plus the $1,500 homesite lease. The home is yours after the purchase terms are completed. Homesites are leased, not sold."],
+ ["Can I bring my own tiny home?","Yes. That's the Homesite Lease, for any approved tiny home. If you'd rather not bring one, the Home & Homesite Lease includes a tiny home provided by the Bluffs."],
  ["What does \"One Life. One Bill.\" mean?","Everything below is included in your monthly lease, in one payment:<ul class='ticks' style='margin-top:10px'>"+ticks([...SERVICES,...AMENITIES])+"</ul>"],
- ["What internet is available?","Underground high-speed fiber internet runs to every homesite and is included in your lease."],
+ ["What internet is available?","High-speed fiber internet runs to every homesite and is included in your lease."],
+ ["Are there hidden costs?","No. One Life. One Bill. Utilities, septic pump-outs, internet, garbage and community amenities are all included. Annual lease increases, deposits and any other required or optional charges are disclosed before signing."],
  ["Are there optional add-ons?","Yes. Hobby barns, storage barns, horse boarding and a small livestock area are available for a monthly fee."],
  ["How does the Managed Rental Program work?","You choose when your home is available. On-site management handles guests, check-in, cleaning and turnover. Management fees apply."],
  ["Is rental income guaranteed?","No. The Bluffs does not guarantee occupancy or rental income."],
