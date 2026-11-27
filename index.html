@@ -15,7 +15,7 @@
    LAYOUT: full-width bands, one column on phones, sticky header, hash pages for each website page. */
 :root{color-scheme:light;--green:#2f3b30;--green2:#3d4b3c;--deep:#1f2820;--orange:#b5562a;--orange2:#d07a4a;--stone:#f5f1e8;--stone2:#ebe4d4;--ink:#1f2620;--muted:#5d655b;--line:#d9d1bf;--white:#fffdf8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:150px}
 body{margin:0;background:var(--stone);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
@@ -90,6 +90,14 @@ section[data-page=amenities] .olob .row{display:none}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
 .terms div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.terms span{display:block;color:var(--muted);font-size:13.5px}.terms b{font:600 26px Fraunces,serif}
 .fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:90ch}
+/* desktop: logo + CTA on top, full menu row underneath */
+header:not(.compact) .hbar{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+header:not(.compact) .hbar .btn.or{order:2;margin-left:auto}
+header:not(.compact) nav.main{order:3;flex-basis:100%;margin:10px 0 0;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:4px 0}
+header:not(.compact) nav.main a{font-size:15.5px;padding:11px 13px;border-radius:0;border-bottom:2px solid transparent}
+header:not(.compact) nav.main a[aria-current=page]{background:none;border-bottom-color:var(--orange)}
+header:not(.compact) nav.main a:hover{color:var(--orange)}
+@media(max-width:1280px){header:not(.compact) nav.main a{font-size:14.5px;padding:10px 8px}}
 /* pages */
 section[data-page]{display:none}
 section[data-page].on{display:block}
@@ -673,7 +681,7 @@ document.addEventListener('click',e=>{
  const lt=e.target.closest('a[data-lot]');if(lt){$('#tl').value='Homesite '+lt.dataset.lot}
  const sl=e.target.closest('[data-showlot]');if(sl){pendingLot=sl.dataset.showlot;if(location.hash==='#map'){showLot(pendingLot);pendingLot=null}}
 });
-const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){hdr.classList.remove('compact');nv.classList.remove('open');if(hb.scrollWidth>hb.clientWidth+1||nv.scrollWidth>nv.clientWidth+1)hdr.classList.add('compact')}
+const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.toggle('compact',innerWidth<1060)}
 addEventListener('resize',fitNav);document.fonts&&document.fonts.ready.then(fitNav);fitNav();
 $('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 const dr=$('#drawer');
