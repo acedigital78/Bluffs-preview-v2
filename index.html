@@ -99,6 +99,8 @@ header:not(.compact) nav.main a[aria-current=page]{background:none;border-bottom
 header:not(.compact) nav.main a:hover{color:var(--orange)}
 @media(max-width:1500px){header:not(.compact) nav.main a{font-size:14.5px;padding:10px 8px}}
 @media(max-width:1240px){header:not(.compact) nav.main a{font-size:13.5px;padding:10px 6px}}
+header.tight:not(.compact) nav.main a{font-size:13.5px;padding:10px 6px}
+header.tighter:not(.compact) nav.main a{font-size:12.5px;padding:10px 4px}
 .radio{display:flex;gap:10px;align-items:center;font-weight:500;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .radio input{width:20px;height:20px;min-height:0;accent-color:var(--orange)}
 .opts-f{border:0;padding:0;margin:0 0 14px}.opts-f legend{font-weight:600;font-size:15px;margin-bottom:8px}
@@ -710,7 +712,7 @@ document.addEventListener('click',e=>{
  
  const sl=e.target.closest('[data-showlot]');if(sl){pendingLot=sl.dataset.showlot;if(location.hash==='#map'){showLot(pendingLot);pendingLot=null}}
 });
-const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.toggle('compact',innerWidth<1060)}
+const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.remove('compact','tight','tighter');if(innerWidth<1000){hdr.classList.add('compact');return}for(const c of ['tight','tighter']){if(nv.scrollHeight<=64)return;hdr.classList.add(c)}if(nv.scrollHeight>64){hdr.classList.remove('tight','tighter');hdr.classList.add('compact')}}
 addEventListener('resize',fitNav);document.fonts&&document.fonts.ready.then(fitNav);fitNav();
 $('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 const dr=$('#drawer');
