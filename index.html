@@ -97,6 +97,27 @@ section[data-page=amenities] .olob .row{display:none}
 .price-t tr.tot td{font-weight:800;background:#f1e3d8;color:var(--ink)}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
 .terms div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.terms span{display:block;color:var(--muted);font-size:13.5px}.terms b{font:600 26px Fraunces,serif}
+.thumbs{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.thumbs button{padding:0;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;width:72px;height:54px;cursor:zoom-in;background:#ddd}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);cursor:zoom-in;font:inherit;font-size:12.5px;padding:0}
+.homebox{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf7ee}
+.homebox h4{margin:0 0 6px;font-size:15.5px}
+.homebox .tag2{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green);background:#e4ead5;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.homebox ul.ticks li{font-size:14.5px;margin-bottom:4px}
+.photo video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#1f2620}
+.photo img{cursor:zoom-in}
+.vidcard video{width:100%;border-radius:10px;display:block;background:#1f2620}
+#lb{position:fixed;inset:0;z-index:300;background:rgba(15,20,16,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:min(1100px,94vw);max-height:78vh;border-radius:8px;object-fit:contain}
+#lb p{color:#f3efe2;margin:14px 0 0;text-align:center;max-width:70ch;font-size:15.5px}
+#lb .lbx,#lb .lbn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:9px 16px;font:600 15px Figtree,sans-serif;cursor:pointer}
+#lb .lbx{top:18px;right:18px}#lb .lbn.prev{left:18px;top:50%}#lb .lbn.next{right:18px;top:50%}
+.trail{cursor:pointer}.trail .hitp{stroke:transparent;stroke-width:22;fill:none;pointer-events:stroke}
+.trail:hover .tline,.trail.sel .tline{stroke-width:6}
+.evcard .kicker{color:var(--orange)}
+header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
 .fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:90ch}
 /* desktop: logo + CTA on top, full menu row underneath */
 header:not(.compact) .hbar{flex-wrap:wrap;row-gap:0;padding-bottom:0}
@@ -231,7 +252,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="main" id="nav" aria-label="Main">
-    <a href="#home">Home</a><a href="#community">The Community</a><a href="#homesites">Homes &amp; Homesites</a><a href="#amenities">One Life. One Bill.</a><a href="#upgrades">Lifestyle Upgrades</a><a href="#map">Site Map</a><a href="#rental">Rental Program</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#distances">Distances</a><a href="#faq">FAQ</a>
+    <a href="#home">Home</a><a href="#community">The Community</a><a href="#homesites">Homes &amp; Homesites</a><a href="#amenities">One Life. One Bill.</a><a href="#upgrades">Lifestyle Upgrades</a><a href="#map">Site Map</a><a href="#rental">Rental Program</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#yoga">Yoga</a><a href="#location">Location</a><a href="#distances">Distances</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn or" href="#tour">Schedule a Tour</a>
 </div></header>
@@ -318,7 +339,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div></div>
   <div class="band alt"><div class="wrap grid g2">
     <div><div class="kicker">Life here includes</div><h2>Everything you need, nothing you don't.</h2><p>Each homesite has 4,000 sq. ft. of private space with forest between homes. The rest of the 140 acres is yours to enjoy.</p><div class="row"><a class="btn" href="#amenities">See Everything Included</a><a class="btn ghost" href="#map">Explore the Site Map</a></div><div class="stack-cards" data-benefits></div></div>
-    <div class="card"><ul class="ticks" data-list="amenities"></ul></div>
+    <div class="stack-cards"><div class="card"><ul class="ticks" data-list="amenities"></ul></div>
+      <div class="card"><div class="kicker">Getting around</div><h3>SCATS public transit</h3><p>South Central Area Transit Service (SCATS) is a public transit provider operated through the South Central Tennessee Development District across 13 South Central Tennessee counties, offering curb-to-curb on-demand rides and select multi-county deviated fixed routes.</p><p style="margin:0">For bookings, routes, and schedules, check the <a href="https://www.sctdd.org/transportation/scats/" target="_blank" rel="noopener" style="color:var(--orange)">South Central TN Development District SCATS page</a>.</p></div></div>
+  </div></div>
+  <div class="band"><div class="wrap grid g2" style="align-items:center">
+    <div class="vidcard"><video src="eaglecam.mp4" poster="eaglecam-poster.jpg" muted autoplay loop playsinline controls preload="none"></video></div>
+    <div><div class="kicker">Wildlife</div><h2>The Bluffs Eagle Cam</h2><p>Bald eagles nest at The Bluffs. Residents get access to the eagle-nest camera, so you can check in on the nest from your porch or from anywhere in the world.</p><p class="fine">To protect the eagles, the nest location is not disclosed.</p><a class="btn ghost" href="#gallery" style="color:var(--green)">See more in the Gallery</a></div>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="kicker">Places on the property</div><h2>Named spots you'll come to know.</h2>
@@ -362,11 +388,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section data-page="upgrades">
   <div class="phero"><div class="wrap"><div class="kicker">Lifestyle upgrades</div><h1>Make it yours.</h1><p class="lead">Optional upgrades available for a monthly fee.</p></div></div>
   <div class="band"><div class="wrap grid g3">
-    <div class="card"><div class="kicker">Barns</div><h3>Private barn</h3><p>Enjoy the convenience of having your own private barn space just steps away.</p><p>Storage, creative, hobby or maker spaces. Can be outfitted with a solar package and insulation.</p><div data-addons="barn"></div></div>
+    <div class="card"><div class="kicker">Barns</div><h3>Private barn</h3><p>Enjoy the convenience of having your own private barn space just steps away.</p><p>Storage, creative, hobby or maker spaces. Can be outfitted with a solar package and insulation.</p><div class="thumbs"><button data-lb="barnS" aria-label="Small barn photo"><img src="barn-small.jpg" alt="Small 8 by 12 barn"></button><button data-lb="barnL" aria-label="Large barn photo"><img src="barn-large.jpg" alt="Large 12 by 24 barn"></button></div><div data-addons="barn"></div></div>
     <div class="card"><div class="kicker">Animals</div><h3>Small livestock area</h3><p>Keep and care for small farm animals in a dedicated space.</p><div data-addons="livestock"></div></div>
     <div class="card"><div class="kicker">On the water</div><h3>Boat slip</h3><p>Keep your boat close to home on the Tennessee River.</p><div data-addons="boat"></div></div>
   </div>
-  <div class="wrap"><p class="fine"><b>Placeholder pricing.</b> Barns will come in several sizes; final sizes and prices are coming soon. Boat slips are coming in phase 2.</p></div></div>
+  <div class="wrap"><p class="fine">Small and large barn pricing is set. Medium barn details and small livestock area pricing are coming soon. Boat slips are coming in phase 2.</p></div></div>
 </section>
 
 <!-- ============ MAP ============ -->
@@ -402,6 +428,25 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section data-page="gallery">
   <div class="phero"><div class="wrap"><div class="kicker">Gallery</div><h1>The Bluffs in pictures.</h1><p class="lead">Photos and drone footage from around the property.</p></div></div>
   <div class="band"><div class="wrap grid g3" data-galgrid></div></div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section data-page="events">
+  <div class="phero"><div class="wrap"><div class="kicker">Events at The Bluffs</div><h1>Good fun for a good cause.</h1><p class="lead">All proceeds from Bluffs events go to The Bluffs Animal Sanctuary, Perry County and Linden.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates, registration and official rules are coming soon.</p></div>
+    <div class="card evcard"><div class="kicker">Fitness competition</div><h3>Run, Swim, Bike</h3><p>A fitness competition that combines swimming, biking and running, in Linden and right here on the Bluffs property.</p><ul class="ticks"><li>Swim, bike and run legs</li><li>Courses in Linden and on the Bluffs property</li></ul><p class="fine">Dates, registration and course details are coming soon.</p></div>
+  </div>
+  <div class="wrap row" style="margin-top:24px"><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Bluffs%20events">Get event updates</a><a class="btn ghost" href="#map" style="color:var(--green)">See the property map</a></div></div>
+</section>
+
+<!-- ============ YOGA ============ -->
+<section data-page="yoga">
+  <div class="phero"><div class="wrap"><div class="kicker">Yoga at The Bluffs</div><h1>Breathe deep above the river.</h1><p class="lead">All proceeds from yoga go to The Bluffs Animal Sanctuary.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div class="card"><h3>Where</h3><p>The yoga space is at the Office &amp; Yoga building on the property.</p><a class="btn ghost" href="#map" style="color:var(--green)">Find it on the site map</a></div>
+    <div class="card"><h3>Schedule</h3><p>Class times, pricing and how to book are coming soon.</p><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Yoga%20at%20The%20Bluffs">Ask about yoga</a></div>
+  </div></div>
 </section>
 
 <!-- ============ LOCATION ============ -->
@@ -474,37 +519,41 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="grid">
     <div><img src="logo.png" alt="Bluffs at New Era" style="height:96px;width:auto;margin-bottom:12px"><h4>The Bluffs at New Era</h4><p>A boutique tiny-home community of 12 homesites inside a 140-acre private nature reserve on the bluffs of the Tennessee River in Linden, Tennessee.</p><p>Gate GPS: 35.508258, -87.965430</p></div>
     <div><h4>Explore</h4><ul><li><a href="#community">The Community</a></li><li><a href="#homesites">Homes &amp; Homesites</a></li><li><a href="#amenities">One Life. One Bill.</a></li><li><a href="#upgrades">Lifestyle Upgrades</a></li><li><a href="#map">Interactive Site Map</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#distances">Distances</a></li></ul></div>
-    <div><h4>Living here</h4><ul><li><a href="#rental">Managed Rental Program</a></li><li><a href="#location">Location</a></li><li><a href="#faq">FAQ</a></li><li><a href="#tour">Schedule a Tour</a></li><li><a href="#sitemap">Website Sitemap</a></li></ul></div>
+    <div><h4>Living here</h4><ul><li><a href="#rental">Managed Rental Program</a></li><li><a href="#events">Events</a></li><li><a href="#yoga">Yoga</a></li><li><a href="#location">Location</a></li><li><a href="#faq">FAQ</a></li><li><a href="#tour">Schedule a Tour</a></li><li><a href="#sitemap">Website Sitemap</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:8473409400">847-340-9400</a></li><li><a href="mailto:Info@bluffsnewera.com">Info@bluffsnewera.com</a></li><li><a href="https://www.instagram.com/bluffsnewera" target="_blank" rel="noopener">Instagram @bluffsnewera</a></li><li><a href="https://www.facebook.com/bluffsnewera" target="_blank" rel="noopener">Facebook @bluffsnewera</a></li></ul></div>
   </div>
   <p style="margin:30px 0 0;font-size:13.5px;color:#9aa293">© 2026 The Bluffs at New Era · Linden, Tennessee</p>
 </div></footer>
 
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v7)</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v8)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v7: what changed</h3>
-  <p style="font-size:15px;color:var(--muted)">Jakes, this version applies your latest round of notes. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
+  <h3 style="margin-top:6px">Preview v8: what changed</h3>
+  <p style="font-size:15px;color:var(--muted)">Jakes, this version adds your photos, videos, home and barn details, and two new pages. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
   <ol style="font-size:15px">
-    <li><b>Home page banner:</b> "A quieter kind of living." on one line, buttons removed, and text moved to the right so the video shines. Soft glowing highlights now follow <b>Bubba's Bluff</b> and <b>the waterfall</b> as the drone moves.</li>
-    <li>Headings tightened to one line on desktop.</li>
-    <li>Facts strip: "overlooking the Tennessee River" and "One Life. One Bill."</li>
-    <li>Three paths: <b>$4,500 down (first/last/security)</b> on all options, also added to the pricing table.</li>
-    <li>One Life. One Bill.: redundant top heading removed and spacing tightened; small labels removed from Life Flight and Home Stewardship; new Lifestyle Upgrades teaser ("…small livestock area for your mini goat?").</li>
-    <li>Lifestyle Upgrades: "managed by on-site staff" removed; new barn and livestock wording; image links ready for barn photos.</li>
-    <li>Rental Program: "Your home. Your freedom. Its own income stream." Simpler steps ending with "Bluffs staff handles the rest!" and the management fee list.</li>
-    <li>Drone footage now credited as looking east above Bubba's Bluff and the waterfall.</li>
-    <li><b>Waterfall</b> and both <b>public boat launches</b> added to the Site Map; boat launches also on the Distances page.</li>
+    <li><b>The Community:</b> new "Earn while you're away" card, plus a SCATS public transit card with a link to the official SCATS page.</li>
+    <li><b>Home page, One Life. One Bill.:</b> Home Stewardship and "Earn while you're away" added to the left column.</li>
+    <li><b>Eagle Cam:</b> your video now plays on The Community page and in the Gallery. The eagles photo is in the Gallery with "location not disclosed."</li>
+    <li><b>Site Map photos:</b> tap Bubba's Bluff, The Waterfall, George &amp; Lulu's Lookout, the Apiary (George, Lulu and Fonzi) or the Entrance &amp; Driveway to see your photo. Trails can now be tapped too; Momma's Shady Lane shows its photo.</li>
+    <li><b>Home page banner:</b> the waterfall highlight now sits higher, at the top of the falls where you were standing.</li>
+    <li><b>Homes:</b> Homesite 1 (12 × 24 ft, 221 sq. ft.) and Homesite 2 (14 × 32 ft, 351 sq. ft.) now show the home details, photos and "State inspected · Can be relocated." No prices shown.</li>
+    <li><b>Lifestyle Upgrades:</b> small barn 8 × 12 ft at $160/mo and large barn 12 × 24 ft at $400/mo, with photos. Nothing from the brochures was used.</li>
+    <li><b>New pages:</b> Events (The Lost Ounce and Run, Swim, Bike) and Yoga, both added to the menu.</li>
+    <li><b>Gallery:</b> your new photos and the Bubba's Bluff walking video replace the placeholders.</li>
   </ol>
   <h3>Please confirm</h3>
   <ol style="font-size:15px">
-    <li><b>Lease-to-Own down payment:</b> 15% or 25%? ($16,250 is 25% of $65,000; 15% would be $9,750.)</li>
-    <li><b>Boat launches:</b> your maps show 2.2 and 5.1 miles by road (you'd mentioned less than a mile). The site now says "2.2 and 5.1 miles by road." Correct?</li>
-    <li><b>Property address:</b> your maps start at <b>819 New Era Bluff Rd</b>, but the site says <b>555 New Era Bluff</b>. Which is right?</li>
-    <li>The waterfall is placed beside Bubba's Bluff on the map. Is that roughly right?</li>
-    <li>Please send the barn photos for small, medium and large.</li>
+    <li><b>The 14 × 32 home:</b> your note said "Homesite 12" and also "will be on H2." I placed it on <b>Homesite 2</b>. Correct?</li>
+    <li><b>Home prices:</b> should the homes show a price, and which option are they for (Home &amp; Homesite Lease, Lease-to-Own or both)?</li>
+    <li><b>Medium barn:</b> size, price and a photo?</li>
+    <li><b>Events:</b> dates, how registration works and any entry fees. Because The Lost Ounce has a gold prize, official rules are worth having reviewed before launch.</li>
+    <li>Is <b>"Run, Swim, Bike"</b> the final name? I also renamed "Future Animal Sanctuary" to <b>"The Bluffs Animal Sanctuary"</b> on the map. OK?</li>
+    <li><b>Yoga:</b> days and times, price, how to book and who teaches? Should yoga stay its own tab or become part of Events?</li>
+    <li>Keep the date/time stamp on the Eagle Cam video?</li>
+    <li>Lease-to-Own down payment (15% or 25%), boat launch distances and property address (819 or 555 New Era Bluff Rd) are still open from last time.</li>
   </ol>
-  <p style="font-size:14px;color:var(--muted)">Please label every photo you send with where it was taken and what it shows.</p>
+  <p style="font-size:14px;color:var(--muted)">Most of your photos came through small (about 320 px). Please send the full-size originals and label each one with where it was taken and what it shows.</p>
 </aside>
 
 <script>
@@ -515,10 +564,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---- One source of truth: edit here, it updates everywhere ---- */
 const SERVICES=["Electricity included (underground power)","City water included","High-speed fiber internet included","Weekly garbage pickup included","Septic cleaning and pump-outs included","Daily mail and package delivery to your door","Weekly grocery and pharmacy pickup runs","No separate utility bills or accounts to set up"];
 const AMENITIES=["12 homesites within a 140-acre private nature reserve","Private 4,000 sq. ft. homesite","Private garden plot","Private chicken coop","24/7 onsite management and resident support","AirMedCare Network membership","Onsite LifeFlight-approved helipad","Home Stewardship Program (daily exterior checks while you're away)","Gated entrance","Private driveways","Wooded privacy buffers","Common grounds, roads and trails maintained","Miles of walking, hiking and riding trails","Half-mile of Tennessee River frontage","Fishing","Overlooks","Bluff-top fire circles","Open meadows","Wildlife viewing","Community apiary","Eagle-nest camera access","Common area pole barn and gazebo"];
-const ADDONS={barn:[["Barn, small","$75 / mo",1],["Barn, medium","$125 / mo",1],["Barn, large","$175 / mo",1]],livestock:[["Small livestock area","$50 / mo"]],boat:[["Boat slip","Coming in phase 2"]]};
+const ADDONS={barn:[["Small barn, 8 × 12 ft","$160 / mo","barnS"],["Medium barn","Coming soon",0],["Large barn, 12 × 24 ft","$400 / mo","barnL"]],livestock:[["Small livestock area","$50 / mo"]],boat:[["Boat slip","Coming in phase 2"]]};
 const FEECOVER=["VRBO or other platform listing creation and optimization","Photography and marketing coordination","Nightly pricing and calendar management","Guest screening and communications","Reservations, check-in and checkout","Cleaning coordination","Maintenance coordination","Monthly owner statements and accounting"];
-const BENEFITS=`<div class="card"><h3>AirMedCare Life Flight membership</h3><p><b>Your escape comes with a backup plan.</b> Every lease includes AirMedCare Network emergency air ambulance membership, plus international Fly-U-Home benefits, for you and eligible members of your household.</p><p>The Bluffs also has an onsite, LifeFlight-approved helipad for emergency medical evacuation, steps from your home.</p><p class="fineprint">Membership benefits apply for one year and are subject to enrollment, household eligibility and program terms. Helicopter service is subject to medical necessity, aircraft availability, weather and safe landing conditions. Learn more at AirMedCareNetwork.com.</p></div>
-<div class="card"><h3>Home Stewardship Program</h3><p>Away for a while? Staff at The Bluffs look after your home and homesite while you're gone, and keep you posted that everything looks great.</p><ul class="ticks" style="margin:0"><li>Daily exterior checks of your home</li><li>Your homesite kept maintained</li><li>Any issues noted and reported to you</li><li>Regular updates while you're away</li></ul></div>`;
+const LIFEFLIGHT=`<div class="card"><h3>AirMedCare Life Flight membership</h3><p><b>Your escape comes with a backup plan.</b> Every lease includes AirMedCare Network emergency air ambulance membership, plus international Fly-U-Home benefits, for you and eligible members of your household.</p><p>The Bluffs also has an onsite, LifeFlight-approved helipad for emergency medical evacuation, steps from your home.</p><p class="fineprint">Membership benefits apply for one year and are subject to enrollment, household eligibility and program terms. Helicopter service is subject to medical necessity, aircraft availability, weather and safe landing conditions. Learn more at AirMedCareNetwork.com.</p></div>`;
+const STEW=`<div class="card"><h3>Home Stewardship Program</h3><p>Away for a while? Staff at The Bluffs look after your home and homesite while you're gone, and keep you posted that everything looks great.</p><ul class="ticks" style="margin:0"><li>Daily exterior checks of your home</li><li>Your homesite kept maintained</li><li>Any issues noted and reported to you</li><li>Regular updates while you're away</li></ul></div>`;
+const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a while? Put your home in the Managed Rental Program and let it earn for you. You choose the dates; Bluffs staff screens every guest and handles check-in, cleaning and turnover.</p><p class="fineprint">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn ghost" href="#rental" style="color:var(--green)">See the Rental Program</a></div>`;
+const BENEFITS=LIFEFLIGHT+STEW;
 const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
 const OPTIONS=[
  {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"initial monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire About the Homesite Lease"},
@@ -526,40 +577,58 @@ const OPTIONS=[
  {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"initial monthly payment",intro:"Purchase your tiny home over five years while leasing your homesite. Based on a home value of $65,000.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire About Lease-to-Own"}
 ];
 const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>({n,status:"Available"}));
+const HOMES={
+ 1:{title:"12 × 24 ft tiny home",lb:"home1",img:"homeB-1.jpg",feats:["12 × 24 ft, plus a 4 × 8 ft porch","221 sq. ft., open concept","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","12,000 BTU mini-split heating and cooling"]},
+ 2:{title:"14 × 32 ft tiny home",lb:"home2",img:"homeA-1.jpg",feats:["14 × 32 ft, plus a 4 ft porch","351 sq. ft., 1 bedroom, 1 bath","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","Refrigerator water hookup","12,000 BTU mini-split heating and cooling","Fully inspected"]}
+};
+const LB={
+ home1:[["homeB-1.jpg","Homesite 1 home: 12 × 24 ft, 221 sq. ft."],["homeB-2.jpg","Homesite 1 home"],["homeB-3.jpg","Homesite 1 home"]],
+ home2:[["homeA-1.jpg","Homesite 2 home: 14 × 32 ft, 351 sq. ft."],["homeA-2.jpg","Homesite 2 home"],["homeA-3.jpg","Homesite 2 home"]],
+ barnS:[["barn-small.jpg","Small barn, 8 × 12 ft: $160 / mo"]],
+ barnL:[["barn-large.jpg","Large barn, 12 × 24 ft: $400 / mo"]]
+};
+const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
 const POIS=[
- {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River."},
- {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall."},
- {id:"falls",name:"The Waterfall",x:118,y:392,ic:"water",d:"A waterfall spilling over the limestone ledges near Bubba's Bluff. You can see it in the drone video on our home page."},
+ {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
+ {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall.",img:"bubba-west.jpg",cap:"Bubba's Bluff, facing west"},
+ {id:"falls",name:"The Waterfall",x:118,y:392,ic:"water",d:"A waterfall spilling over the limestone ledges near Bubba's Bluff. You can see it in the drone video on our home page.",img:"falls-top.jpg",cap:"Fonzi and Smoosh at the top of the waterfall, facing southwest"},
  {id:"ramp1",name:"Phillips Rd Boat Launch",x:58,y:668,ic:"boat",off:1,d:"Public boat launch near 468 Phillips Rd: 2.2 miles, about 7 minutes by road."},
  {id:"ramp2",name:"Kellys Landing Boat Launch",x:62,y:36,ic:"boat",off:1,d:"Public boat launch at 1575 Kellys Landing Rd: 5.1 miles, about 12 minutes by road."},
  {id:"fire",name:"Bluff-Top Fire Circles",x:142,y:462,ic:"fire",d:"Fire circles along the bluff edge for evenings above the river."},
  {id:"camp",name:"Camping Spots",x:168,y:566,ic:"camp",d:"Campsites along the bluff for nights under the stars."},
  {id:"barn",name:"Common Area Pole Barn",x:338,y:505,ic:"barn",d:"The community common area: a pole barn for gatherings, music and celebrations."},
  {id:"coop",name:"Garden & Coops",x:690,y:236,ic:"coop",d:"Each resident's private garden plot and chicken coop."},
- {id:"bees",name:"Apiary",x:290,y:626,ic:"bee",d:"Staff-managed bee colonies that produce honey for residents."},
+ {id:"bees",name:"Apiary",x:290,y:626,ic:"bee",d:"Staff-managed bee colonies that produce honey for residents.",img:"dogs.jpg",cap:"George, Lulu and Fonzi in the grove by the apiary"},
  {id:"heli",name:"Helipad",x:380,y:632,ic:"heli",d:"Onsite, LifeFlight-approved helicopter landing pad for emergency medical evacuation."},
  {id:"board",name:"Community Board",x:792,y:292,ic:"board",d:"Community notice board, with bird and bat boxes nearby."},
- {id:"office",name:"Office & Yoga",x:872,y:268,ic:"office",d:"The management office and a yoga space."},
+ {id:"office",name:"Office & Yoga",x:872,y:268,ic:"office",d:"The management office and yoga space. All proceeds from yoga go to The Bluffs Animal Sanctuary."},
  {id:"trash",name:"Trash Enclosure",x:862,y:352,ic:"trash",d:"Enclosed collection point for weekly garbage pickup."},
  {id:"gazebo",name:"Gazebo",x:806,y:410,ic:"gazebo",d:"A shaded gazebo along the main drive."},
- {id:"sanct",name:"Future Animal Sanctuary",x:706,y:566,ic:"paw",d:"Planned animal sanctuary (coming in the future)."},
- {id:"gate",name:"Entrance & Driveway",x:822,y:622,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community."}
+ {id:"sanct",name:"The Bluffs Animal Sanctuary",x:706,y:566,ic:"paw",d:"The planned Bluffs Animal Sanctuary. Proceeds from Bluffs events and yoga go to the sanctuary."},
+ {id:"gate",name:"Entrance & Driveway",x:822,y:622,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community.",img:"driveway.jpg",cap:"Just inside the driveway, looking north"}
 ];
 const TRAILS=[
- {num:1,name:"Fonzi's Trail",c:"#c0392b",bx:612,by:566,d:"M772 446 C700 500 610 566 520 615 C440 655 330 668 250 664"},
- {num:2,name:"Momma's Shady Lane",c:"#2f5fa8",bx:278,by:548,d:"M425 470 C375 468 320 458 292 500 C270 535 292 565 262 598 C238 624 212 640 195 652"},
- {num:3,name:"Smoosh Pass",c:"#c9930a",bx:438,by:300,d:"M440 455 C445 360 430 240 448 160 C462 118 512 122 522 165 C562 172 622 196 660 246 C686 280 708 298 730 308"}
+ {num:1,name:"Fonzi's Trail",c:"#c0392b",info:"A walking trail through the forest.",bx:612,by:566,d:"M772 446 C700 500 610 566 520 615 C440 655 330 668 250 664"},
+ {num:2,name:"Momma's Shady Lane",c:"#2f5fa8",img:"momma.jpg",info:"A shaded lane under the hardwoods.",bx:278,by:548,d:"M425 470 C375 468 320 458 292 500 C270 535 292 565 262 598 C238 624 212 640 195 652"},
+ {num:3,name:"Smoosh Pass",c:"#c9930a",info:"A walking trail through the forest.",bx:438,by:300,d:"M440 455 C445 360 430 240 448 160 C462 118 512 122 522 165 C562 172 622 196 660 246 C686 280 708 298 730 308"}
 ];
 const GAL=[
- ["Above Bubba's Bluff, looking east","The limestone bluff above the Tennessee River","still-3.jpg"],
- ["Fall color at Bubba's Bluff","Hardwoods above the river in autumn, looking east","still-12.jpg"],
- ["Bubba's Bluff and the waterfall","The river at the foot of the bluff, looking east","still-20.jpg"],
- ["Bluff ledges","Layered limestone and forest along the river","still-27.jpg"],
- ["Driveway entrance, facing northwest","The first view as you turn onto the mile-long driveway",null],
- ["George & Lulu's Lookout","New drone photo coming soon",null],
- ["Common Area Pole Barn","New drone photo coming soon",null],
- ["Garden & Coops","New drone photo coming soon",null],
- ["The homesites","Current photos of each homesite coming soon",null]
+ ["Bubba's Bluff, looking southwest","The Tennessee River from the bluff edge","bubba-river.jpg"],
+ ["Bubba's Bluff, facing west","On top of the bluff","bubba-west.jpg"],
+ ["The waterfall","Fonzi and Smoosh at the top of the falls, facing southwest","falls-top.jpg"],
+ ["George & Lulu's Lookout","Facing north","lookout.jpg"],
+ ["Bluffs Eagle Cam","Live view from the eagle-nest camera","eaglecam.mp4","eaglecam-poster.jpg"],
+ ["Bubba's Bluff, southwest to northwest","Walking the bluff top above the river","bubba-pan.mp4","bubba-pan-poster.jpg"],
+ ["Momma's Shady Lane","Trail 2","momma.jpg"],
+ ["The driveway","Just inside the entrance, looking north","driveway.jpg"],
+ ["George, Lulu and Fonzi","In the grove by the apiary","dogs.jpg"],
+ ["Bluffs eagles","Location not disclosed to protect the nest","eagles.jpg"],
+ ["Limestone ledges at Bubba's Bluff","Layered rock along the bluff top","bubba-ledges.jpg"],
+ ["Homesite 1 home","12 × 24 ft, 221 sq. ft.","homeB-1.jpg"],
+ ["Homesite 2 home","14 × 32 ft, 351 sq. ft.","homeA-1.jpg"],
+ ["Above Bubba's Bluff, looking east","Drone view of the limestone bluff","still-3.jpg"],
+ ["Fall color at Bubba's Bluff","Hardwoods above the river, looking east","still-12.jpg"],
+ ["Bubba's Bluff and the waterfall","Drone view, looking east","still-20.jpg"]
 ];
 const DIST=[
  ["Towns, groceries and health care",[["Clifton, TN","11 mi","about 30 min","Tennessee River town and marina"],["Linden, TN","14 mi","about 30 min","Groceries, pharmacy, dining and Perry County Community Hospital"],["Parsons, TN","20 mi","about 50 min","Shopping and dining across the river"],["Lobelville, TN","28 mi","about 55 min","Buffalo River canoeing and kayaking"],["Hohenwald, TN","32 mi","about 55 min","Walmart Supercenter, shopping and dining"]]],
@@ -568,7 +637,7 @@ const DIST=[
  ["On the water",[["Phillips Rd public boat launch","2.2 mi","about 7 min","Tennessee River boat launch near 468 Phillips Rd"],["Kellys Landing public boat launch","5.1 mi","about 12 min","Tennessee River boat launch at 1575 Kellys Landing Rd"]]],
  ["Airports",[["Nashville International Airport (BNA)","111 mi","about 2 hr 30 min","Nonstop flights nationwide"],["Memphis International Airport (MEM)","148 mi","about 3 hr 30 min","Second major airport option"]]]
 ];
-const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos and drone footage"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
+const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
 
 /* ---- renderers ---- */
 const ticks=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
@@ -580,11 +649,11 @@ const olobHTML=`<div>
   <div class="row" style="margin-top:20px"><a class="btn light" href="#amenities">See Everything Included &amp; the Life Flight Benefit</a></div>
  </div>
  <div><h3>Utilities &amp; services</h3><ul class="ticks">${ticks(SERVICES)}</ul><h3>Amenities</h3><ul class="ticks cols2">${ticks(AMENITIES)}</ul></div>`;
-$$('[data-olob]').forEach(e=>{e.innerHTML=olobHTML;if(e.dataset.olob==='page')e.firstElementChild.insertAdjacentHTML('beforeend','<div class="stack-cards">'+BENEFITS+'</div>')});
-$$('[data-benefits]').forEach(e=>e.innerHTML=BENEFITS);
+$$('[data-olob]').forEach(e=>{e.innerHTML=olobHTML;e.firstElementChild.insertAdjacentHTML('beforeend','<div class="stack-cards">'+(e.dataset.olob==='page'?BENEFITS+EARN:STEW+EARN)+'</div>')});
+$$('[data-benefits]').forEach(e=>e.innerHTML=BENEFITS+EARN);
 $$('[data-list=feecover]').forEach(e=>e.innerHTML=ticks(FEECOVER));
 $$('[data-list=amenities]').forEach(e=>e.innerHTML=ticks([...SERVICES,...AMENITIES]));
-$$('[data-addons]').forEach(e=>e.innerHTML=(ADDONS[e.dataset.addons]||[]).map(a=>`<div class="addon"><span>${esc(a[0])}${a[2]?' <span class="imglink" title="Barn image coming soon">View image (coming soon)</span>':''}</span><b>${esc(a[1])}</b></div>`).join(''));
+$$('[data-addons]').forEach(e=>e.innerHTML=(ADDONS[e.dataset.addons]||[]).map(a=>`<div class="addon"><span>${esc(a[0])}${a[2]?` <button class="imglink" data-lb="${a[2]}">View image</button>`:''}</span><b>${esc(a[1])}</b></div>`).join(''));
 $$('[data-list=rental]').forEach(e=>e.innerHTML=ticks(RENTAL));
 
 const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
@@ -597,15 +666,15 @@ const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
 $$('.opts').forEach(e=>e.innerHTML=optHTML);
 
 const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>4,000 sq. ft.</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
-const lotCard=l=>`<div class="card lot"><div class="ph"><span class="pill">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">Photo coming soon</span><b>${l.n}</b></div><div class="body">
-  <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}
+const lotCard=l=>`<div class="card lot"><div class="ph"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
+  <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
   <div class="row"><a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a><a class="btn ghost" href="#map" data-showlot="${l.n}" style="color:var(--green)">On Map</a></div></div></div>`;
 $$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(lotCard).join(''));
-$$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[0],LOTS[5],LOTS[9]].map(lotCard).join(''));
+$$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[0],LOTS[1],LOTS[5]].map(lotCard).join(''));
 
-$$('[data-poicards]').forEach(e=>e.innerHTML=POIS.filter(p=>p.id!=='gate').map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p style="margin:0">${esc(p.d)}</p></div>`).join(''));
-const galTile=g=>`<div class="photo">${g[2]?`<img src="${g[2]}" alt="${esc(g[0])}" loading="lazy">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo from The Bluffs album:<br>${esc(g[0])}</div>`}<p><b>${esc(g[0])}</b><br><span style="color:var(--muted)">${esc(g[1])}</span></p></div>`;
-$$('[data-gal]').forEach(e=>e.innerHTML=GAL.slice(0,8).map(galTile).join(''));
+$$('[data-poicards]').forEach(e=>e.innerHTML=POIS.filter(p=>p.id!=='gate').map(p=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" loading="lazy" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:12px;cursor:zoom-in">`:''}<h3>${esc(p.name)}</h3><p style="margin:0">${esc(p.d)}</p></div>`).join(''));
+const galTile=g=>`<div class="photo">${g[3]?`<video src="${g[2]}" poster="${g[3]}" muted loop playsinline controls preload="none"></video>`:g[2]?`<img src="${g[2]}" alt="${esc(g[0])}" loading="lazy" data-lbsrc="${g[2]}" data-cap="${esc(g[0]+'. '+g[1])}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo from The Bluffs album:<br>${esc(g[0])}</div>`}<p><b>${esc(g[0])}</b><br><span style="color:var(--muted)">${esc(g[1])}</span></p></div>`;
+$$('[data-gal]').forEach(e=>e.innerHTML=GAL.filter(g=>!g[3]).slice(0,8).map(galTile).join(''));
 $$('[data-galgrid]').forEach(e=>e.innerHTML=GAL.map(galTile).join(''));
 const distRow=d=>`<tr><td><b>${esc(d[0])}</b><small>${esc(d[3])}</small></td><td class="n">${esc(d[1])}<small>${esc(d[2])}</small></td></tr>`;
 $('[data-distgroups]').innerHTML=DIST.map(g=>`<div class="dgroup"><h3>${esc(g[0])}</h3><table class="dtab"><tbody>${g[1].map(distRow).join('')}</tbody></table></div>`).join('');
@@ -622,7 +691,7 @@ const FAQ=[
  ["What does \"One Life. One Bill.\" mean?","Everything below is included in your monthly lease, in one payment:<ul class='ticks' style='margin-top:10px'>"+ticks([...SERVICES,...AMENITIES])+"</ul>"],
  ["What internet is available?","High-speed fiber internet runs to every homesite and is included in your lease."],
  ["Are there hidden costs?","No. One Life. One Bill. Utilities, septic pump-outs, internet, garbage and community amenities are all included. Every option has a $4,500 first/last/security deposit. Annual lease increases and any other required or optional charges are disclosed before signing."],
- ["Are there Lifestyle Upgrades?","Yes. Private barns in several sizes (for storage, creative, hobby or maker space, with an optional solar package and insulation) and a small livestock area are available for a monthly fee. Boat slips are coming in phase 2. Final sizes and pricing are coming soon."],
+ ["Are there Lifestyle Upgrades?","Yes. Private barns (for storage, creative, hobby or maker space, with an optional solar package and insulation): small 8 × 12 ft at $160 a month and large 12 × 24 ft at $400 a month, with a medium size coming soon. A small livestock area is also available. Boat slips are coming in phase 2."],
  ["What is the Home Stewardship Program?","When you're away for a while, staff at The Bluffs look after your home: daily exterior checks, keeping your homesite maintained, noting any issues and keeping you informed. It's included at no cost."],
  ["How does the Managed Rental Program work?","You choose when your home is available. Management lists your home and screens every guest, and Bluffs staff handles the rest. A management fee of 30% of gross rent will be applied."],
  ["What does the management fee cover?","The 30% management fee covers VRBO or other platform listing creation and optimization; photography and marketing coordination; nightly pricing and calendar management; guest screening and communications; reservations, check-in and checkout; cleaning coordination; maintenance coordination; and monthly owner statements and accounting."],
@@ -669,7 +738,7 @@ function mapSVG(full){
  const lots=LOTS.map(l=>{const [x,y]=LP[l.n];return `<g class="lotshape" data-lot="${l.n}" tabindex="0" role="button" aria-label="Homesite ${l.n}"><rect x="${x}" y="${y}" width="58" height="22" rx="3" fill="#c96a38" stroke="#fff" stroke-width="1.5"/><text x="${x+29}" y="${y+16}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Figtree">${l.n}</text></g>`}).join('');
  const lab=(t,y)=>`<text y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2620" stroke="#fbf8ee" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Figtree">${t}</text>`;
  const pois=POIS.map(p=>`<g class="hot" data-poi="${p.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle class="halo" r="23" fill="#d07a4a"/><circle r="15" fill="${p.ic==='heli'?'#2f5fa8':'#fffdf8'}" stroke="#2f3b30" stroke-width="1.6" filter="url(#sh${k})"/>${ICON[p.ic]}${p.num?`<g transform="translate(12 -12)"><circle r="8" fill="#b5562a" stroke="#fff" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Figtree">${p.num}</text></g>`:''}${full?lab(esc(p.name),32):''}</g>`).join('');
- const trails=TRAILS.map(t=>`<path d="${t.d}" fill="none" stroke="#fbf8ee" stroke-width="8" stroke-linecap="round" opacity=".85"/><path d="${t.d}" fill="none" stroke="${t.c}" stroke-width="4" stroke-dasharray="11 7" stroke-linecap="round"/><g transform="translate(${t.bx} ${t.by})"><circle r="11" fill="${t.c}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Figtree">${t.num}</text></g>`).join('');
+ const trails=TRAILS.map(t=>`<g class="trail" data-trail="${t.num}" tabindex="0" role="button" aria-label="${esc(t.name)}"><path class="hitp" d="${t.d}"/><path d="${t.d}" fill="none" stroke="#fbf8ee" stroke-width="8" stroke-linecap="round" opacity=".85"/><path class="tline" d="${t.d}" fill="none" stroke="${t.c}" stroke-width="4" stroke-dasharray="11 7" stroke-linecap="round"/><g transform="translate(${t.bx} ${t.by})"><circle r="11" fill="${t.c}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Figtree">${t.num}</text></g></g>`).join('');
  return `<defs>
   <linearGradient id="wat${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8f9a"/><stop offset=".6" stop-color="#7fa9ae"/><stop offset="1" stop-color="#a5c5c2"/></linearGradient>
   <radialGradient id="hill${k}" cx=".55" cy=".45" r=".7"><stop offset="0" stop-color="#fff8dc" stop-opacity=".35"/><stop offset="1" stop-color="#2f3b30" stop-opacity=".18"/></radialGradient>
@@ -703,13 +772,14 @@ const mini=$('[data-mini]'), full=$('[data-full]'), panel=$('#panel');
 mini.innerHTML=mapSVG(false); full.innerHTML=mapSVG(true);
 mini.style.cursor='pointer'; mini.addEventListener('click',()=>{location.hash='map'});
 $('[data-legend]').innerHTML=TRAILS.map(t=>`<span><b class="lnum" style="background:${t.c}">${t.num}</b>${esc(t.name)}</span>`).join('')+POIS.filter(p=>p.num).map(p=>`<span><b class="lnum" style="background:#b5562a">${p.num}</b>${esc(p.name)}</span>`).join('')+`<span><i style="border:0;width:16px;height:10px;background:#c96a38;border-radius:2px"></i>Homesite (all 12 available)</span>`;
-const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acres, 12 homesites and miles of trails along the Tennessee River.</p><p style="color:var(--muted);font-size:15px">Tap an orange homesite or any place on the map to see details here.</p><ul class="ticks">${ticks(["12 homesites on one private drive, all available","Trails: 1 Fonzi's Trail, 2 Momma's Shady Lane, 3 Smoosh Pass","Lookouts: 4 George & Lulu's Lookout, 5 Bubba's Bluff","Garden & coops, apiary, helipad, pole barn and gazebo"])}</ul>`};
+const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acres, 12 homesites and miles of trails along the Tennessee River.</p><p style="color:var(--muted);font-size:15px">Tap an orange homesite or any place on the map to see details here.</p><ul class="ticks">${ticks(["12 homesites on one private drive, all available","Trails (tap one): 1 Fonzi's Trail, 2 Momma's Shady Lane, 3 Smoosh Pass","Lookouts: 4 George & Lulu's Lookout, 5 Bubba's Bluff","Garden & coops, apiary, helipad, pole barn and gazebo"])}</ul>`};
 function sel(el){$$('.sel',full).forEach(e=>e.classList.remove('sel'));el&&el.classList.add('sel')}
 function showLot(n){const l=LOTS.find(x=>x.n==n);if(!l)return;sel($(`.lotshape[data-lot="${n}"]`,full));
- panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px"><div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div></div>${lotSpec(l)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
-function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo"><div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div></div>`}
-full.addEventListener('click',e=>{const l=e.target.closest('.lotshape'),p=e.target.closest('.hot');if(l)showLot(l.dataset.lot);else if(p)showPoi(p.dataset.poi)});
-full.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const l=e.target.closest('.lotshape'),p=e.target.closest('.hot');if(l||p){e.preventDefault();l?showLot(l.dataset.lot):showPoi(p.dataset.poi)}});
+ panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px">${HOMES[l.n]?`<img src="${HOMES[l.n].img}" alt="Home on Homesite ${l.n}" data-lb="${HOMES[l.n].lb}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div>`}</div>${lotSpec(l)}${homeBox(l.n)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
+function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
+function showTrail(n){const t=TRAILS.find(x=>x.num==n);sel($(`.trail[data-trail="${n}"]`,full));panel.innerHTML=`<div class="kicker">Trail ${t.num}</div><h3>${esc(t.name)}</h3><p>${esc(t.info)}</p><div class="photo">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" data-lbsrc="${t.img}" data-cap="${esc(t.name)}"><p>${esc(t.name)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(t.name)} coming soon</div>`}</div>`}
+full.addEventListener('click',e=>{const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l)showLot(l.dataset.lot);else if(p)showPoi(p.dataset.poi);else if(t)showTrail(t.dataset.trail)});
+full.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l||p||t){e.preventDefault();l?showLot(l.dataset.lot):p?showPoi(p.dataset.poi):showTrail(t.dataset.trail)}});
 $$('[data-layer]').forEach(b=>{if(b.tagName!=='BUTTON')return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const g=$(`g[data-layer="${b.dataset.layer}"]`,full);if(g)g.style.display=on?'':'none'})});
 panelIntro();
 
@@ -731,7 +801,7 @@ document.addEventListener('click',e=>{
  
  const sl=e.target.closest('[data-showlot]');if(sl){pendingLot=sl.dataset.showlot;if(location.hash==='#map'){showLot(pendingLot);pendingLot=null}}
 });
-const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.remove('compact','tight','tighter');if(innerWidth<1000){hdr.classList.add('compact');return}for(const c of ['tight','tighter']){if(nv.scrollHeight<=64)return;hdr.classList.add(c)}if(nv.scrollHeight>64){hdr.classList.remove('tight','tighter');hdr.classList.add('compact')}}
+const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.remove('compact','tight','tighter','tightest');if(innerWidth<1000){hdr.classList.add('compact');return}for(const c of ['tight','tighter','tightest']){if(nv.scrollHeight<=64)return;hdr.classList.add(c)}if(nv.scrollHeight>64){hdr.classList.remove('tight','tighter','tightest');hdr.classList.add('compact')}}
 addEventListener('resize',fitNav);document.fonts&&document.fonts.ready.then(fitNav);fitNav();
 $('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 const dr=$('#drawer');
@@ -750,14 +820,25 @@ $('#tourform').addEventListener('submit',e=>{e.preventDefault();const n=$('#tn')
  location.href=mail;});
 
 /* ---- soft highlights that follow Bubba's Bluff and the waterfall in the hero video ---- */
+const KF_LIFT=[[0,-11],[8,-12],[16,-13],[24,-15],[30,-18]];
+const liftAt=t=>{let a=KF_LIFT[0],b=KF_LIFT[KF_LIFT.length-1];for(let i=0;i<KF_LIFT.length-1;i++)if(t>=KF_LIFT[i][0]&&t<=KF_LIFT[i+1][0]){a=KF_LIFT[i];b=KF_LIFT[i+1];break}const f=b[0]===a[0]?0:Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f};
 const KF_FALLS=[[0,32.0,72.8],[4,32.0,68.0],[8,32.8,59.7],[12,31.3,51.4],[16,30.5,43.1],[20,29.7,33.3],[24,28.9,33.3],[28,27.3,30.6],[30,26.6,19.4]];
 const HV=$('#herovid'),ST=$('#stage'),HB=$('#hl-bubba'),HF=$('#hl-falls');
 function kfAt(t){let a=KF_FALLS[0],b=KF_FALLS[KF_FALLS.length-1];for(let i=0;i<KF_FALLS.length-1;i++){if(t>=KF_FALLS[i][0]&&t<=KF_FALLS[i+1][0]){a=KF_FALLS[i];b=KF_FALLS[i+1];break}}const f=b[0]===a[0]?0:(t-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
 function placeHL(){if(!HV||!ST)return;const W=ST.clientWidth,H=ST.clientHeight,vw=HV.videoWidth||1280,vh=HV.videoHeight||720,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc,ox=(W-dw)/2,oy=(H-dh)/2,t=HV.currentTime||0;
- const [fx,fy]=kfAt(t),pts=[[HF,fx,fy],[HB,fx-15.6,fy+4.2]],live=t>0.6&&t<29.6&&!HV.paused;
+ const [fx,fy]=kfAt(t),pts=[[HF,fx+0.6,fy+liftAt(t)],[HB,fx-15.6,fy+4.2]],live=t>0.6&&t<29.6&&!HV.paused;
  for(const [el,px,py] of pts){const x=ox+dw*px/100,y=oy+dh*py/100,ok=live&&x>40&&x<W*0.6&&y>60&&y<H-60;el.style.transform=`translate(${x}px,${y}px)`;el.classList.toggle('on',ok)}
  requestAnimationFrame(placeHL)}
 if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:true});requestAnimationFrame(placeHL)}
+{const lb=$('#lb'),li=$('img',lb),lc=$('p',lb);let set=[],k=0;
+ const show=()=>{li.src=set[k][0];lc.textContent=set[k][1];$$('.lbn',lb).forEach(b=>b.style.display=set.length>1?'':'none')};
+ const open=(a,i)=>{set=a;k=i||0;show();lb.classList.add('on')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){e.preventDefault();open(LB[b.dataset.lb],+(b.dataset.i||0));return}
+  const im=e.target.closest('[data-lbsrc]');if(im){open([[im.dataset.lbsrc,im.dataset.cap||'']],0);return}
+  if(e.target===lb||e.target.closest('.lbx'))lb.classList.remove('on');
+  if(e.target.closest('.lbn')){k=(k+(e.target.closest('.next')?1:set.length-1))%set.length;show()}});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight'){k=(k+1)%set.length;show()}if(e.key==='ArrowLeft'){k=(k+set.length-1)%set.length;show()}});}
+addEventListener('hashchange',()=>$('#lb').classList.remove('on'));
 route();
 }
 </script>
