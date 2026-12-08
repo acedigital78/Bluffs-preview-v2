@@ -119,6 +119,33 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 .trail:hover .tline,.trail.sel .tline{stroke-width:6}
 .evcard .kicker{color:var(--orange)}
 header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
+.lo{--lg:#e5c477;--lp:#171e19;--lb:#435046;background:#101511;color:#f5f1e8;padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.lo .lowrap{max-width:780px;margin:auto;padding:0 20px}
+.lo .lohead{text-align:center;padding:10px 0 26px}
+.lo .loeye{color:var(--lg);font-size:12px;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
+.lo h1{color:var(--lg);font:400 clamp(42px,8vw,78px)/1.05 Fraunces,Georgia,serif;margin:14px 0}
+.lo .loprize{font-weight:700;font-size:18px;margin:6px 0}
+.lo .lomuted,.lo .lohint{color:#c1c6be}.lo .lohint{font-size:14px;margin:4px 0 12px}
+.lo .lonote{border:1px solid var(--lg);border-radius:10px;padding:12px 16px;margin:0 0 18px;color:#f5f1e8;font-size:15px;background:rgba(229,196,119,.08)}
+.lo form{background:var(--lp);border:1px solid var(--lb);border-radius:14px;padding:clamp(18px,5vw,36px)}
+.lo fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+.lo fieldset+fieldset{border-top:1px solid var(--lb);padding-top:22px}
+.lo legend{color:var(--lg);font:400 23px/1.3 Fraunces,Georgia,serif;padding:0;margin-bottom:14px}
+.lo .log{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lo .lofull{grid-column:1/-1}
+.lo label{display:block;font-weight:600;font-size:14.5px;color:#f5f1e8}
+.lo input:not([type=checkbox]),.lo select,.lo textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--lb);border-radius:7px;background:#101511;color:#f5f1e8;padding:11px 12px;font:16px Figtree,sans-serif;min-height:45px}
+.lo textarea{min-height:100px;resize:vertical}
+.lo input:focus,.lo select:focus,.lo textarea:focus{outline:2px solid var(--lg);outline-offset:2px}
+.lo .lochoices{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:8px 0 14px}
+.lo .lochoice{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.lo input[type=checkbox]{accent-color:var(--lg);width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;min-height:0}
+.lo .loagree{display:grid;gap:12px}
+.lo a{color:var(--lg)}
+.lo button[type=submit]{width:100%;padding:15px 20px;border:0;border-radius:7px;background:var(--lg);color:#151910;font:750 16px Figtree,sans-serif;cursor:pointer}
+.lo button[type=submit]:hover{background:#f1d58f}
+.lo #lostatus{margin:12px 0 0;color:var(--lg);font-size:15px}
+.lo .lofoot{margin:24px auto 0;text-align:center;font:italic 18px/1.6 Fraunces,Georgia,serif;color:#c1c6be}
+@media(max-width:540px){.lo .log,.lo .lochoices{grid-template-columns:1fr}}
 .fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:90ch}
 /* desktop: logo + CTA on top, full menu row underneath */
 header:not(.compact) .hbar{flex-wrap:wrap;row-gap:0;padding-bottom:0}
@@ -435,10 +462,68 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section data-page="events">
   <div class="phero"><div class="wrap"><div class="kicker">Events at The Bluffs</div><h1>Good fun for a good cause.</h1><p class="lead">All proceeds from Bluffs events go to The Bluffs Animal Sanctuary, Perry County and Linden.</p></div></div>
   <div class="band"><div class="wrap grid g2">
-    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates, registration and official rules are coming soon.</p></div>
+    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates and official rules are coming soon.</p><a class="btn" href="#lostounce">Preview the registration form</a></div>
     <div class="card evcard"><div class="kicker">Fitness competition</div><h3>Run, Swim, Bike</h3><p>A fitness competition that combines swimming, biking and running, in Linden and right here on the Bluffs property.</p><ul class="ticks"><li>Swim, bike and run legs</li><li>Courses in Linden and on the Bluffs property</li></ul><p class="fine">Dates, registration and course details are coming soon.</p></div>
   </div>
   <div class="wrap row" style="margin-top:24px"><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Bluffs%20events">Get event updates</a><a class="btn ghost" href="#map" style="color:var(--green)">See the property map</a></div></div>
+</section>
+
+<!-- ============ LOST OUNCE REGISTRATION ============ -->
+<section data-page="lostounce">
+<div class="lo"><div class="lowrap">
+  <div class="lohead"><div class="loeye">Expert-level treasure hunt</div><h1>The Lost Ounce</h1><p class="loprize">One treasure. One troy ounce of gold. One winner.</p><p class="lomuted">Some will search. Some will solve. Only one will claim the gold.</p></div>
+  <div class="lonote"><b>Registration preview.</b> Registration opens when the official rules are published. Nothing entered here is sent yet. <a href="#events">Back to Events</a></div>
+  <form id="loform">
+    <p class="lohint">Fields marked * are required. You must be at least 18 years of age to register.</p>
+    <fieldset><legend>01 / Participant information</legend><div class="log">
+      <label>Full legal name *<input name="full_name" autocomplete="name" required maxlength="150"></label>
+      <label>Treasure hunter alias<input name="alias" autocomplete="nickname" maxlength="100"></label>
+      <label>Email address *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Cell phone *<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+      <label>City *<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+      <label>State / Province *<input name="state" autocomplete="address-level1" required maxlength="100"></label>
+      <label>ZIP / Postal code<input name="postal_code" autocomplete="postal-code" maxlength="20"></label>
+      <label>Country *<input name="country" autocomplete="country-name" required maxlength="100"></label>
+    </div></fieldset>
+    <fieldset><legend>02 / Treasure hunting profile</legend>
+      <label>Have you participated in a treasure hunt before? *<select name="prior_experience" required><option value="">Select an answer</option><option>Yes</option><option>No</option></select></label>
+      <div style="height:14px"></div>
+      <label>Experience level *<select name="experience_level" required><option value="">Select your experience level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label>
+      <p style="font-weight:600;margin:16px 0 2px">Areas of expertise</p><p class="lohint">Select all that apply (optional).</p>
+      <div class="lochoices">
+        <label class="lochoice"><input type="checkbox" name="skills" value="Riddles and puzzles">Riddles and puzzles</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Cryptography and codebreaking">Cryptography and codebreaking</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="History and research">History and research</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Maps and navigation">Maps and navigation</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Outdoor exploration">Outdoor exploration</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Geocaching">Geocaching</label>
+      </div>
+      <label>Other expertise<input name="other_expertise" maxlength="200"></label>
+      <div style="height:14px"></div>
+      <label>What makes you believe you can find The Lost Ounce?<textarea name="motivation" maxlength="2000" placeholder="Tell us what sets you apart..."></textarea></label>
+    </fieldset>
+    <fieldset><legend>03 / Emergency contact</legend>
+      <p class="lohint">Optional. Provide only with the contact person's permission. For use in an emergency related to the hunt.</p>
+      <div class="log"><label class="lofull">Contact name<input name="emergency_name" maxlength="150"></label><label>Relationship<input name="emergency_relationship" maxlength="100"></label><label>Phone number<input name="emergency_phone" type="tel" maxlength="40"></label></div>
+    </fieldset>
+    <fieldset><legend>04 / Participant agreement</legend>
+      <p class="lohint">Please confirm each statement before submitting your registration.</p>
+      <div class="loagree">
+        <label class="lochoice"><input type="checkbox" name="age_confirmed" value="yes" required>I confirm that I am at least 18 years of age. *</label>
+        <label class="lochoice"><input type="checkbox" name="rules_agreed" value="yes" required>I agree to read and comply with the official rules of The Lost Ounce (coming soon) before participating. *</label>
+        <label class="lochoice"><input type="checkbox" name="safety_agreed" value="yes" required>I will conduct myself safely and legally, respect private property, avoid trespassing, and refrain from damaging property or disturbing wildlife. *</label>
+        <label class="lochoice"><input type="checkbox" name="fair_play_agreed" value="yes" required>I will not intentionally interfere with other participants. *</label>
+        <label class="lochoice"><input type="checkbox" name="prize_agreed" value="yes" required>I understand that registration does not guarantee a prize and that eligibility and discovery must be verified before the prize is awarded. *</label>
+        <label class="lochoice"><input type="checkbox" name="communications_agreed" value="yes" required>I agree to receive official communications related to The Lost Ounce. *</label>
+      </div>
+      <div class="log" style="margin-top:20px"><label>Electronic signature (type full legal name) *<input name="signature" required maxlength="150"></label><label>Date *<input name="signature_date" type="date" required></label></div>
+    </fieldset>
+    <p class="lohint">Official rules and privacy notice: coming soon.</p>
+    <button type="submit">Register for The Lost Ounce</button>
+    <p id="lostatus" role="status" aria-live="polite"></p>
+  </form>
+  <p class="lofoot">The gold is real. The challenge is intentional. The discovery is yours to make.</p>
+</div></div>
 </section>
 
 <!-- ============ YOGA ============ -->
@@ -527,10 +612,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </div></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v9)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v10)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v9: what changed</h3>
+  <h3 style="margin-top:6px">Preview v10: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce registration form</b> is now its own page, linked from the Lost Ounce card on Events ("Preview the registration form"). It keeps your form's questions and gold look. It's marked as a preview and doesn't send anything yet. When you're ready, we'll connect it so registrations email Info@bluffsnewera.com, and link the official rules and a privacy notice.</li></ol>
+  <h3>Preview v9: what changed</h3>
   <p style="font-size:15px;color:var(--muted)">Jakes, this version applies your answers from the v8 review. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
   <ol style="font-size:15px">
     <li><b>14 × 32 home</b> moved to <b>Homesite 12</b> (cards, Site Map, Gallery and the home page's featured homesites).</li>
@@ -629,7 +716,7 @@ const DIST=[
  ["On the water",[["Phillips Rd public boat launch","2.2 mi","about 7 min","Tennessee River boat launch near 468 Phillips Rd"],["Kellys Landing public boat launch","5.1 mi","about 12 min","Tennessee River boat launch at 1575 Kellys Landing Rd"]]],
  ["Airports",[["Nashville International Airport (BNA)","111 mi","about 2 hr 30 min","Nonstop flights nationwide"],["Memphis International Airport (MEM)","148 mi","about 3 hr 30 min","Second major airport option"]]]
 ];
-const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
+const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["lostounce","The Lost Ounce: Registration","Registration form preview (linked from Events); opens when official rules are published"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
 
 /* ---- renderers ---- */
 const ticks=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
@@ -822,6 +909,9 @@ function placeHL(){if(!HV||!ST)return;const W=ST.clientWidth,H=ST.clientHeight,v
  for(const [el,px,py] of pts){const x=ox+dw*px/100,y=oy+dh*py/100,ok=live&&x>40&&x<W*0.6&&y>60&&y<H-60;el.style.transform=`translate(${x}px,${y}px)`;el.classList.toggle('on',ok)}
  requestAnimationFrame(placeHL)}
 if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:true});requestAnimationFrame(placeHL)}
+{const lf=$('#loform'),ls=$('#lostatus'),d=new Date(),ld=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ lf.elements.signature_date.value=ld;lf.elements.signature_date.max=ld;
+ lf.addEventListener('submit',e=>{e.preventDefault();ls.textContent='This is a registration preview. Submissions are not connected yet. No information has been sent.'});}
 {const lb=$('#lb'),li=$('img',lb),lc=$('p',lb);let set=[],k=0;
  const show=()=>{li.src=set[k][0];lc.textContent=set[k][1];$$('.lbn',lb).forEach(b=>b.style.display=set.length>1?'':'none')};
  const open=(a,i)=>{set=a;k=i||0;show();lb.classList.add('on')};
