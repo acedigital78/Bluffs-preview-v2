@@ -126,8 +126,11 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 #mathmodal h5{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 #mathmodal .lto h5{color:var(--orange)}
 #mathmodal .lrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
-#mathmodal .lrow b{white-space:nowrap}
+#mathmodal .lrow b{white-space:nowrap;flex:none}#mathmodal .lrow span{min-width:0}
 #mathmodal .lrow.tot{border-bottom:0;font-weight:800;font-size:20px;padding-top:12px}
+#mathmodal .msub{margin:12px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#mathmodal .lrow.tot{font-size:18px}
+#mathmodal .mcol .lrow.tot:last-child,#mathmodal .mcol .lrow.tot{border-bottom:2px solid var(--line)}
 #mathmodal .mnote{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
 #mathmodal .mfine{margin:16px 0 18px;font-size:14px;color:var(--muted)}
 @media(max-width:640px){#mathmodal .lrow{font-size:16px}#mathmodal .lrow span{min-width:0}#mathmodal .mcol{padding:14px}#mathmodal .mcols{grid-template-columns:1fr}#mathmodal{align-items:flex-end;padding:0}#mathmodal .mbox{border-radius:16px 16px 0 0;max-height:90vh}}
@@ -144,6 +147,7 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 .ltobox p{margin:10px 0 0;font-size:12px;color:#c9d0bf;line-height:1.4}
 @media(max-width:520px){.ltobox .lgrid{grid-template-columns:1fr}}
 .homeprice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}.homeprice div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.homeprice span{display:block;font-size:12.5px;color:var(--muted)}.homeprice b{font-size:19px;color:var(--green)}.homeprice small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.homebox .hnote{font-size:12.5px;color:var(--muted);margin:-2px 0 10px;font-style:italic}
 .homebox h4{margin:0 0 6px;font-size:15.5px}
 .homebox .tag2{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green);background:#e4ead5;border-radius:20px;padding:3px 10px;margin-bottom:8px}
 .homebox ul.ticks li{font-size:14.5px;margin-bottom:4px}
@@ -678,10 +682,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v13)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v14)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v13: new</h3>
+  <h3 style="margin-top:6px">Preview v14: what changed</h3>
+  <ol style="font-size:15px"><li><b>Rent vs. Lease-to-Own pop-up:</b> each column is now split into Upfront (the $4,500 first/last/security deposit, plus the 25% down payment for Lease-to-Own) and Monthly; "Down payment: None" and "Flexible. The home stays Bluffs-owned." removed; the Lease-to-Own note now reads "You own the home after 60 payments."</li>
+  <li><b>Home photos</b> now note "This is the actual home for this site, pictured before delivery."</li></ol>
+  <h3>Preview v13: new</h3>
   <ol style="font-size:15px"><li><b>The Lost Ounce</b> is now a landing page built around your gold bar image ("Discover The Lost Ounce" on the Events page). The registration form is hidden for now and ready to switch back on when you are.</li></ol>
   <h3>Preview v12: what changed</h3>
   <ol style="font-size:15px">
@@ -750,11 +757,16 @@ const LB={
 };
 const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ltoMath=h=>`<button type="button" class="mathbtn" data-math="${h.lb}"><span class="mi" aria-hidden="true">＄</span><span><b>Rent or Lease-to-Own?</b><small>Tap to see the math, side by side</small></span><span class="ma" aria-hidden="true">→</span></button>`;
-const mathHTML=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60));
- return `<div class="mcols"><div class="mcol"><h5>Rent the home</h5><div class="lrow"><span>Home rent</span><b>${money(h.rentN)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow"><span>Down payment</span><b>None</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(h.rentN+1500)}</span></div><p class="mnote">Flexible. The home stays Bluffs-owned.</p></div>
- <div class="mcol lto"><h5>Lease-to-Own</h5><div class="lrow"><span>Home price</span><b>${money(h.buyN)}</b></div><div class="lrow"><span>25% down</span><b>${money(dn)}</b></div><div class="lrow"><span>Financed (10%, 60 mo)</span><b>${money(P)}</b></div><div class="lrow"><span>Home payment</span><b>${money(pm)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(pm+1500)}</span></div><p class="mnote">The home is yours after 60 payments.</p></div></div>
- <p class="mfine">Plus the $4,500 first/last/security deposit with either option. Figures are initial monthly payments; final terms are confirmed before signing.</p>`};
-const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
+const mathHTML=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60)),dep=4500;
+ const row=(a,b,c='')=>`<div class="lrow${c}"><span>${a}</span><b>${b}</b></div>`;
+ return `<div class="mcols"><div class="mcol"><h5>Rent the home</h5>
+ <div class="msub">Upfront</div>${row('First/last/security deposit',money(dep))}${row('Total upfront',money(dep),' tot')}
+ <div class="msub">Monthly</div>${row('Home rent',money(h.rentN))}${row('Homesite lease','$1,500.00')}${row('Monthly total',money(h.rentN+1500),' tot')}</div>
+ <div class="mcol lto"><h5>Lease-to-Own</h5>${row('Home price',money(h.buyN))}${row('Amount financed (10%, 60 months)',money(P))}
+ <div class="msub">Upfront</div>${row('25% down payment',money(dn))}${row('First/last/security deposit',money(dep))}${row('Total upfront',money(dn+dep),' tot')}
+ <div class="msub">Monthly</div>${row('Home payment',money(pm))}${row('Homesite lease','$1,500.00')}${row('Monthly total',money(pm+1500),' tot')}<p class="mnote">You own the home after 60 payments.</p></div></div>
+ <p class="mfine">Figures are initial monthly payments; final terms are confirmed before signing.</p>`};
+const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><p class="hnote">This is the actual home for this site, pictured before delivery.</p><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
 const POIS=[
  {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
  {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall.",img:"bubba-west.jpg",cap:"Bubba's Bluff, facing west"},
