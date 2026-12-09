@@ -161,7 +161,22 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 .evcard .kicker{color:var(--orange)}
 header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
 .lo{--lg:#e5c477;--lp:#171e19;--lb:#435046;background:#101511;color:#f5f1e8;padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
-.lo .lowrap{max-width:780px;margin:auto;padding:0 20px}
+.lo .lowrap{max-width:860px;margin:auto;padding:0 20px}
+.lo{background:radial-gradient(ellipse at 50% 32%,#0a1a10 0%,#030d07 55%,#101511 100%)}
+.lo .lobar{text-align:center;margin:0 auto}
+.lo .lobar img{width:min(640px,100%);height:auto;display:block;margin:auto;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 62%,transparent 100%)}
+.lo .lofacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px}
+.lo .lofacts div{border:1px solid var(--lb);border-radius:12px;padding:16px;text-align:center;background:rgba(23,30,25,.7)}
+.lo .lofacts b{display:block;color:var(--lg);font:400 30px/1.1 Fraunces,Georgia,serif;margin-bottom:6px}
+.lo .lofacts span{color:#c1c6be;font-size:14.5px;line-height:1.4}
+.lo .lointro{text-align:center;font-size:18px;line-height:1.6;max-width:640px;margin:0 auto 26px;color:#f5f1e8}
+.lo .losoon{text-align:center;border:1px solid var(--lg);border-radius:14px;padding:22px;background:rgba(229,196,119,.07)}
+.lo .losoon b{display:block;color:var(--lg);font:400 26px Fraunces,Georgia,serif}
+.lo .losoon span{display:block;color:#c1c6be;margin:4px 0 16px}
+.lo .lobtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lo .lobtn{display:inline-block;padding:13px 26px;border-radius:7px;background:var(--lg);color:#151910;font-weight:750;text-decoration:none}
+.lo .lobtn.ghost{background:transparent;color:var(--lg);border:1.5px solid var(--lg)}
+@media(max-width:640px){.lo .lofacts{grid-template-columns:1fr}}
 .lo .lohead{text-align:center;padding:10px 0 26px}
 .lo .loeye{color:var(--lg);font-size:12px;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
 .lo h1{color:var(--lg);font:400 clamp(42px,8vw,78px)/1.05 Fraunces,Georgia,serif;margin:14px 0}
@@ -502,7 +517,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section data-page="events">
   <div class="phero"><div class="wrap"><div class="kicker">Events at The Bluffs</div><h1>Good fun for a good cause.</h1><p class="lead">All proceeds from Bluffs events go to The Bluffs Animal Sanctuary, Perry County and Linden.</p></div></div>
   <div class="band"><div class="wrap grid g2">
-    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates and official rules are coming soon.</p><a class="btn" href="#lostounce">Preview the registration form</a></div>
+    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates and official rules are coming soon.</p><a class="btn" href="#lostounce">Discover The Lost Ounce</a></div>
     <div class="card evcard"><div class="kicker">Fitness competition</div><h3>Run, Swim, Bike</h3><p>A fitness competition that combines swimming, biking and running, in Linden and right here on the Bluffs property.</p><ul class="ticks"><li>Swim, bike and run legs</li><li>Courses in Linden and on the Bluffs property</li></ul><p class="fine">Dates, registration and course details are coming soon.</p></div>
   </div>
   <div class="wrap row" style="margin-top:24px"><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Bluffs%20events">Get event updates</a><a class="btn ghost" href="#map" style="color:var(--green)">See the property map</a></div></div>
@@ -511,8 +526,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <!-- ============ LOST OUNCE REGISTRATION ============ -->
 <section data-page="lostounce">
 <div class="lo"><div class="lowrap">
-  <div class="lohead"><div class="loeye">Expert-level treasure hunt</div><h1>The Lost Ounce</h1><p class="loprize">One treasure. One troy ounce of gold. One winner.</p><p class="lomuted">Some will search. Some will solve. Only one will claim the gold.</p></div>
-  <div class="lonote"><b>Registration preview.</b> Registration opens when the official rules are published. Nothing entered here is sent yet. <a href="#events">Back to Events</a></div>
+  <div class="lohead"><div class="loeye">Expert-level treasure hunt</div><h1>The Lost Ounce</h1></div>
+  <div class="lobar"><img src="lost-ounce-bar.jpg" alt="A 1 troy ounce gold bar stamped with the Bluffs at New Era logo"></div>
+  <div class="lohead" style="padding-top:6px"><p class="loprize">One treasure. One troy ounce of gold. One winner.</p><p class="lomuted">Some will search. Some will solve. Only one will claim the gold.</p></div>
+  <div class="lofacts">
+    <div><b>1 troy oz</b><span>of gold, the first year's treasure</span></div>
+    <div><b>+ ½ oz</b><span>added to the treasure every year after</span></div>
+    <div><b>100%</b><span>of proceeds to The Bluffs Animal Sanctuary, Perry County and Linden</span></div>
+  </div>
+  <p class="lointro">An expert-level scavenger hunt. The first clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p>
+  <div class="losoon"><b>Registration opens soon.</b><span>Dates and official rules are on the way.</span><div class="lobtns"><a class="lobtn" href="mailto:Info@bluffsnewera.com?subject=The%20Lost%20Ounce%20updates">Get notified</a><a class="lobtn ghost" href="#events">Back to Events</a></div></div>
+  <div hidden aria-hidden="true">
   <form id="loform">
     <p class="lohint">Fields marked * are required. You must be at least 18 years of age to register.</p>
     <fieldset><legend>01 / Participant information</legend><div class="log">
@@ -562,6 +586,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <button type="submit">Register for The Lost Ounce</button>
     <p id="lostatus" role="status" aria-live="polite"></p>
   </form>
+  </div>
   <p class="lofoot">The gold is real. The challenge is intentional. The discovery is yours to make.</p>
 </div></div>
 </section>
@@ -653,10 +678,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v12)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v13)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v12: what changed</h3>
+  <h3 style="margin-top:6px">Preview v13: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce</b> is now a landing page built around your gold bar image ("Discover The Lost Ounce" on the Events page). The registration form is hidden for now and ready to switch back on when you are.</li></ol>
+  <h3>Preview v12: what changed</h3>
   <ol style="font-size:15px">
     <li><b>"See the math" is now a big orange button</b> on each home ("Rent or Lease-to-Own? Tap to see the math"). It opens a large, easy-to-read pop-up with both options side by side.</li>
     <li><b>Home photos</b> on the homesite cards are taller and centered on the porch and front door.</li>
@@ -777,7 +804,7 @@ const DIST=[
  ["On the water",[["Phillips Rd public boat launch","2.2 mi","about 7 min","Tennessee River boat launch near 468 Phillips Rd"],["Kellys Landing public boat launch","5.1 mi","about 12 min","Tennessee River boat launch at 1575 Kellys Landing Rd"]]],
  ["Airports",[["Nashville International Airport (BNA)","111 mi","about 2 hr 30 min","Nonstop flights nationwide"],["Memphis International Airport (MEM)","148 mi","about 3 hr 30 min","Second major airport option"]]]
 ];
-const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["lostounce","The Lost Ounce: Registration","Registration form preview (linked from Events); opens when official rules are published"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
+const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["lostounce","The Lost Ounce","Landing page for the gold treasure hunt (linked from Events); registration opens soon"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
 
 /* ---- renderers ---- */
 const ticks=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
