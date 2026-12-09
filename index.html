@@ -168,7 +168,27 @@ header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
 .lo .lowrap{max-width:860px;margin:auto;padding:0 20px}
 .lo{background:radial-gradient(ellipse at 50% 32%,#0a1a10 0%,#030d07 55%,#101511 100%)}
 .lo .lobar{text-align:center;margin:0 auto}
-.lo .lobar img{width:min(640px,100%);height:auto;display:block;margin:auto;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 62%,transparent 100%)}
+.lo .lofig{margin:0 auto;position:relative;width:min(700px,100%);container-type:inline-size}
+.lo .lofig img{width:100%;height:auto;display:block;filter:brightness(.9) saturate(.9);-webkit-mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%);mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%)}
+.lo #loplate{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;padding:0}
+.lo #loplate:focus-visible{outline:2px solid var(--lg);outline-offset:3px}
+.lo #lodigits{position:absolute;inset:66% 35% 18% 33%;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#4c300e;font:bold 4.4cqw Georgia,serif;letter-spacing:.1em;text-shadow:0 1px #ffe4a6}
+.lo #lostat{margin:4px 0 0;color:#b5a487;font:14px Georgia,serif;letter-spacing:.14em;text-align:center}
+.lo .lotap{margin:4px 0 0;text-align:center;color:var(--lg);font-size:14px;font-weight:600;animation:lopulse 2.4s ease-in-out infinite}
+@keyframes lopulse{0%,100%{opacity:.55}50%{opacity:1}}
+#lopanel{color:#f6dfad;background:#171510;border:1px solid #b99a56;border-radius:12px;width:min(28rem,calc(100% - 2rem));padding:1.5rem}
+.lo #lopanel form{background:none;border:0;padding:0;border-radius:0}
+#lopanel::backdrop{background:rgba(0,0,0,.75)}
+#lopanel h2{font:400 26px Fraunces,Georgia,serif;margin:0 0 12px;color:#e5c477}
+#loverse{white-space:pre-line;line-height:1.55;font-size:16px}
+#lopanel label{display:block;font-weight:600;font-size:14.5px}
+#lopanel input{display:block;width:100%;margin:6px 0 14px;padding:10px;color:#fff;background:#050d07;border:1px solid #b99a56;border-radius:6px;font:16px Figtree,sans-serif}
+#loslots{display:none;gap:6px;margin:14px 0}
+#loslots input{text-align:center;min-width:0;margin:0;padding:8px 0}
+#loslots input:disabled{opacity:.65}
+#lofeedback{color:#ffe0aa;min-height:1em}
+#lopanel button{color:#161007;background:#e4c57c;border:1px solid #e4c57c;border-radius:6px;padding:9px 14px;font:600 15px Figtree,sans-serif;cursor:pointer}
+#lopanel #loclose{margin-left:8px;background:transparent;color:#e4c57c}
 .lo .lofacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px}
 .lo .lofacts div{border:1px solid var(--lb);border-radius:12px;padding:16px;text-align:center;background:rgba(23,30,25,.7)}
 .lo .lofacts b{display:block;color:var(--lg);font:400 30px/1.1 Fraunces,Georgia,serif;margin-bottom:6px}
@@ -531,7 +551,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section data-page="lostounce">
 <div class="lo"><div class="lowrap">
   <div class="lohead"><div class="loeye">Expert-level treasure hunt</div><h1>The Lost Ounce</h1></div>
-  <div class="lobar"><img src="lost-ounce-bar.jpg" alt="A 1 troy ounce gold bar stamped with the Bluffs at New Era logo"></div>
+  <div class="lobar"><figure class="lofig"><img src="lost-ounce-bar.jpg" alt="A gold bar stamped with the oval Bluffs at New Era logo, 1 TROY OZ and 999.9, with a blank serial-number plate."><button id="loplate" type="button" aria-haspopup="dialog" aria-label="Tap the gold bar for your first clue"></button><span id="lodigits" aria-label="Serial number"></span></figure><p id="lostat" role="status"></p><p class="lotap">Tap the gold bar for your first clue</p></div>
+  <dialog id="lopanel" aria-labelledby="lotitle"><form id="lohunt"><h2 id="lotitle"></h2><p id="loverse"></p><div id="loanswerrow"><label for="loanswer">Your answer</label><input id="loanswer" autocomplete="off"></div><div id="loslots"></div><p id="lofeedback" role="status"></p><button id="losubmit">Check answer</button><button id="loclose" type="button">Close</button></form></dialog>
   <div class="lohead" style="padding-top:6px"><p class="loprize">One treasure. One troy ounce of gold. One winner.</p><p class="lomuted">Some will search. Some will solve. Only one will claim the gold.</p></div>
   <div class="lofacts">
     <div><b>1 troy oz</b><span>of gold, the first year's treasure</span></div>
@@ -682,10 +703,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v14)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v15)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v14: what changed</h3>
+  <h3 style="margin-top:6px">Preview v15: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce riddle game</b> is now on the Lost Ounce page: tap the gold bar, solve each clue and stamp the recovered digit into the serial plate. Your six sample clues and the final-clue preview are in, using your higher-resolution gold bar.</li></ol>
+  <h3>Preview v14: what changed</h3>
   <ol style="font-size:15px"><li><b>Rent vs. Lease-to-Own pop-up:</b> each column is now split into Upfront (the $4,500 first/last/security deposit, plus the 25% down payment for Lease-to-Own) and Monthly; "Down payment: None" and "Flexible. The home stays Bluffs-owned." removed; the Lease-to-Own note now reads "You own the home after 60 payments."</li>
   <li><b>Home photos</b> now note "This is the actual home for this site, pictured before delivery."</li></ol>
   <h3>Preview v13: new</h3>
@@ -1009,6 +1032,33 @@ function placeHL(){if(!HV||!ST)return;const W=ST.clientWidth,H=ST.clientHeight,v
  for(const [el,px,py] of pts){const x=ox+dw*px/100,y=oy+dh*py/100,ok=live&&x>40&&x<W*0.6&&y>60&&y<H-60;el.style.transform=`translate(${x}px,${y}px)`;el.classList.toggle('on',ok)}
  requestAnimationFrame(placeHL)}
 if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:true});requestAnimationFrame(placeHL)}
+{const clues=[
+  {title:'The Waterfall',text:'Follow the first drop of each line.\n\nRain gathers at the edge of the bluff.\nIn a silver thread, it falls.\nVines cling to the ledge.\nEchoes rise from below.\nRipples carry the sound away.\n\nWhat five-letter word is hidden here?',answer:'river',slot:3,digit:'8'},
+  {title:'The Overlook',text:'Face the sunrise. Turn left a quarter turn. Which compass direction are you facing?',answer:'north',slot:0,digit:'4'},
+  {title:'The Ledger',text:'A ledger lists four deliveries in ounces: 3, 6, 12, 24. Each weighs twice the last. Enter the weight of the next delivery in digits.',answer:'48',slot:5,digit:'6'},
+  {title:'The Mirror',text:'The engraver cut this word backward into his die: FFULB. What word appears when he stamps it?',answer:'bluff',slot:2,digit:'7'},
+  {title:'The Letter Scale',text:'On this scale A weighs 1, B weighs 2, and each letter gains one. Weigh G, O, L and D together. Enter the total in digits.',answer:'38',slot:1,digit:'1'},
+  {title:'The Maker\u2019s Mark',text:'Look at the stamp on the bar. What four digits mark its purity? Enter them with the decimal point exactly as stamped.',answer:'999.9',slot:4,digit:'3'}];
+ const g=id=>document.getElementById(id),panel=g('lopanel');let ix=0,earned=false,verified=false,mode;const serial=Array(6).fill('');
+ const upd=()=>{g('lodigits').textContent=serial.map(d=>d||'\uFF3F').join('');g('lostat').textContent=ix+' of 6 digits stamped';
+  const lbl=verified?'Read final clue':ix===6?'Verify serial':earned?'Stamp recovered digit':ix?'Open next clue':'Tap the gold bar for your first clue';
+  g('loplate').setAttribute('aria-label',lbl);document.querySelector('.lo .lotap').textContent=lbl};
+ const show=nx=>{mode=nx;const c=clues[ix];g('loanswerrow').hidden=nx!=='clue';g('loslots').style.display=nx==='stamp'?'flex':'none';g('lofeedback').textContent='';g('loanswer').value='';
+  if(nx==='clue'){g('lotitle').textContent='Clue 0'+(ix+1)+' \u00b7 '+c.title;g('loverse').textContent=c.text;g('losubmit').textContent='Check answer'}
+  else if(nx==='reward'||nx==='stamp'){g('lotitle').textContent=nx==='reward'?'A digit recovered':'Stamp the gold bar';g('loverse').textContent='Your digit is '+c.digit+'. Enter it in space '+(c.slot+1)+' from the left.';g('losubmit').textContent=nx==='reward'?'Return to gold bar':'Stamp digit';
+   if(nx==='stamp')g('loslots').replaceChildren(...serial.map((d,i)=>{const el=document.createElement('input');el.value=d;el.disabled=!!d;el.maxLength=1;el.inputMode='numeric';el.setAttribute('aria-label','Serial space '+(i+1));return el}))}
+  else{g('lotitle').textContent=nx==='verify'?'The completed serial':'The reverse of the bar';g('loverse').textContent=nx==='verify'?serial.join(' '):'Preview final clue\n\nI wear the river as a ribbon at my feet. Find my name on the map where the bluff and the skyline meet.';g('losubmit').textContent=nx==='verify'?'Verify serial':'Back to the bar'}
+  if(!panel.open)panel.showModal();(nx==='clue'?g('loanswer'):nx==='stamp'?g('loslots').children[c.slot]:g('losubmit')).focus()};
+ g('loplate').onclick=()=>show(verified?'final':ix===6?'verify':earned?'stamp':'clue');
+ g('loclose').onclick=()=>panel.close();
+ g('lohunt').onsubmit=e=>{e.preventDefault();const c=clues[ix];
+  if(mode==='clue'){if(g('loanswer').value.trim().toLowerCase()!==c.answer){g('lofeedback').textContent='That answer doesn\u2019t unlock the digit. Try again.';return}earned=true;upd();show('reward')}
+  else if(mode==='reward'){panel.close()}
+  else if(mode==='stamp'){const sl=[...g('loslots').children];if(sl.some((el,i)=>el.value!==(i===c.slot?c.digit:serial[i]))){g('lofeedback').textContent='Check the digit and its numbered space.';return}serial[c.slot]=c.digit;ix++;earned=false;upd();panel.close()}
+  else if(mode==='verify'&&clues.every(c=>serial[c.slot]===c.digit)){verified=true;upd();show('final')}
+  else panel.close()};
+ addEventListener('hashchange',()=>{if(panel.open)panel.close()});
+ upd();}
 {const lf=$('#loform'),ls=$('#lostatus'),d=new Date(),ld=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  lf.elements.signature_date.value=ld;lf.elements.signature_date.max=ld;
  lf.addEventListener('submit',e=>{e.preventDefault();ls.textContent='This is a registration preview. Submissions are not connected yet. No information has been sent.'});}
