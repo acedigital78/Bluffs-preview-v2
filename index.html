@@ -102,6 +102,21 @@ section[data-page=amenities] .olob .row{display:none}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);cursor:zoom-in;font:inherit;font-size:12.5px;padding:0}
 .homebox{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf7ee}
+.earnbtn{color:var(--green)}
+.dark .earnbtn{color:#f3efe2;border-color:#f3efe2}.dark .earnbtn:hover{background:#f3efe2;color:var(--green)}
+.dark .card .fineprint{color:#dfe4d6}
+.ltomath{margin:0 0 12px}
+.ltomath summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--orange);border-bottom:1px dashed var(--orange);padding-bottom:1px}
+.ltomath summary::-webkit-details-marker{display:none}
+.ltomath summary::after{content:"+";font-weight:800}.ltomath[open] summary::after{content:"–"}
+.ltobox{position:relative;margin-top:10px;background:var(--deep,#1f2a21);color:#f3efe2;border-radius:10px;padding:14px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ltobox::before{content:"";position:absolute;top:-7px;left:22px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+.ltobox h5{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#e9b48a}
+.ltobox .lrow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ltobox .lrow:last-of-type{border-bottom:0}.ltobox .lrow.tot{font-weight:800;font-size:15px}
+.ltobox .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ltobox p{margin:10px 0 0;font-size:12px;color:#c9d0bf;line-height:1.4}
+@media(max-width:520px){.ltobox .lgrid{grid-template-columns:1fr}}
 .homeprice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}.homeprice div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.homeprice span{display:block;font-size:12.5px;color:var(--muted)}.homeprice b{font-size:19px;color:var(--green)}.homeprice small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 .homebox h4{margin:0 0 6px;font-size:15.5px}
 .homebox .tag2{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green);background:#e4ead5;border-radius:20px;padding:3px 10px;margin-bottom:8px}
@@ -337,9 +352,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="kicker">Managed rental program</div>
       <h2>Your home earns while you're away.</h2>
       <p>Rent your tiny home for short stays or longer terms when you're traveling. You choose the dates, and on-site management handles guests, cleaning and check-in.</p>
-      <a class="btn" href="#rental">How the Rental Program Works</a>
     </div>
-    <div class="card"><h3>The 30% management fee covers</h3><ul class="ticks" data-list="feecover"></ul></div>
+    <div class="card"><h3>The 30% management fee covers</h3><ul class="ticks" data-list="feecover"></ul><p class="fineprint" style="margin-bottom:16px">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn" href="#rental">How the Rental Program Works</a></div>
   </div></div>
 
   <div class="band alt"><div class="wrap">
@@ -612,10 +626,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </div></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v10)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v11)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v10: new</h3>
+  <h3 style="margin-top:6px">Preview v11: what changed</h3>
+  <ol style="font-size:15px">
+    <li><b>Lease-to-Own math:</b> each home now has "See the math: rent vs. Lease-to-Own." Hover (computer) or tap (phone) to open it. Homesite 1: rent $1,900/mo total, or Lease-to-Own $10,000 down and $2,137.41/mo. Homesite 12: rent $2,000/mo total, or Lease-to-Own $13,750 down and $2,376.44/mo.</li>
+    <li><b>Full-size photos:</b> both homes (3 photos each), Bubba's Bluff, the waterfall, the eagles and the driveway.</li>
+    <li><b>"Earn while you're away" card:</b> the fine print and the "See the Rental Program" button are now easy to read on the dark green background.</li>
+    <li><b>Home page rental section:</b> the "How the Rental Program Works" button now sits below the management fee list.</li>
+  </ol>
+  <h3>Preview v10: new</h3>
   <ol style="font-size:15px"><li><b>The Lost Ounce registration form</b> is now its own page, linked from the Lost Ounce card on Events ("Preview the registration form"). It keeps your form's questions and gold look. It's marked as a preview and doesn't send anything yet. When you're ready, we'll connect it so registrations email Info@bluffsnewera.com, and link the official rules and a privacy notice.</li></ol>
   <h3>Preview v9: what changed</h3>
   <p style="font-size:15px;color:var(--muted)">Jakes, this version applies your answers from the v8 review. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
@@ -647,7 +668,7 @@ const ADDONS={barn:[["Small barn, 8 × 12 ft","$160 / mo","barnS"],["Large barn,
 const FEECOVER=["VRBO or other platform listing creation and optimization","Photography and marketing coordination","Nightly pricing and calendar management","Guest screening and communications","Reservations, check-in and checkout","Cleaning coordination","Maintenance coordination","Monthly owner statements and accounting"];
 const LIFEFLIGHT=`<div class="card"><h3>AirMedCare Life Flight membership</h3><p><b>Your escape comes with a backup plan.</b> Every lease includes AirMedCare Network emergency air ambulance membership, plus international Fly-U-Home benefits, for you and eligible members of your household.</p><p>The Bluffs also has an onsite, LifeFlight-approved helipad for emergency medical evacuation, steps from your home.</p><p class="fineprint">Membership benefits apply for one year and are subject to enrollment, household eligibility and program terms. Helicopter service is subject to medical necessity, aircraft availability, weather and safe landing conditions. Learn more at AirMedCareNetwork.com.</p></div>`;
 const STEW=`<div class="card"><h3>Home Stewardship Program</h3><p>Away for a while? Staff at The Bluffs look after your home and homesite while you're gone, and keep you posted that everything looks great.</p><ul class="ticks" style="margin:0"><li>Daily exterior checks of your home</li><li>Your homesite kept maintained</li><li>Any issues noted and reported to you</li><li>Regular updates while you're away</li></ul></div>`;
-const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a while? Put your home in the Managed Rental Program and let it earn for you. You choose the dates; Bluffs staff screens every guest and handles check-in, cleaning and turnover.</p><p class="fineprint">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn ghost" href="#rental" style="color:var(--green)">See the Rental Program</a></div>`;
+const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a while? Put your home in the Managed Rental Program and let it earn for you. You choose the dates; Bluffs staff screens every guest and handles check-in, cleaning and turnover.</p><p class="fineprint">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn ghost earnbtn" href="#rental">See the Rental Program</a></div>`;
 const BENEFITS=LIFEFLIGHT+STEW;
 const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
 const OPTIONS=[
@@ -657,8 +678,8 @@ const OPTIONS=[
 ];
 const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>({n,status:"Available"}));
 const HOMES={
- 1:{title:"12 × 24 ft tiny home",lb:"home1",rent:"$400 / mo",buy:"$40,000",img:"homeB-1.jpg",feats:["12 × 24 ft, plus a 4 × 8 ft porch","221 sq. ft., open concept","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","12,000 BTU mini-split heating and cooling"]},
- 12:{title:"14 × 32 ft tiny home",lb:"home12",rent:"$500 / mo",buy:"$55,000",img:"homeA-1.jpg",feats:["14 × 32 ft, plus a 4 ft porch","351 sq. ft., 1 bedroom, 1 bath","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","Refrigerator water hookup","12,000 BTU mini-split heating and cooling","Fully inspected"]}
+ 1:{title:"12 × 24 ft tiny home",lb:"home1",rent:"$400 / mo",buy:"$40,000",rentN:400,buyN:40000,img:"homeB-1.jpg",feats:["12 × 24 ft, plus a 4 × 8 ft porch","221 sq. ft., open concept","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","12,000 BTU mini-split heating and cooling"]},
+ 12:{title:"14 × 32 ft tiny home",lb:"home12",rent:"$500 / mo",buy:"$55,000",rentN:500,buyN:55000,img:"homeA-1.jpg",feats:["14 × 32 ft, plus a 4 ft porch","351 sq. ft., 1 bedroom, 1 bath","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","Refrigerator water hookup","12,000 BTU mini-split heating and cooling","Fully inspected"]}
 };
 const LB={
  home1:[["homeB-1.jpg","Homesite 1 home: 12 × 24 ft, 221 sq. ft."],["homeB-2.jpg","Homesite 1 home"],["homeB-3.jpg","Homesite 1 home"]],
@@ -666,7 +687,13 @@ const LB={
  barnS:[["barn-small.jpg","Small barn, 8 × 12 ft: $160 / mo"]],
  barnL:[["barn-large.jpg","Large barn, 12 × 24 ft: $400 / mo"]]
 };
-const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b></div></div><ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ltoMath=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60));
+ return `<details class="ltomath"><summary>See the math: rent vs. Lease-to-Own</summary><div class="ltobox"><div class="lgrid">
+ <div><h5>Rent the home</h5><div class="lrow"><span>Home rent</span><b>${money(h.rentN)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(h.rentN+1500)}</span></div><div class="lrow"><span>Down payment</span><b>None</b></div></div>
+ <div><h5>Lease-to-Own</h5><div class="lrow"><span>Home price</span><b>${money(h.buyN)}</b></div><div class="lrow"><span>25% down</span><b>${money(dn)}</b></div><div class="lrow"><span>Financed (10%, 60 mo)</span><b>${money(P)}</b></div><div class="lrow"><span>Home payment</span><b>${money(pm)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(pm+1500)}</span></div></div>
+ </div><p>Lease-to-Own: you own the home after 60 payments. Plus the $4,500 first/last/security deposit with either option. Figures are initial monthly payments; final terms are confirmed before signing.</p></div></details>`};
+const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
 const POIS=[
  {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
  {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall.",img:"bubba-west.jpg",cap:"Bubba's Bluff, facing west"},
@@ -921,6 +948,7 @@ if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:tr
   if(e.target.closest('.lbn')){k=(k+(e.target.closest('.next')?1:set.length-1))%set.length;show()}});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight'){k=(k+1)%set.length;show()}if(e.key==='ArrowLeft'){k=(k+set.length-1)%set.length;show()}});}
 addEventListener('hashchange',()=>$('#lb').classList.remove('on'));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('mouseover',e=>{const d=e.target.closest('.ltomath');if(d&&!d.open&&e.target.closest('summary'))d.open=true});}
 route();
 }
 </script>
