@@ -105,6 +105,32 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 .earnbtn{color:var(--green)}
 .dark .earnbtn{color:#f3efe2;border-color:#f3efe2}.dark .earnbtn:hover{background:#f3efe2;color:var(--green)}
 .dark .card .fineprint{color:#dfe4d6}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:560px){.price-t{font-size:14px}.price-t th,.price-t td{padding:8px 9px}}
+.lot .ph.hasimg{height:auto;aspect-ratio:4/3;background-size:cover;background-position:center 60%;background-repeat:no-repeat}
+.mathbtn{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 14px;padding:12px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--orange),#d9783f);color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 6px 18px rgba(184,86,40,.35);animation:mpulse 2.4s ease-in-out infinite;transition:transform .15s}
+.mathbtn:hover{transform:translateY(-2px)}
+.mathbtn .mi{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.mathbtn b{display:block;font-size:16px}.mathbtn small{display:block;font-size:13px;opacity:.92}.mathbtn .ma{margin-left:auto;font-size:22px;font-weight:700}
+@keyframes mpulse{0%,100%{box-shadow:0 6px 18px rgba(184,86,40,.35)}50%{box-shadow:0 6px 26px rgba(184,86,40,.7)}}
+@media(prefers-reduced-motion:reduce){.mathbtn{animation:none}}
+#mathmodal{position:fixed;inset:0;z-index:320;background:rgba(15,20,16,.78);display:none;align-items:center;justify-content:center;padding:18px}
+#mathmodal.on{display:flex}
+#mathmodal .mbox{position:relative;background:#fbf8ef;color:var(--ink);border-radius:16px;width:min(820px,100%);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#mathmodal .mx{position:absolute;top:14px;right:14px;background:none;border:1.5px solid var(--line);border-radius:30px;padding:7px 14px;font:600 14px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+#mathmodal .mkick{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#mathmodal h3{margin:6px 0 18px;font-size:clamp(22px,3vw,28px);padding-right:90px}
+#mathmodal .mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#mathmodal .mcol{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+#mathmodal .mcol.lto{border-color:var(--orange);background:#fff7f0}
+#mathmodal h5{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+#mathmodal .lto h5{color:var(--orange)}
+#mathmodal .lrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+#mathmodal .lrow b{white-space:nowrap}
+#mathmodal .lrow.tot{border-bottom:0;font-weight:800;font-size:20px;padding-top:12px}
+#mathmodal .mnote{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+#mathmodal .mfine{margin:16px 0 18px;font-size:14px;color:var(--muted)}
+@media(max-width:640px){#mathmodal .lrow{font-size:16px}#mathmodal .lrow span{min-width:0}#mathmodal .mcol{padding:14px}#mathmodal .mcols{grid-template-columns:1fr}#mathmodal{align-items:flex-end;padding:0}#mathmodal .mbox{border-radius:16px 16px 0 0;max-height:90vh}}
 .ltomath{margin:0 0 12px}
 .ltomath summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--orange);border-bottom:1px dashed var(--orange);padding-bottom:1px}
 .ltomath summary::-webkit-details-marker{display:none}
@@ -353,7 +379,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <h2>Your home earns while you're away.</h2>
       <p>Rent your tiny home for short stays or longer terms when you're traveling. You choose the dates, and on-site management handles guests, cleaning and check-in.</p>
     </div>
-    <div class="card"><h3>The 30% management fee covers</h3><ul class="ticks" data-list="feecover"></ul><p class="fineprint" style="margin-bottom:16px">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn" href="#rental">How the Rental Program Works</a></div>
+    <div class="card"><h3>What The Bluffs manages for you</h3><ul class="ticks" data-list="feecover"></ul><p class="fineprint" style="margin-bottom:16px">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn" href="#rental">How the Rental Program Works</a></div>
   </div></div>
 
   <div class="band alt"><div class="wrap">
@@ -462,7 +488,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="phero"><div class="wrap"><div class="kicker">Managed rental program</div><h1>Your home. Your freedom. Its own income stream.</h1><p class="lead">Rent your tiny home for short stays (Airbnb, VRBO) or longer terms and offset your living costs while you travel.</p></div></div>
   <div class="band"><div class="wrap grid g2">
     <div><h2>How it works</h2><ol style="padding-left:22px;font-size:17px"><li style="margin-bottom:10px">You choose when your home is available.</li><li style="margin-bottom:10px">Management lists your home and screens every guest.</li><li><b>Bluffs staff handles the rest!</b></li></ol></div>
-    <div class="card"><h3>The 30% management fee covers</h3><ul class="ticks" data-list="feecover"></ul><p style="color:var(--muted);font-size:14.5px;margin:0">A management fee of 30% of gross rent applies. The Bluffs does not guarantee occupancy or rental income.</p></div>
+    <div class="card"><h3>What The Bluffs manages for you</h3><ul class="ticks" data-list="feecover"></ul><p style="color:var(--muted);font-size:14.5px;margin:0">A management fee of 30% of gross rent applies. The Bluffs does not guarantee occupancy or rental income.</p></div>
   </div></div>
 </section>
 
@@ -625,11 +651,19 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <p style="margin:30px 0 0;font-size:13.5px;color:#9aa293">© 2026 The Bluffs at New Era · Linden, Tennessee</p>
 </div></footer>
 
+<div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v11)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v12)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v11: what changed</h3>
+  <h3 style="margin-top:6px">Preview v12: what changed</h3>
+  <ol style="font-size:15px">
+    <li><b>"See the math" is now a big orange button</b> on each home ("Rent or Lease-to-Own? Tap to see the math"). It opens a large, easy-to-read pop-up with both options side by side.</li>
+    <li><b>Home photos</b> on the homesite cards are taller and centered on the porch and front door.</li>
+    <li><b>"The 30% management fee covers"</b> is now "What The Bluffs manages for you." The 30% fee note stays in the fine print.</li>
+    <li><b>Option buttons</b> now just say "Inquire."</li>
+  </ol>
+  <h3>Preview v11: what changed</h3>
   <ol style="font-size:15px">
     <li><b>Lease-to-Own math:</b> each home now has "See the math: rent vs. Lease-to-Own." Hover (computer) or tap (phone) to open it. Homesite 1: rent $1,900/mo total, or Lease-to-Own $10,000 down and $2,137.41/mo. Homesite 12: rent $2,000/mo total, or Lease-to-Own $13,750 down and $2,376.44/mo.</li>
     <li><b>Full-size photos:</b> both homes (3 photos each), Bubba's Bluff, the waterfall, the eagles and the driveway.</li>
@@ -672,9 +706,9 @@ const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a 
 const BENEFITS=LIFEFLIGHT+STEW;
 const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
 const OPTIONS=[
- {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"initial monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire About the Homesite Lease"},
- {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"initial monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire About the Home & Homesite Lease"},
- {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"initial monthly payment",intro:"Purchase your tiny home over five years while leasing your homesite. Based on a home value of $65,000.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire About Lease-to-Own"}
+ {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"initial monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
+ {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"initial monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
+ {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"initial monthly payment",intro:"Purchase your tiny home over five years while leasing your homesite. Based on a home value of $65,000.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire"}
 ];
 const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>({n,status:"Available"}));
 const HOMES={
@@ -688,11 +722,11 @@ const LB={
  barnL:[["barn-large.jpg","Large barn, 12 × 24 ft: $400 / mo"]]
 };
 const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const ltoMath=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60));
- return `<details class="ltomath"><summary>See the math: rent vs. Lease-to-Own</summary><div class="ltobox"><div class="lgrid">
- <div><h5>Rent the home</h5><div class="lrow"><span>Home rent</span><b>${money(h.rentN)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(h.rentN+1500)}</span></div><div class="lrow"><span>Down payment</span><b>None</b></div></div>
- <div><h5>Lease-to-Own</h5><div class="lrow"><span>Home price</span><b>${money(h.buyN)}</b></div><div class="lrow"><span>25% down</span><b>${money(dn)}</b></div><div class="lrow"><span>Financed (10%, 60 mo)</span><b>${money(P)}</b></div><div class="lrow"><span>Home payment</span><b>${money(pm)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(pm+1500)}</span></div></div>
- </div><p>Lease-to-Own: you own the home after 60 payments. Plus the $4,500 first/last/security deposit with either option. Figures are initial monthly payments; final terms are confirmed before signing.</p></div></details>`};
+const ltoMath=h=>`<button type="button" class="mathbtn" data-math="${h.lb}"><span class="mi" aria-hidden="true">＄</span><span><b>Rent or Lease-to-Own?</b><small>Tap to see the math, side by side</small></span><span class="ma" aria-hidden="true">→</span></button>`;
+const mathHTML=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60));
+ return `<div class="mcols"><div class="mcol"><h5>Rent the home</h5><div class="lrow"><span>Home rent</span><b>${money(h.rentN)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow"><span>Down payment</span><b>None</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(h.rentN+1500)}</span></div><p class="mnote">Flexible. The home stays Bluffs-owned.</p></div>
+ <div class="mcol lto"><h5>Lease-to-Own</h5><div class="lrow"><span>Home price</span><b>${money(h.buyN)}</b></div><div class="lrow"><span>25% down</span><b>${money(dn)}</b></div><div class="lrow"><span>Financed (10%, 60 mo)</span><b>${money(P)}</b></div><div class="lrow"><span>Home payment</span><b>${money(pm)}</b></div><div class="lrow"><span>Homesite lease</span><b>$1,500.00</b></div><div class="lrow tot"><span>Monthly total</span><span>${money(pm+1500)}</span></div><p class="mnote">The home is yours after 60 payments.</p></div></div>
+ <p class="mfine">Plus the $4,500 first/last/security deposit with either option. Figures are initial monthly payments; final terms are confirmed before signing.</p>`};
 const homeBox=n=>{const h=HOMES[n];if(!h)return'';return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
 const POIS=[
  {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
@@ -772,7 +806,7 @@ const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
 $$('.opts').forEach(e=>e.innerHTML=optHTML);
 
 const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>4,000 sq. ft.</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
-const lotCard=l=>`<div class="card lot"><div class="ph"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
+const lotCard=l=>`<div class="card lot"><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
   <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
   <div class="row"><a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a><a class="btn ghost" href="#map" data-showlot="${l.n}" style="color:var(--green)">On Map</a></div></div></div>`;
 $$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(lotCard).join(''));
@@ -948,7 +982,12 @@ if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:tr
   if(e.target.closest('.lbn')){k=(k+(e.target.closest('.next')?1:set.length-1))%set.length;show()}});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight'){k=(k+1)%set.length;show()}if(e.key==='ArrowLeft'){k=(k+set.length-1)%set.length;show()}});}
 addEventListener('hashchange',()=>$('#lb').classList.remove('on'));
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('mouseover',e=>{const d=e.target.closest('.ltomath');if(d&&!d.open&&e.target.closest('summary'))d.open=true});}
+{const mm=$('#mathmodal'),mb=$('.mbody',mm),mt=$('h3',mm);
+ const close=()=>{mm.classList.remove('on');document.body.style.overflow=''};
+ document.addEventListener('click',e=>{const b=e.target.closest('.mathbtn');if(b){const n=Object.keys(HOMES).find(k=>HOMES[k].lb===b.dataset.math),h=HOMES[n];mt.textContent=`Homesite ${n}: ${h.title}`;mb.innerHTML=mathHTML(h);mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+  if(e.target===mm||e.target.closest('#mathmodal .mx'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('on'))close()});
+ addEventListener('hashchange',close);}
 route();
 }
 </script>
