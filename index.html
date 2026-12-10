@@ -168,6 +168,7 @@ header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
 .lo .lowrap{max-width:860px;margin:auto;padding:0 20px}
 .lo{background:radial-gradient(ellipse at 50% 32%,#0a1a10 0%,#030d07 55%,#101511 100%)}
 .lo .lobar{text-align:center;margin:0 auto}
+.lo.lo-only{min-height:calc(100vh - 120px);display:flex;align-items:center;padding:clamp(20px,4vw,48px) 0}.lo.lo-only .lowrap{width:100%}
 .lo .lofig{margin:0 auto;position:relative;width:min(700px,100%);container-type:inline-size}
 .lo .lofig img{width:100%;height:auto;display:block;filter:brightness(.9) saturate(.9);-webkit-mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%);mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%)}
 .lo #loplate{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;padding:0}
@@ -549,18 +550,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- ============ LOST OUNCE REGISTRATION ============ -->
 <section data-page="lostounce">
-<div class="lo"><div class="lowrap">
-  <div class="lohead"><div class="loeye">Expert-level treasure hunt</div><h1>The Lost Ounce</h1></div>
-  <div class="lobar"><figure class="lofig"><img src="lost-ounce-bar.jpg" alt="A gold bar stamped with the oval Bluffs at New Era logo, 1 TROY OZ and 999.9, with a blank serial-number plate."><button id="loplate" type="button" aria-haspopup="dialog" aria-label="Tap the gold bar for your first clue"></button><span id="lodigits" aria-label="Serial number"></span></figure><p id="lostat" role="status"></p><p class="lotap">Tap the gold bar for your first clue</p></div>
+<div class="lo lo-only"><div class="lowrap">
+  <div class="lobar"><figure class="lofig"><img src="lost-ounce-bar.jpg" alt="A gold bar stamped with the oval Bluffs at New Era logo, 1 TROY OZ and 999.9, with a blank serial-number plate."><button id="loplate" type="button" aria-haspopup="dialog" aria-label="Tap the gold bar for your first clue"></button><span id="lodigits" aria-label="Serial number"></span></figure></div>
   <dialog id="lopanel" aria-labelledby="lotitle"><form id="lohunt"><h2 id="lotitle"></h2><p id="loverse"></p><div id="loanswerrow"><label for="loanswer">Your answer</label><input id="loanswer" autocomplete="off"></div><div id="loslots"></div><p id="lofeedback" role="status"></p><button id="losubmit">Check answer</button><button id="loclose" type="button">Close</button></form></dialog>
-  <div class="lohead" style="padding-top:6px"><p class="loprize">One treasure. One troy ounce of gold. One winner.</p><p class="lomuted">Some will search. Some will solve. Only one will claim the gold.</p></div>
-  <div class="lofacts">
-    <div><b>1 troy oz</b><span>of gold, the first year's treasure</span></div>
-    <div><b>+ ½ oz</b><span>added to the treasure every year after</span></div>
-    <div><b>100%</b><span>of proceeds to The Bluffs Animal Sanctuary, Perry County and Linden</span></div>
-  </div>
-  <p class="lointro">An expert-level scavenger hunt. The first clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p>
-  <div class="losoon"><b>Registration opens soon.</b><span>Dates and official rules are on the way.</span><div class="lobtns"><a class="lobtn" href="mailto:Info@bluffsnewera.com?subject=The%20Lost%20Ounce%20updates">Get notified</a><a class="lobtn ghost" href="#events">Back to Events</a></div></div>
   <div hidden aria-hidden="true">
   <form id="loform">
     <p class="lohint">Fields marked * are required. You must be at least 18 years of age to register.</p>
@@ -612,7 +604,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <p id="lostatus" role="status" aria-live="polite"></p>
   </form>
   </div>
-  <p class="lofoot">The gold is real. The challenge is intentional. The discovery is yours to make.</p>
 </div></div>
 </section>
 
@@ -703,10 +694,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v15)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v16)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v15: new</h3>
+  <h3 style="margin-top:6px">Preview v16: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce page</b> now shows only the interactive gold bar. The title, facts, intro and "Registration opens soon" box are removed. The registration form is still hidden in the page, ready to be unlocked.</li></ol>
+  <h3>Preview v15: new</h3>
   <ol style="font-size:15px"><li><b>The Lost Ounce riddle game</b> is now on the Lost Ounce page: tap the gold bar, solve each clue and stamp the recovered digit into the serial plate. Your six sample clues and the final-clue preview are in, using your higher-resolution gold bar.</li></ol>
   <h3>Preview v14: what changed</h3>
   <ol style="font-size:15px"><li><b>Rent vs. Lease-to-Own pop-up:</b> each column is now split into Upfront (the $4,500 first/last/security deposit, plus the 25% down payment for Lease-to-Own) and Monthly; "Down payment: None" and "Flexible. The home stays Bluffs-owned." removed; the Lease-to-Own note now reads "You own the home after 60 payments."</li>
@@ -1040,9 +1033,9 @@ if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:tr
   {title:'The Letter Scale',text:'On this scale A weighs 1, B weighs 2, and each letter gains one. Weigh G, O, L and D together. Enter the total in digits.',answer:'38',slot:1,digit:'1'},
   {title:'The Maker\u2019s Mark',text:'Look at the stamp on the bar. What four digits mark its purity? Enter them with the decimal point exactly as stamped.',answer:'999.9',slot:4,digit:'3'}];
  const g=id=>document.getElementById(id),panel=g('lopanel');let ix=0,earned=false,verified=false,mode;const serial=Array(6).fill('');
- const upd=()=>{g('lodigits').textContent=serial.map(d=>d||'\uFF3F').join('');g('lostat').textContent=ix+' of 6 digits stamped';
+ const upd=()=>{g('lodigits').textContent=serial.map(d=>d||'\uFF3F').join('');const st=g('lostat');if(st)st.textContent=ix+' of 6 digits stamped';
   const lbl=verified?'Read final clue':ix===6?'Verify serial':earned?'Stamp recovered digit':ix?'Open next clue':'Tap the gold bar for your first clue';
-  g('loplate').setAttribute('aria-label',lbl);document.querySelector('.lo .lotap').textContent=lbl};
+  g('loplate').setAttribute('aria-label',lbl);const tp=document.querySelector('.lo .lotap');if(tp)tp.textContent=lbl};
  const show=nx=>{mode=nx;const c=clues[ix];g('loanswerrow').hidden=nx!=='clue';g('loslots').style.display=nx==='stamp'?'flex':'none';g('lofeedback').textContent='';g('loanswer').value='';
   if(nx==='clue'){g('lotitle').textContent='Clue 0'+(ix+1)+' \u00b7 '+c.title;g('loverse').textContent=c.text;g('losubmit').textContent='Check answer'}
   else if(nx==='reward'||nx==='stamp'){g('lotitle').textContent=nx==='reward'?'A digit recovered':'Stamp the gold bar';g('loverse').textContent='Your digit is '+c.digit+'. Enter it in space '+(c.slot+1)+' from the left.';g('losubmit').textContent=nx==='reward'?'Return to gold bar':'Stamp digit';
