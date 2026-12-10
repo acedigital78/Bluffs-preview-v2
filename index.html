@@ -305,6 +305,19 @@ section[data-page].on{display:block}
 .chip[aria-pressed=false]{background:transparent;color:var(--green)}
 .imap{position:relative;line-height:0;background:#2d4a22;container-type:inline-size}
 .imap img{width:100%;height:auto;display:block}
+.mapexp{position:absolute;z-index:3;right:12px;bottom:12px;line-height:1;background:var(--orange);color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font:700 14.5px Figtree,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#mapfs{position:fixed;inset:0;z-index:330;background:#1d2a1a;display:none;flex-direction:column}
+#mapfs.on{display:flex}
+#mapfs .fsbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#253421;color:#f3efe2;flex-wrap:wrap}
+#mapfs .fsbar b{font:600 17px Fraunces,Georgia,serif;margin-right:6px}
+#mapfs .fshint{font-size:13px;opacity:.8;flex:1;min-width:150px}
+#mapfs .fsbar button{background:#f3efe2;color:#1d2a1a;border:0;border-radius:8px;min-width:40px;height:38px;font:700 18px Figtree,sans-serif;cursor:pointer;padding:0 12px}
+#mapfs .fsbar .fsx{font-size:14.5px;background:var(--orange);color:#fff}
+#mapfs .fsview{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;cursor:grab}
+#mapfs .fsview.drag{cursor:grabbing}
+#mapfs .fsinner{position:relative}
+#mapfs .imap{border-radius:0}
+#mapfs .mapexp{display:none}
 .ihot{position:absolute;background:transparent;border:2px solid transparent;border-radius:10px;cursor:pointer;padding:0;transition:border-color .15s,box-shadow .15s}
 .ihot:hover,.ihot:focus-visible,.ihot.on{border-color:#fff3c4;box-shadow:0 0 0 3px rgba(184,86,40,.75);outline:none}
 .ilabel{position:absolute;pointer-events:none;line-height:1;white-space:nowrap;font:500 1.3cqw Georgia,'Times New Roman',serif;color:#2b2116;background:linear-gradient(#fbf0d3,#f0dfb5);border:1px solid #8a6a3c;border-radius:.35em;padding:.42em .5em;box-shadow:0 1px 2px rgba(0,0,0,.35)}
@@ -526,7 +539,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="band"><div class="wrap">
     <div class="mapbox">
       <div class="mapgrid">
-        <div class="imap"><img src="site-map.jpg" alt="Illustrated map of The Bluffs at New Era: the Tennessee River on the west, Bubba's Bluff, the waterfall, apiary, wildflower meadow, chicken coops, gardens, the community, the gate, helipad and yoga, with trails through the forest.">
+        <div class="imap"><button type="button" class="mapexp" data-mapexp aria-label="Open the map full screen">⤢ Full screen</button><img src="site-map.jpg" alt="Illustrated map of The Bluffs at New Era: the Tennessee River on the west, Bubba's Bluff, the waterfall, apiary, wildflower meadow, chicken coops, gardens, the community, the gate, helipad and yoga, with trails through the forest.">
           <span class="ilabel" style="left:14.53%;top:39.42%">Bubba&#39;s Bluff</span><button type="button" class="ihot" data-poi2="bubba" style="left:10.88%;top:39.03%;width:13.76%;height:4.67%" aria-label="Bubba&#39;s Bluff"></button><button type="button" class="ihot" data-poi2="falls" style="left:8.64%;top:53.43%;width:11.08%;height:6.16%" aria-label="The Waterfall"></button><button type="button" class="ihot" data-poi2="bees" style="left:17.41%;top:69.51%;width:10.12%;height:4.77%" aria-label="Apiary"></button><button type="button" class="ihot" data-poi2="meadow" style="left:14.85%;top:84.61%;width:15.75%;height:4.97%" aria-label="Wildflower Meadow"></button><button type="button" class="ihot" data-poi2="coop" style="left:41.10%;top:27.81%;width:12.55%;height:7.55%" aria-label="Chicken Coops"></button><button type="button" class="ihot" data-poi2="coop" style="left:45.58%;top:33.76%;width:11.40%;height:5.36%" aria-label="Gardens"></button><button type="button" class="ihot" data-go="#homesites" style="left:44.05%;top:39.52%;width:17.93%;height:4.37%" aria-label="The Bluffs Community"></button><button type="button" class="ihot" data-poi2="gate" style="left:63.89%;top:51.44%;width:9.22%;height:7.35%" aria-label="Gate"></button><button type="button" class="ihot" data-poi2="heli" style="left:71.45%;top:58.99%;width:9.48%;height:4.77%" aria-label="Helipad"></button><button type="button" class="ihot" data-poi2="office" style="left:76.31%;top:41.51%;width:14.47%;height:8.34%" aria-label="Future Bluffs Yoga"></button></div>
         <div class="panel" id="panel"></div>
       </div>
@@ -707,11 +720,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </div></footer>
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
+<div id="mapfs" role="dialog" aria-modal="true" aria-label="Site map, full screen"><div class="fsbar"><b>Site Map</b><span class="fshint">Tap a label to learn more. Drag to move around.</span><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="fsx">Close ✕</button></div><div class="fsview"><div class="fsinner"></div></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v18)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v19)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v18: Homesite 7 is leased!</h3>
+  <h3 style="margin-top:6px">Preview v19: bigger map</h3>
+  <ol style="font-size:15px"><li><b>Full-screen map:</b> tap the orange "Full screen" button on the Site Map to open it full screen, with + and − zoom buttons. On phones it opens zoomed in so the labels are easy to read. Drag (or swipe) to move around, and tap any label to see its details.</li></ol>
+  <h3>Preview v18: Homesite 7 is leased!</h3>
   <ol style="font-size:15px"><li><b>Homesite 7</b> is marked <b>Leased</b> with an orange "Leased" ribbon, your three images of the 1,000 sq. ft. modern residence and its details. Images are noted as renderings. It's the first featured homesite on the home page, and the button reads "Ask About Similar Homes."</li>
   <li>"12 homesites, all available" now reads "12 homesites, 11 available."</li></ol>
   <h3>Preview v17: new site map</h3>
@@ -999,6 +1015,20 @@ function showLot(n){const l=LOTS.find(x=>x.n==n);if(!l)return;sel($(`.lotshape[d
  panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px">${HOMES[l.n]?`<img src="${HOMES[l.n].img}" alt="Home on Homesite ${l.n}" data-lb="${HOMES[l.n].lb}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div>`}</div>${lotSpec(l)}${homeBox(l.n)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
 function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
 function showTrail(n){const t=TRAILS.find(x=>x.num==n);sel($(`.trail[data-trail="${n}"]`,full));panel.innerHTML=`<div class="kicker">Trail ${t.num}</div><h3>${esc(t.name)}</h3><p>${esc(t.info)}</p><div class="photo">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" data-lbsrc="${t.img}" data-cap="${esc(t.name)}"><p>${esc(t.name)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(t.name)} coming soon</div>`}</div>`}
+{const fs=$('#mapfs'),fv=$('.fsview',fs),fi=$('.fsinner',fs);let z=1,clone=null;
+ const fit=()=>{const r=fv.getBoundingClientRect(),ar=1007/1562;return Math.min(r.width,r.height/ar)};
+ const apply=keep=>{const w=fit()*z,cx=(fv.scrollLeft+fv.clientWidth/2)/(fi.offsetWidth||1),cy=(fv.scrollTop+fv.clientHeight/2)/(fi.offsetHeight||1);fi.style.width=w+'px';fi.style.margin=z===1?'0 auto':'0';if(keep){fv.scrollLeft=cx*fi.offsetWidth-fv.clientWidth/2;fv.scrollTop=cy*fi.offsetHeight-fv.clientHeight/2}};
+ const openFs=()=>{if(!clone){clone=$('.imap').cloneNode(true);fi.appendChild(clone)}fs.classList.add('on');document.body.style.overflow='hidden';{const r=fv.getBoundingClientRect(),fh=(r.height/(1007/1562))/fit();z=innerWidth<700?Math.max(1,Math.min(4,fh)):1}apply(false);if(z>1){fv.scrollLeft=(fi.offsetWidth-fv.clientWidth)*.06;fv.scrollTop=(fi.offsetHeight-fv.clientHeight)*.35}};
+ const closeFs=()=>{fs.classList.remove('on');document.body.style.overflow=''};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-mapexp]')){openFs();return}
+  if(e.target.closest('#mapfs .fsx')){closeFs();return}
+  const zb=e.target.closest('#mapfs [data-z]');if(zb){z=Math.max(1,Math.min(4,z*(zb.dataset.z==='1'?1.5:1/1.5)));if(z<1.05)z=1;apply(true);return}
+  const h=e.target.closest('#mapfs .ihot');if(h){e.stopPropagation();closeFs();const orig=$(`.mapgrid .ihot[aria-label="${h.getAttribute('aria-label').replace(/"/g,'\\"')}"]`);if(orig)orig.click();return}},true);
+ let dr=null;fv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('.ihot'))return;dr={x:e.clientX,y:e.clientY,l:fv.scrollLeft,t:fv.scrollTop};fv.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!dr)return;fv.scrollLeft=dr.l-(e.clientX-dr.x);fv.scrollTop=dr.t-(e.clientY-dr.y)});
+ addEventListener('pointerup',()=>{dr=null;fv.classList.remove('drag')});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
+ addEventListener('hashchange',closeFs);addEventListener('resize',()=>{if(fs.classList.contains('on'))apply(true)});}
 {const im=$('.imap'),mp=$('[data-more]');
  const offmap=['lulu','fire','camp','barn','board','trash','gazebo','sanct','ramp1','ramp2'];
  mp.innerHTML=offmap.map(id=>{const p=POIS.find(x=>x.id===id);return p?`<button type="button" data-poi2="${id}">${esc(p.name)}</button>`:''}).join('');
