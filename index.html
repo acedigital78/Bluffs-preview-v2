@@ -298,6 +298,18 @@ section[data-page].on{display:block}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
 .chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--green);background:var(--green);color:var(--stone);font:600 14px Figtree;cursor:pointer}
 .chip[aria-pressed=false]{background:transparent;color:var(--green)}
+.imap{position:relative;line-height:0;background:#2d4a22;container-type:inline-size}
+.imap img{width:100%;height:auto;display:block}
+.ihot{position:absolute;background:transparent;border:2px solid transparent;border-radius:10px;cursor:pointer;padding:0;transition:border-color .15s,box-shadow .15s}
+.ihot:hover,.ihot:focus-visible,.ihot.on{border-color:#fff3c4;box-shadow:0 0 0 3px rgba(184,86,40,.75);outline:none}
+.ilabel{position:absolute;pointer-events:none;line-height:1;white-space:nowrap;font:500 1.3cqw Georgia,'Times New Roman',serif;color:#2b2116;background:linear-gradient(#fbf0d3,#f0dfb5);border:1px solid #8a6a3c;border-radius:.35em;padding:.42em .5em;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.moreplaces{padding:14px 16px;border-top:1px solid var(--line);background:var(--white)}
+.moreplaces b{display:block;font-size:15px}.mpnote{display:block;color:var(--muted);font-size:13.5px;margin:2px 0 10px}
+.mpchips{display:flex;flex-wrap:wrap;gap:8px}
+.mpchips button{border:1.5px solid var(--line);background:var(--stone);border-radius:30px;padding:7px 13px;font:600 13.5px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.mpchips button:hover,.mpchips button.on{border-color:var(--orange);color:var(--orange)}
+.minimap{display:block;position:relative;line-height:0;container-type:inline-size}.minimap img{width:100%;height:auto;display:block}
+.minimap .mmcta{position:absolute;right:12px;bottom:12px;line-height:1;background:var(--orange);color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:30px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px}
 @media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
 .mapsvg{width:100%;height:auto;background:#e4e2cf;touch-action:manipulation}
@@ -405,7 +417,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <p><em>"This is not a high-density village. This is not a neighborhood. This is a sanctuary."</em></p>
       <div class="row"><a class="btn" href="#community">Meet the Community</a><a class="btn ghost" href="#map">View the Interactive Site Map</a></div>
     </div>
-    <div class="mapbox"><svg class="mapsvg" data-mini viewBox="0 0 1000 700" role="img" aria-label="Preview of the property map"></svg></div>
+    <a class="mapbox minimap" href="#map" aria-label="Open the interactive site map"><img src="site-map-sm.jpg" alt="Illustrated map of The Bluffs at New Era" loading="lazy"><span class="ilabel" style="left:14.53%;top:39.42%">Bubba&#39;s Bluff</span><span class="mmcta">Explore the map →</span></a><svg data-mini style="display:none"></svg>
   </div></div>
 
   <div class="band alt"><div class="wrap">
@@ -505,21 +517,18 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- ============ MAP ============ -->
 <section data-page="map">
-  <div class="phero"><div class="wrap"><div class="kicker">Interactive site map</div><h1>Explore all 140 acres.</h1><p class="lead">Tap a homesite to see its details, or tap a place to learn what's there. Use the buttons to show or hide homesites, trails and places.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="kicker">Interactive site map</div><h1>Explore all 140 acres.</h1><p class="lead">Tap a place on the map to see photos and learn what's there. Tap The Bluffs Community to see the homesites.</p></div></div>
   <div class="band"><div class="wrap">
     <div class="mapbox">
-      <div class="mapbar"><b style="margin-right:6px">Show:</b>
-        <button class="chip" aria-pressed="true" data-layer="lots">Homesites</button>
-        <button class="chip" aria-pressed="true" data-layer="trails">Trails</button>
-        <button class="chip" aria-pressed="true" data-layer="poi">Places</button>
-      </div>
       <div class="mapgrid">
-        <svg class="mapsvg" data-full viewBox="0 0 1000 700" role="img" aria-label="Interactive map of The Bluffs at New Era"></svg>
+        <div class="imap"><img src="site-map.jpg" alt="Illustrated map of The Bluffs at New Era: the Tennessee River on the west, Bubba's Bluff, the waterfall, apiary, wildflower meadow, chicken coops, gardens, the community, the gate, helipad and yoga, with trails through the forest.">
+          <span class="ilabel" style="left:14.53%;top:39.42%">Bubba&#39;s Bluff</span><button type="button" class="ihot" data-poi2="bubba" style="left:10.88%;top:39.03%;width:13.76%;height:4.67%" aria-label="Bubba&#39;s Bluff"></button><button type="button" class="ihot" data-poi2="falls" style="left:8.64%;top:53.43%;width:11.08%;height:6.16%" aria-label="The Waterfall"></button><button type="button" class="ihot" data-poi2="bees" style="left:17.41%;top:69.51%;width:10.12%;height:4.77%" aria-label="Apiary"></button><button type="button" class="ihot" data-poi2="meadow" style="left:14.85%;top:84.61%;width:15.75%;height:4.97%" aria-label="Wildflower Meadow"></button><button type="button" class="ihot" data-poi2="coop" style="left:41.10%;top:27.81%;width:12.55%;height:7.55%" aria-label="Chicken Coops"></button><button type="button" class="ihot" data-poi2="coop" style="left:45.58%;top:33.76%;width:11.40%;height:5.36%" aria-label="Gardens"></button><button type="button" class="ihot" data-go="#homesites" style="left:44.05%;top:39.52%;width:17.93%;height:4.37%" aria-label="The Bluffs Community"></button><button type="button" class="ihot" data-poi2="gate" style="left:63.89%;top:51.44%;width:9.22%;height:7.35%" aria-label="Gate"></button><button type="button" class="ihot" data-poi2="heli" style="left:71.45%;top:58.99%;width:9.48%;height:4.77%" aria-label="Helipad"></button><button type="button" class="ihot" data-poi2="office" style="left:76.31%;top:41.51%;width:14.47%;height:8.34%" aria-label="Future Bluffs Yoga"></button></div>
         <div class="panel" id="panel"></div>
       </div>
-      <div class="legend" data-legend></div>
+      <div class="moreplaces"><b>More places on the property</b><span class="mpnote">Map pins coming soon. Tap to learn more.</span><div class="mpchips" data-more></div></div>
+      <div hidden aria-hidden="true"><svg class="mapsvg" data-full viewBox="0 0 1000 700"></svg><div data-legend></div></div>
     </div>
-    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Illustrated map, not to scale. New drone photos of each spot are coming soon.</p>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Illustrated map, not to scale. More photos of each spot are coming soon.</p>
   </div></div>
 </section>
 
@@ -694,10 +703,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v16)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v17)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v16: new</h3>
+  <h3 style="margin-top:6px">Preview v17: new site map</h3>
+  <ol style="font-size:15px"><li><b>Your illustrated map</b> is now the Site Map (and the map preview on the home page). The boundary line is removed and "Bluff" now reads "Bubba's Bluff."</li>
+  <li><b>Tap any label:</b> Bubba's Bluff, the Waterfall, Apiary, Wildflower Meadow, Chicken Coops, Gardens, Gate, Helipad and Yoga open a panel with details and photos where we have them. <b>The Bluffs Community</b> goes to the homesites page.</li>
+  <li><b>Places not on the drawing yet</b> (George &amp; Lulu's Lookout, fire circles, camping, pole barn, gazebo, sanctuary and more) are listed under the map for now, until you tell me where to pin them.</li></ol>
+  <h3>Preview v16: new</h3>
   <ol style="font-size:15px"><li><b>The Lost Ounce page</b> now shows only the interactive gold bar. The title, facts, intro and "Registration opens soon" box are removed. The registration form is still hidden in the page, ready to be unlocked.</li></ol>
   <h3>Preview v15: new</h3>
   <ol style="font-size:15px"><li><b>The Lost Ounce riddle game</b> is now on the Lost Ounce page: tap the gold bar, solve each clue and stamp the recovered digit into the serial plate. Your six sample clues and the final-clue preview are in, using your higher-resolution gold bar.</li></ol>
@@ -800,7 +813,8 @@ const POIS=[
  {id:"trash",name:"Trash Enclosure",x:862,y:352,ic:"trash",d:"Enclosed collection point for weekly garbage pickup."},
  {id:"gazebo",name:"Gazebo",x:806,y:410,ic:"gazebo",d:"A shaded gazebo along the main drive."},
  {id:"sanct",name:"The Bluffs Animal Sanctuary",x:706,y:566,ic:"paw",d:"The planned Bluffs Animal Sanctuary. Proceeds from Bluffs events and yoga go to the sanctuary."},
- {id:"gate",name:"Entrance & Driveway",x:822,y:622,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community.",img:"driveway.jpg",cap:"Just inside the driveway, looking north"}
+ {id:"meadow",name:"Wildflower Meadow",x:330,y:660,ic:"camp",d:"An open meadow of native wildflowers along the trail, a favorite of the bees from the apiary."},
+{id:"gate",name:"Entrance & Driveway",x:822,y:622,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community.",img:"driveway.jpg",cap:"Just inside the driveway, looking north"}
 ];
 const TRAILS=[
  {num:1,name:"Fonzi's Trail",c:"#c0392b",info:"A walking trail through the forest.",bx:612,by:566,d:"M772 446 C700 500 610 566 520 615 C440 655 330 668 250 664"},
@@ -863,7 +877,7 @@ $$('.opts').forEach(e=>e.innerHTML=optHTML);
 const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>4,000 sq. ft.</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
 const lotCard=l=>`<div class="card lot"><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
   <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
-  <div class="row"><a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a><a class="btn ghost" href="#map" data-showlot="${l.n}" style="color:var(--green)">On Map</a></div></div></div>`;
+  <div class="row"><a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a><a class="btn ghost" href="#map" style="color:var(--green)">Site Map</a></div></div></div>`;
 $$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(lotCard).join(''));
 $$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[0],LOTS[11],LOTS[5]].map(lotCard).join(''));
 
@@ -967,12 +981,18 @@ const mini=$('[data-mini]'), full=$('[data-full]'), panel=$('#panel');
 mini.innerHTML=mapSVG(false); full.innerHTML=mapSVG(true);
 mini.style.cursor='pointer'; mini.addEventListener('click',()=>{location.hash='map'});
 $('[data-legend]').innerHTML=TRAILS.map(t=>`<span><b class="lnum" style="background:${t.c}">${t.num}</b>${esc(t.name)}</span>`).join('')+POIS.filter(p=>p.num).map(p=>`<span><b class="lnum" style="background:#b5562a">${p.num}</b>${esc(p.name)}</span>`).join('')+`<span><i style="border:0;width:16px;height:10px;background:#c96a38;border-radius:2px"></i>Homesite (all 12 available)</span>`;
-const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acres, 12 homesites and miles of trails along the Tennessee River.</p><p style="color:var(--muted);font-size:15px">Tap an orange homesite or any place on the map to see details here.</p><ul class="ticks">${ticks(["12 homesites on one private drive, all available","Trails (tap one): 1 Fonzi's Trail, 2 Momma's Shady Lane, 3 Smoosh Pass","Lookouts: 4 George & Lulu's Lookout, 5 Bubba's Bluff","Garden & coops, apiary, helipad, pole barn and gazebo"])}</ul>`};
+const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acres, 12 homesites and miles of trails along the Tennessee River.</p><p style="color:var(--muted);font-size:15px">Tap any label on the map to see details and photos here. Tap <b>The Bluffs Community</b> to see the homesites.</p><ul class="ticks">${ticks(["12 homesites, all available","Bubba's Bluff and the waterfall above the river","Trails winding through the forest","Gardens, chicken coops and an apiary"])}</ul><a class="btn" href="#homesites" style="margin-top:6px">View the Homesites</a>`};
 function sel(el){$$('.sel',full).forEach(e=>e.classList.remove('sel'));el&&el.classList.add('sel')}
 function showLot(n){const l=LOTS.find(x=>x.n==n);if(!l)return;sel($(`.lotshape[data-lot="${n}"]`,full));
  panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px">${HOMES[l.n]?`<img src="${HOMES[l.n].img}" alt="Home on Homesite ${l.n}" data-lb="${HOMES[l.n].lb}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div>`}</div>${lotSpec(l)}${homeBox(l.n)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
 function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
 function showTrail(n){const t=TRAILS.find(x=>x.num==n);sel($(`.trail[data-trail="${n}"]`,full));panel.innerHTML=`<div class="kicker">Trail ${t.num}</div><h3>${esc(t.name)}</h3><p>${esc(t.info)}</p><div class="photo">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" data-lbsrc="${t.img}" data-cap="${esc(t.name)}"><p>${esc(t.name)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(t.name)} coming soon</div>`}</div>`}
+{const im=$('.imap'),mp=$('[data-more]');
+ const offmap=['lulu','fire','camp','barn','board','trash','gazebo','sanct','ramp1','ramp2'];
+ mp.innerHTML=offmap.map(id=>{const p=POIS.find(x=>x.id===id);return p?`<button type="button" data-poi2="${id}">${esc(p.name)}</button>`:''}).join('');
+ const mark=el=>{$$('.ihot.on,.mpchips .on').forEach(e=>e.classList.remove('on'));el&&el.classList.add('on')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-poi2]');if(b&&(im.contains(b)||mp.contains(b))){mark(b);showPoi(b.dataset.poi2);if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const g=e.target.closest('.imap [data-go]');if(g){location.hash=g.dataset.go}});}
 full.addEventListener('click',e=>{const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l)showLot(l.dataset.lot);else if(p)showPoi(p.dataset.poi);else if(t)showTrail(t.dataset.trail)});
 full.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l||p||t){e.preventDefault();l?showLot(l.dataset.lot):p?showPoi(p.dataset.poi):showTrail(t.dataset.trail)}});
 $$('[data-layer]').forEach(b=>{if(b.tagName!=='BUTTON')return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const g=$(`g[data-layer="${b.dataset.layer}"]`,full);if(g)g.style.display=on?'':'none'})});
