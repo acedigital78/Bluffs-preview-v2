@@ -276,6 +276,9 @@ section[data-page].on{display:block}
 .opt .sub{color:var(--orange);font-weight:700;margin:-4px 0 10px}
 .price{font:600 36px/1 Fraunces,serif;margin:6px 0 4px}.price small{font:500 15px Figtree;color:var(--muted)}
 .opt .grow{flex:1}
+.optnote{font-size:13.5px;font-style:italic;color:var(--muted);margin-top:4px}
+.optlink{display:inline-block;margin:0 0 16px;color:var(--orange);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.lot.flash{box-shadow:0 0 0 4px var(--orange);transition:box-shadow .3s}
 .details{display:none;background:var(--stone);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15.5px}
 .details.open{display:block}
 /* OLOB */
@@ -507,16 +510,16 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="kicker">Full pricing transparency</div><h2>Monthly breakdown</h2>
     <div class="scroll"><table class="price-t"><thead><tr><th></th><th>Option 1<br><span>Homesite Lease</span></th><th>Option 2<br><span>Home &amp; Homesite Lease</span></th><th>Option 3<br><span>Lease-to-Own</span></th></tr></thead><tbody>
       <tr><td>Homesite lease</td><td>$1,500</td><td>$1,500</td><td>$1,500</td></tr>
-      <tr><td>Tiny home payment</td><td>Resident-owned</td><td>$500</td><td>$1,035.79</td></tr>
+      <tr><td>Tiny home payment</td><td>Resident-owned</td><td>$500<br><span style="font-size:13px;color:var(--muted)">14 × 32 ft home</span></td><td>$1,035.79</td></tr>
       <tr><td>Utilities &amp; community amenities</td><td>Included</td><td>Included</td><td>Included</td></tr>
-      <tr class="tot"><td>Initial monthly total</td><td>$1,500</td><td>$2,000</td><td>$2,535.79</td></tr>
+      <tr class="tot"><td>Monthly total</td><td>$1,500</td><td>$2,000</td><td>$2,535.79</td></tr>
       <tr><td>First/last/security deposit</td><td>$4,500</td><td>$4,500</td><td>$4,500</td></tr>
       <tr><td>Home purchase down payment</td><td>None</td><td>None</td><td>$16,250</td></tr>
       <tr><td>Homeownership</td><td>Resident-owned</td><td>Not included</td><td>After 5 years*</td></tr>
     </tbody></table></div>
     <h3 style="margin-top:34px">Lease-to-Own purchase terms</h3>
     <div class="terms"><div><span>Purchase price</span><b>$65,000</b></div><div><span>25% down</span><b>$16,250</b></div><div><span>Amount financed</span><b>$48,750</b></div><div><span>Annual interest</span><b>10%</b></div><div><span>Term</span><b>60 months</b></div></div>
-    <p class="fine">*Homeownership upon successful completion of purchase terms. Rates shown are initial monthly payments; home purchase payments are fixed. Option 2 is proposed. Annual lease increases, deposits and any other required or optional charges will be disclosed before signing; final terms pending.</p>
+    <p class="fine">*Homeownership upon successful completion of purchase terms. Home purchase payments are fixed. Option 2 is proposed. Annual lease increases, deposits and any other required or optional charges will be disclosed before signing; final terms pending.</p>
     <p style="font:italic 20px Fraunces,serif;margin:18px 0 0">One Life. One Bill. Full transparency. No hidden costs.</p>
   </div></div>
   </div></div>
@@ -732,10 +735,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="mapfs" role="dialog" aria-modal="true" aria-label="Site map, full screen"><div class="fsbar"><b>Site Map</b><span class="fshint">Tap a label to learn more. Drag to move around.</span><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="fsx">Close ✕</button></div><div class="fsview"><div class="fsinner"></div></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v20)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v21)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v20: lookout and trail key</h3>
+  <h3 style="margin-top:6px">Preview v21: pricing wording</h3>
+  <ol style="font-size:15px"><li><b>"Initial" removed</b> everywhere it described the monthly payment (option cards, monthly breakdown table, pop-up, fine print and FAQ).</li>
+  <li><b>Home &amp; Homesite Lease:</b> the $500 tiny home payment now says it's the 14 × 32 ft home, with a link "See the $500 home (14 × 32 ft) →" that jumps to that home on Homesite 12.</li>
+  <li><b>Lease-to-Own card:</b> now reads "$2,535.79 / Monthly payment / *Example based on a home value of $65,000 / Finance your tiny home over 5 years while leasing your homesite."</li></ol>
+  <h3>Preview v20: lookout and trail key</h3>
   <ol style="font-size:15px"><li><b>George &amp; Lulu's Lookout</b> is pinned on the map where you marked it, with a binoculars icon. Tap it to see the photo.</li>
   <li><b>Trail Key:</b> a map-style key in the lower right of the map: Henry's Holler (orange), Momma's Shady Lane (blue), Smoosh Pass (purple) and Fonzi's Trail (light blue), each ¼ mile for now. The same key sits under the map, larger, so it's easy to read on phones; tap a trail there to see its details.</li></ol>
   <h3>Preview v19: bigger map</h3>
@@ -806,9 +813,9 @@ const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a 
 const BENEFITS=LIFEFLIGHT+STEW;
 const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
 const OPTIONS=[
- {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"initial monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
- {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"initial monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
- {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"initial monthly payment",intro:"Purchase your tiny home over five years while leasing your homesite. Based on a home value of $65,000.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire"}
+ {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"Monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
+ {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"Monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500 (14 × 32 ft home)","Utilities and community amenities included","$4,500 down (first/last/security)"],link:["12","See the $500 home (14 × 32 ft) →"],btn:"Inquire"},
+ {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"Monthly payment",note:"*Example based on a home value of $65,000",intro:"Finance your tiny home over 5 years while leasing your homesite.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire"}
 ];
 const LEASED=[7];
 const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>({n,status:LEASED.includes(n)?"Leased":"Available"}));
@@ -834,7 +841,7 @@ const mathHTML=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1
  <div class="mcol lto"><h5>Lease-to-Own</h5>${row('Home price',money(h.buyN))}${row('Amount financed (10%, 60 months)',money(P))}
  <div class="msub">Upfront</div>${row('25% down payment',money(dn))}${row('First/last/security deposit',money(dep))}${row('Total upfront',money(dn+dep),' tot')}
  <div class="msub">Monthly</div>${row('Home payment',money(pm))}${row('Homesite lease','$1,500.00')}${row('Monthly total',money(pm+1500),' tot')}<p class="mnote">You own the home after 60 payments.</p></div></div>
- <p class="mfine">Figures are initial monthly payments; final terms are confirmed before signing.</p>`};
+ <p class="mfine">Final terms are confirmed before signing.</p>`};
 const homeBox=n=>{const h=HOMES[n];if(!h)return'';if(h.leased)return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2 leasedtag">Leased</span><ul class="ticks">${ticks(h.feats)}</ul><p class="hnote">Images are renderings of the planned home.</p><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`;return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><p class="hnote">This is the actual home for this site, pictured before delivery.</p><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
 const POIS=[
  {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
@@ -909,19 +916,20 @@ $$('[data-list=rental]').forEach(e=>e.innerHTML=ticks(RENTAL));
 
 const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
   <h3 style="margin-bottom:6px">${esc(o.name)}</h3><div class="sub">${esc(o.tag)}</div>
-  <div class="price">${esc(o.price)}</div><div style="color:var(--muted);font-size:14.5px">${esc(o.unit)}</div>
+  <div class="price">${esc(o.price)}</div><div style="color:var(--muted);font-size:14.5px">${esc(o.unit)}</div>${o.note?`<div class="optnote">${esc(o.note)}</div>`:''}
   <p style="font-size:15.5px;margin-top:10px">${esc(o.intro)}</p>
-  <div class="grow"><ul class="ticks">${ticks(o.items)}</ul></div>
+  <div class="grow"><ul class="ticks">${ticks(o.items)}</ul>${o.link?`<a class="optlink" href="#homesites" data-golot="${o.link[0]}">${esc(o.link[1])}</a>`:''}</div>
   <a class="btn" href="#tour" data-pick="${esc(o.name)}" style="justify-content:center">${esc(o.btn)}</a>
  </div>`).join('');
 $$('.opts').forEach(e=>e.innerHTML=optHTML);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-golot]');if(!a)return;e.preventDefault();const go=()=>{const c=document.getElementById('hs-'+a.dataset.golot);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)}};if(location.hash!=='#homesites'){location.hash='#homesites';setTimeout(go,120)}else go()});
 
 const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>4,000 sq. ft.</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
-const lotCard=l=>`<div class="card lot"><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill${l.status==='Leased'?' leased':''}">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${l.status==='Leased'?'Welcome home!':HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
+const lotCard=(l,id)=>`<div class="card lot"${id?` id="hs-${l.n}"`:''}><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill${l.status==='Leased'?' leased':''}">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${l.status==='Leased'?'Welcome home!':HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
   <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
   <div class="row">${l.status==='Leased'?`<a class="btn" href="#tour">Ask About Similar Homes</a>`:`<a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a>`}<a class="btn ghost" href="#map" style="color:var(--green)">Site Map</a></div></div></div>`;
-$$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(lotCard).join(''));
-$$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[6],LOTS[0],LOTS[11]].map(lotCard).join(''));
+$$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(l=>lotCard(l,1)).join(''));
+$$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[6],LOTS[0],LOTS[11]].map(l=>lotCard(l)).join(''));
 
 $$('[data-poicards]').forEach(e=>e.innerHTML=POIS.filter(p=>p.id!=='gate').map(p=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" loading="lazy" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:12px;cursor:zoom-in">`:''}<h3>${esc(p.name)}</h3><p style="margin:0">${esc(p.d)}</p></div>`).join(''));
 const galTile=g=>`<div class="photo">${g[3]?`<video src="${g[2]}" poster="${g[3]}" muted loop playsinline controls preload="none"></video>`:g[2]?`<img src="${g[2]}" alt="${esc(g[0])}" loading="lazy" data-lbsrc="${g[2]}" data-cap="${esc(g[0]+'. '+g[1])}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo from The Bluffs album:<br>${esc(g[0])}</div>`}<p><b>${esc(g[0])}</b><br><span style="color:var(--muted)">${esc(g[1])}</span></p></div>`;
@@ -936,7 +944,7 @@ $('[data-tree]').innerHTML=PAGES.map(p=>`<li><a href="#${p[0]}">${esc(p[1])}</a>
 const FAQ=[
  ["What is The Bluffs at New Era?","A boutique tiny-home community of 12 homesites inside a 140-acre private nature reserve, with half a mile of limestone bluff above the Tennessee River in Linden, Perry County, Tennessee."],
  ["How large are the homesites?","Every homesite is 4,000 sq. ft. of your own private space."],
- ["What are the three paths to residency?","1) Homesite Lease, $1,500 initial monthly payment: bring your own approved tiny home. 2) Home & Homesite Lease, $2,000: lease a tiny home provided by the Bluffs with your homesite. 3) Lease-to-Own, $2,535.79 with $16,250 down: purchase your tiny home over five years while leasing your homesite. Utilities and community amenities are included in all three."],
+ ["What are the three paths to residency?","1) Homesite Lease, $1,500 monthly payment: bring your own approved tiny home. 2) Home & Homesite Lease, $2,000: lease a tiny home provided by the Bluffs with your homesite. 3) Lease-to-Own, $2,535.79 with $16,250 down (example based on a $65,000 home): finance your tiny home over 5 years while leasing your homesite. Utilities and community amenities are included in all three."],
  ["How does Lease-to-Own work?","The tiny home's purchase price is $65,000. You put 25% down ($16,250) and finance $48,750 at 10% annual interest over 60 months, which is $1,035.79 a month (fixed), plus the $1,500 homesite lease. The home is yours after the purchase terms are completed. Homesites are leased, not sold."],
  ["Can I bring my own tiny home?","Yes. That's the Homesite Lease, for any approved tiny home. If you'd rather not bring one, the Home & Homesite Lease includes a tiny home provided by the Bluffs."],
  ["What does \"One Life. One Bill.\" mean?","Everything below is included in your monthly lease, in one payment:<ul class='ticks' style='margin-top:10px'>"+ticks([...SERVICES,...AMENITIES])+"</ul>"],
