@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bluffs at New Era</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, upscale, outdoorsy - a boutique retreat, not a subdivision.
+   IDEA: a trail guide for the property - every page leads back to the map and to "One Life. One Bill."
+   PICTURE: illustrated dusk scene of the bluff, river and a lit tiny home; a hand-drawn style property map.
+   COLOUR and TYPE: Jakes's own brand from his deck - forest green ground, burnt orange accent, limestone white. Fraunces + Figtree.
+   LAYOUT: full-width bands, one column on phones, sticky header, hash pages for each website page. */
+:root{color-scheme:light;--green:#2f3b30;--green2:#3d4b3c;--deep:#1f2820;--orange:#b5562a;--orange2:#d07a4a;--stone:#f5f1e8;--stone2:#ebe4d4;--ink:#1f2620;--muted:#5d655b;--line:#d9d1bf;--white:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--stone);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,3.8vw,52px)}h2{font-size:clamp(26px,2.9vw,40px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.dark{background:var(--green);color:var(--stone)}
+.deep{background:var(--deep);color:var(--stone)}
+.alt{background:var(--stone2)}
+.kicker{color:var(--orange);font-weight:600;font-size:15px;margin-bottom:8px}
+.dark .kicker,.deep .kicker{color:var(--orange2)}
+.lead{font-size:19px;color:var(--muted)}
+.dark .lead,.deep .lead{color:#d8dccf}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:600 15.5px Figtree,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:var(--green);color:var(--stone)}
+.btn.or{background:var(--orange);color:#fff}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.btn.light{background:var(--stone);color:var(--green)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px}
+.dark .card{background:var(--green2);border-color:#56654f;color:var(--stone)}
+.ticks{list-style:none;padding:0;margin:0 0 18px}
+.ticks li{position:relative;padding:7px 0 7px 32px;border-bottom:1px solid var(--line)}
+.dark .ticks li,.deep .ticks li{border-color:#4d5c48}
+.ticks li:last-child{border-bottom:0}
+.ticks li::before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border-radius:4px;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* header */
+.top{background:var(--deep);color:#cfd5c8;font-size:14px;padding:7px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top a{text-decoration:none}
+header{position:sticky;top:0;z-index:30;background:var(--stone);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:1300px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{font:600 21px/1 Fraunces,serif;display:block}
+.logo small{font-size:12.5px;color:var(--orange);font-weight:600}
+nav.main{display:flex;gap:0;margin-left:auto;flex-wrap:nowrap}
+nav.main a{padding:9px 8px;border-radius:6px;text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
+nav.main a.soon{color:#a9a597;cursor:default;pointer-events:none}.fsoon{color:#7f8879}
+.tsub{display:block;font-size:.88em;color:var(--muted);margin-top:2px}.dark .tsub,.band.dark .tsub{color:#c9cdbf}
+.soonlink{background:none;border:0;padding:0;margin-top:3px;font:600 13.5px Figtree,sans-serif;color:var(--orange);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lvlist{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 14px}.lvlist li{background:var(--stone2);border-radius:20px;padding:4px 10px;font-size:13.5px}
+nav.main a[aria-current=page]{background:var(--stone2);color:var(--orange)}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid var(--green);border-radius:6px;min-height:44px;padding:0 14px;font:600 15px Figtree;color:var(--green)}
+nav.main a{flex:none}.compact nav.main a{font-size:16.5px;padding:11px 10px}
+.compact nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--stone);flex-direction:column;padding:10px max(5vw,16px) 18px;box-shadow:0 12px 24px -12px rgba(0,0,0,.25);border-bottom:1px solid var(--line)}.compact nav.main.open{display:flex}.compact .menu{display:block}
+@media(max-width:700px){.compact .hbar .btn.or{display:none}}
+section[data-page=amenities] .olob .row{display:none}
+.hbar .btn.or{white-space:nowrap;flex:none}
+.logo img{height:58px;width:auto;display:block}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,28,21,.8) 0%,rgba(20,28,21,.5) 45%,rgba(20,28,21,.08) 75%),linear-gradient(0deg,rgba(20,28,21,.45),transparent 35%)}
+.hero .copy .wrap{display:flex;flex-direction:column;align-items:flex-end}.hero .copy .inner{max-width:min(640px,58%);text-align:left}
+@media(max-width:900px){.hero .veil{background:linear-gradient(0deg,rgba(20,28,21,.85),rgba(20,28,21,.35) 70%)}.hero .copy{justify-content:flex-end;padding-bottom:40px}.hero .copy .inner{max-width:100%}}
+.hl{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .8s}
+.hl.on{opacity:1}
+.hl .ring{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.28) 0%,rgba(255,236,190,.12) 45%,rgba(255,236,190,0) 70%);border:1.5px solid rgba(255,244,220,.55);box-shadow:0 0 28px rgba(255,230,180,.35)}
+.hl .tag{position:absolute;left:50px;top:-15px;white-space:nowrap;background:rgba(20,28,21,.62);color:#fff8e8;border:1px solid rgba(255,244,220,.35);font:600 13.5px Figtree,sans-serif;padding:5px 11px;border-radius:20px;backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){.hl .ring{animation:hlp 3.2s ease-in-out infinite}@keyframes hlp{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.06);opacity:1}}}
+@media(max-width:600px){.hl .ring{left:-32px;top:-32px;width:64px;height:64px}.hl .tag{left:36px;font-size:12px}}
+.hero .stage{position:relative;height:clamp(540px,78vh,760px)}
+.padtype{padding:0;overflow:hidden}.padtype img{width:100%;height:auto}
+.padtype .body{padding:22px 24px}
+.figimg{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}.figimg img{width:100%;height:auto}
+.figcap{font-size:14.5px;color:var(--muted);margin-top:8px}
+.lot .ph{background-size:cover;background-position:center}
+.lot .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,28,21,.65),rgba(20,28,21,.05) 60%)}
+.lot .ph>*{position:relative;z-index:1}
+.deckv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.deckv>figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.deckv img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.staffpill{background:#e7e2d4;color:#5d655b}
+.price-t{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:10px;font-size:16px;min-width:620px}
+.price-t th,.price-t td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.price-t th:first-child,.price-t td:first-child{text-align:left;white-space:normal}
+.price-t th{font-size:15px;background:var(--green);color:var(--stone)}.price-t th span{font-weight:500;font-size:13px;color:#d0d6c7}
+.price-t tr.tot td{font-weight:800;background:#f1e3d8;color:var(--ink)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
+.terms div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.terms span{display:block;color:var(--muted);font-size:13.5px}.terms b{font:600 26px Fraunces,serif}
+.thumbs{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.thumbs button{padding:0;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;width:72px;height:54px;cursor:zoom-in;background:#ddd}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);cursor:zoom-in;font:inherit;font-size:12.5px;padding:0}
+.homebox{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf7ee}
+.earnbtn{color:var(--green)}
+.dark .earnbtn{color:#f3efe2;border-color:#f3efe2}.dark .earnbtn:hover{background:#f3efe2;color:var(--green)}
+.dark .card .fineprint{color:#dfe4d6}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:560px){.price-t{font-size:14px}.price-t th,.price-t td{padding:8px 9px}}
+.lot .ph.hasimg{height:auto;aspect-ratio:4/3;background-size:cover;background-position:center 60%;background-repeat:no-repeat}
+.mathbtn{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 14px;padding:12px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--orange),#d9783f);color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 6px 18px rgba(184,86,40,.35);animation:mpulse 2.4s ease-in-out infinite;transition:transform .15s}
+.mathbtn:hover{transform:translateY(-2px)}
+.mathbtn .mi{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.mathbtn b{display:block;font-size:16px}.mathbtn small{display:block;font-size:13px;opacity:.92}.mathbtn .ma{margin-left:auto;font-size:22px;font-weight:700}
+@keyframes mpulse{0%,100%{box-shadow:0 6px 18px rgba(184,86,40,.35)}50%{box-shadow:0 6px 26px rgba(184,86,40,.7)}}
+@media(prefers-reduced-motion:reduce){.mathbtn{animation:none}}
+.photo video.pvid{display:block;width:100%!important;height:auto!important;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#111;border-radius:10px 10px 0 0}
+#mathmodal{position:fixed;inset:0;z-index:320;background:rgba(15,20,16,.78);display:none;align-items:center;justify-content:center;padding:18px}
+#mathmodal.on{display:flex}
+#mathmodal .mbox{position:relative;background:#fbf8ef;color:var(--ink);border-radius:16px;width:min(820px,100%);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#mathmodal .mx{position:absolute;top:14px;right:14px;background:none;border:1.5px solid var(--line);border-radius:30px;padding:7px 14px;font:600 14px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+#mathmodal .mkick{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#mathmodal h3{margin:6px 0 18px;font-size:clamp(22px,3vw,28px);padding-right:90px}
+#mathmodal .mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#mathmodal .mcol{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+#mathmodal .mcol.lto{border-color:var(--orange);background:#fff7f0}
+#mathmodal h5{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+#mathmodal .lto h5{color:var(--orange)}
+#mathmodal .lrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+#mathmodal .lrow b{white-space:nowrap;flex:none}#mathmodal .lrow span{min-width:0}
+#mathmodal .lrow.tot{border-bottom:0;font-weight:800;font-size:20px;padding-top:12px}
+#mathmodal .msub{margin:12px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#mathmodal .lrow.tot{font-size:18px}
+#mathmodal .mcol .lrow.tot:last-child,#mathmodal .mcol .lrow.tot{border-bottom:2px solid var(--line)}
+#mathmodal .mnote{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+#mathmodal .mfine{margin:16px 0 18px;font-size:14px;color:var(--muted)}
+@media(max-width:640px){#mathmodal .lrow{font-size:16px}#mathmodal .lrow span{min-width:0}#mathmodal .mcol{padding:14px}#mathmodal .mcols{grid-template-columns:1fr}#mathmodal{align-items:flex-end;padding:0}#mathmodal .mbox{border-radius:16px 16px 0 0;max-height:90vh}}
+.ltomath{margin:0 0 12px}
+.ltomath summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--orange);border-bottom:1px dashed var(--orange);padding-bottom:1px}
+.ltomath summary::-webkit-details-marker{display:none}
+.ltomath summary::after{content:"+";font-weight:800}.ltomath[open] summary::after{content:"–"}
+.ltobox{position:relative;margin-top:10px;background:var(--deep,#1f2a21);color:#f3efe2;border-radius:10px;padding:14px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ltobox::before{content:"";position:absolute;top:-7px;left:22px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+.ltobox h5{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#e9b48a}
+.ltobox .lrow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ltobox .lrow:last-of-type{border-bottom:0}.ltobox .lrow.tot{font-weight:800;font-size:15px}
+.ltobox .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ltobox p{margin:10px 0 0;font-size:12px;color:#c9d0bf;line-height:1.4}
+@media(max-width:520px){.ltobox .lgrid{grid-template-columns:1fr}}
+.homeprice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}.homeprice div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.homeprice span{display:block;font-size:12.5px;color:var(--muted)}.homeprice b{font-size:19px;color:var(--green)}.homeprice small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.homebox .hnote{font-size:12.5px;color:var(--muted);margin:-2px 0 10px;font-style:italic}
+.homebox h4{margin:0 0 6px;font-size:15.5px}
+.homebox .tag2{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green);background:#e4ead5;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.homebox ul.ticks li{font-size:14.5px;margin-bottom:4px}
+.photo video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#1f2620}
+.photo img{cursor:zoom-in}
+.vidcard video{width:100%;border-radius:10px;display:block;background:#1f2620}
+#lb{position:fixed;inset:0;z-index:300;background:rgba(15,20,16,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:min(1100px,94vw);max-height:78vh;border-radius:8px;object-fit:contain}
+#lb p{color:#f3efe2;margin:14px 0 0;text-align:center;max-width:70ch;font-size:15.5px}
+#lb .lbx,#lb .lbn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:9px 16px;font:600 15px Figtree,sans-serif;cursor:pointer}
+#lb .lbx{top:18px;right:18px}#lb .lbn.prev{left:18px;top:50%}#lb .lbn.next{right:18px;top:50%}
+.trail{cursor:pointer}.trail .hitp{stroke:transparent;stroke-width:22;fill:none;pointer-events:stroke}
+.trail:hover .tline,.trail.sel .tline{stroke-width:6}
+.evcard .kicker{color:var(--orange)}
+header.tightest:not(.compact) nav.main a{font-size:12px;padding:10px 3px}
+.lo{--lg:#e5c477;--lp:#171e19;--lb:#435046;background:#101511;color:#f5f1e8;padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.lo .lowrap{max-width:860px;margin:auto;padding:0 20px}
+.lo{background:radial-gradient(ellipse at 50% 32%,#0a1a10 0%,#030d07 55%,#101511 100%)}
+.lo .lobar{text-align:center;margin:0 auto}
+.lo.lo-only{min-height:calc(100vh - 120px);display:flex;align-items:center;padding:clamp(20px,4vw,48px) 0}.lo.lo-only .lowrap{width:100%}
+.lo .lofig{margin:0 auto;position:relative;width:min(700px,100%);container-type:inline-size}
+.lo .lofig img{width:100%;height:auto;display:block;filter:brightness(.9) saturate(.9);-webkit-mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%);mask-image:radial-gradient(ellipse at center,#000 53%,transparent 76%)}
+.lo #loplate{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer;padding:0}
+.lo #loplate:focus-visible{outline:2px solid var(--lg);outline-offset:3px}
+.lo #lodigits{position:absolute;inset:66% 35% 18% 33%;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#4c300e;font:bold 4.4cqw Georgia,serif;letter-spacing:.1em;text-shadow:0 1px #ffe4a6}
+.lo #lostat{margin:4px 0 0;color:#b5a487;font:14px Georgia,serif;letter-spacing:.14em;text-align:center}
+.lo .lotap{margin:4px 0 0;text-align:center;color:var(--lg);font-size:14px;font-weight:600;animation:lopulse 2.4s ease-in-out infinite}
+@keyframes lopulse{0%,100%{opacity:.55}50%{opacity:1}}
+#lopanel{color:#f6dfad;background:#171510;border:1px solid #b99a56;border-radius:12px;width:min(28rem,calc(100% - 2rem));padding:1.5rem}
+.lo #lopanel form{background:none;border:0;padding:0;border-radius:0}
+#lopanel::backdrop{background:rgba(0,0,0,.75)}
+#lopanel h2{font:400 26px Fraunces,Georgia,serif;margin:0 0 12px;color:#e5c477}
+#loverse{white-space:pre-line;line-height:1.55;font-size:16px}
+#lopanel label{display:block;font-weight:600;font-size:14.5px}
+#lopanel input{display:block;width:100%;margin:6px 0 14px;padding:10px;color:#fff;background:#050d07;border:1px solid #b99a56;border-radius:6px;font:16px Figtree,sans-serif}
+#loslots{display:none;gap:6px;margin:14px 0}
+#loslots input{text-align:center;min-width:0;margin:0;padding:8px 0}
+#loslots input:disabled{opacity:.65}
+#lofeedback{color:#ffe0aa;min-height:1em}
+#lopanel button{color:#161007;background:#e4c57c;border:1px solid #e4c57c;border-radius:6px;padding:9px 14px;font:600 15px Figtree,sans-serif;cursor:pointer}
+#lopanel #loclose{margin-left:8px;background:transparent;color:#e4c57c}
+.lo .lofacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px}
+.lo .lofacts div{border:1px solid var(--lb);border-radius:12px;padding:16px;text-align:center;background:rgba(23,30,25,.7)}
+.lo .lofacts b{display:block;color:var(--lg);font:400 30px/1.1 Fraunces,Georgia,serif;margin-bottom:6px}
+.lo .lofacts span{color:#c1c6be;font-size:14.5px;line-height:1.4}
+.lo .lointro{text-align:center;font-size:18px;line-height:1.6;max-width:640px;margin:0 auto 26px;color:#f5f1e8}
+.lo .losoon{text-align:center;border:1px solid var(--lg);border-radius:14px;padding:22px;background:rgba(229,196,119,.07)}
+.lo .losoon b{display:block;color:var(--lg);font:400 26px Fraunces,Georgia,serif}
+.lo .losoon span{display:block;color:#c1c6be;margin:4px 0 16px}
+.lo .lobtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lo .lobtn{display:inline-block;padding:13px 26px;border-radius:7px;background:var(--lg);color:#151910;font-weight:750;text-decoration:none}
+.lo .lobtn.ghost{background:transparent;color:var(--lg);border:1.5px solid var(--lg)}
+@media(max-width:640px){.lo .lofacts{grid-template-columns:1fr}}
+.lo .lohead{text-align:center;padding:10px 0 26px}
+.lo .loeye{color:var(--lg);font-size:12px;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
+.lo h1{color:var(--lg);font:400 clamp(42px,8vw,78px)/1.05 Fraunces,Georgia,serif;margin:14px 0}
+.lo .loprize{font-weight:700;font-size:18px;margin:6px 0}
+.lo .lomuted,.lo .lohint{color:#c1c6be}.lo .lohint{font-size:14px;margin:4px 0 12px}
+.lo .lonote{border:1px solid var(--lg);border-radius:10px;padding:12px 16px;margin:0 0 18px;color:#f5f1e8;font-size:15px;background:rgba(229,196,119,.08)}
+.lo form{background:var(--lp);border:1px solid var(--lb);border-radius:14px;padding:clamp(18px,5vw,36px)}
+.lo fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+.lo fieldset+fieldset{border-top:1px solid var(--lb);padding-top:22px}
+.lo legend{color:var(--lg);font:400 23px/1.3 Fraunces,Georgia,serif;padding:0;margin-bottom:14px}
+.lo .log{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lo .lofull{grid-column:1/-1}
+.lo label{display:block;font-weight:600;font-size:14.5px;color:#f5f1e8}
+.lo input:not([type=checkbox]),.lo select,.lo textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--lb);border-radius:7px;background:#101511;color:#f5f1e8;padding:11px 12px;font:16px Figtree,sans-serif;min-height:45px}
+.lo textarea{min-height:100px;resize:vertical}
+.lo input:focus,.lo select:focus,.lo textarea:focus{outline:2px solid var(--lg);outline-offset:2px}
+.lo .lochoices{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:8px 0 14px}
+.lo .lochoice{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.lo input[type=checkbox]{accent-color:var(--lg);width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;min-height:0}
+.lo .loagree{display:grid;gap:12px}
+.lo a{color:var(--lg)}
+.lo button[type=submit]{width:100%;padding:15px 20px;border:0;border-radius:7px;background:var(--lg);color:#151910;font:750 16px Figtree,sans-serif;cursor:pointer}
+.lo button[type=submit]:hover{background:#f1d58f}
+.lo #lostatus{margin:12px 0 0;color:var(--lg);font-size:15px}
+.lo .lofoot{margin:24px auto 0;text-align:center;font:italic 18px/1.6 Fraunces,Georgia,serif;color:#c1c6be}
+@media(max-width:540px){.lo .log,.lo .lochoices{grid-template-columns:1fr}}
+.fine{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:90ch}
+/* desktop: logo + CTA on top, full menu row underneath */
+header:not(.compact) .hbar{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+header:not(.compact) .hbar .btn.or{order:2;margin-left:auto}
+header:not(.compact) nav.main{order:3;flex-basis:100%;margin:10px 0 0;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:4px 0}
+header:not(.compact) nav.main a{font-size:15.5px;padding:11px 13px;border-radius:0;border-bottom:2px solid transparent}
+header:not(.compact) nav.main a[aria-current=page]{background:none;border-bottom-color:var(--orange)}
+header:not(.compact) nav.main a:hover{color:var(--orange)}
+@media(max-width:1500px){header:not(.compact) nav.main a{font-size:14.5px;padding:10px 8px}}
+@media(max-width:1240px){header:not(.compact) nav.main a{font-size:13.5px;padding:10px 6px}}
+header.tight:not(.compact) nav.main a{font-size:13.5px;padding:10px 6px}
+header.tighter:not(.compact) nav.main a{font-size:12.5px;padding:10px 4px}
+.radio{display:flex;gap:10px;align-items:center;font-weight:500;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.radio input{width:20px;height:20px;min-height:0;accent-color:var(--orange)}
+.opts-f{border:0;padding:0;margin:0 0 14px}.opts-f legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.addon{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.addon b{white-space:nowrap}
+.dgroup{margin-bottom:34px}.dgroup h3{margin-bottom:8px}
+.dtab{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:10px;font-size:16px}
+.dtab td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.dtab td.n{text-align:right;white-space:nowrap;font-weight:700}
+.dtab td small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.social a{display:inline-block}
+.stack-cards{display:grid;gap:18px;margin-top:26px}
+.olob .stack-cards .card{background:var(--green2);border-color:#56654f;color:var(--stone)}.olob .stack-cards .card .fineprint{color:#c9d0bf}
+.fineprint{color:var(--muted);font-size:13.5px;margin:0}
+.radrow{display:flex;flex-wrap:wrap;gap:10px}.radrow .radio{flex:1 1 120px}
+.imglink{display:inline-block;margin-left:6px;font-size:12.5px;color:var(--orange);border-bottom:1px dashed var(--orange);opacity:.85}
+/* pages */
+section[data-page]{display:none}
+section[data-page].on{display:block}
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero svg.scene{width:100%;height:clamp(520px,72vh,720px);object-fit:cover}
+.hero .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,16px);max-width:1300px;margin:0 auto}
+.hero .copy p{font-size:clamp(17px,2vw,20px);color:#eef0e6;max-width:46ch}
+.hero h1{font-size:clamp(36px,4.2vw,62px);margin-bottom:.3em}
+@media(min-width:900px){.hero h1{white-space:nowrap}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));background:var(--green);color:var(--stone)}
+.facts div{padding:22px max(2vw,16px);border-right:1px solid #4d5c48}
+.facts b{display:block;font:600 34px/1 Fraunces,serif;color:#fff}
+.facts span{font-size:14.5px;color:#d0d6c7}
+.phero .lead{color:#d8dccf}.phero{background:var(--green);color:var(--stone);padding:clamp(44px,6vw,80px) max(5vw,16px) clamp(36px,5vw,60px)}
+/* options */
+.opt{display:flex;flex-direction:column}
+.opt.core{border:2px solid var(--green);box-shadow:0 14px 34px -18px rgba(31,40,32,.45)}
+.opt .tag{display:inline-block;align-self:flex-start;background:var(--stone2);color:var(--green);font-size:13px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.opt.core .tag{background:var(--orange);color:#fff}
+.opt .sub{color:var(--orange);font-weight:700;margin:-4px 0 10px}
+.price{font:600 36px/1 Fraunces,serif;margin:6px 0 4px}.price small{font:500 15px Figtree;color:var(--muted)}
+.opt .grow{flex:1}
+.olobbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#mathmodal .ticks.cols2{columns:2;column-gap:28px}@media(max-width:640px){#mathmodal .ticks.cols2{columns:1}}
+.optnote{font-size:13.5px;font-style:italic;color:var(--muted);margin-top:4px}
+.optlink{display:inline-block;margin:0 0 16px;color:var(--orange);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.lot.flash{box-shadow:0 0 0 4px var(--orange);transition:box-shadow .3s}
+.details{display:none;background:var(--stone);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15.5px}
+.details.open{display:block}
+/* OLOB */
+.olob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.olob{grid-template-columns:1fr}}
+.olobtitle{display:inline-block;background:var(--orange);color:#fff;font:700 clamp(26px,3.6vw,40px)/1.15 Figtree,sans-serif;letter-spacing:.02em;padding:8px 18px;margin-bottom:12px}
+.tagline{font:italic 21px Fraunces,serif;margin-bottom:16px}
+.olob h3{font-family:Figtree;font-size:16px;font-weight:700;color:var(--orange2);margin:18px 0 4px}
+.olobsign{font:italic 22px Fraunces,serif;margin-top:6px}.olobsign i:nth-child(odd){color:var(--orange2)}
+.cols2{columns:2 260px;column-gap:28px}.cols2 li{break-inside:avoid}
+/* lots */
+.lot{padding:0;overflow:hidden}
+.lot .ph{height:150px;background:linear-gradient(160deg,#5b6d4f,#2f3b30 70%);position:relative;color:#e7ead9;display:flex;align-items:flex-end;padding:14px}
+.lot .ph b{font:600 46px/1 Fraunces,serif;color:#fff;position:absolute;right:16px;top:12px;opacity:.9}
+.lot .body{padding:18px 20px 20px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0 14px}.spec span{color:var(--muted);display:block;font-size:13px}.spec b{white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:#dfe8d6;color:#2f4a27}
+.pill.leased{background:var(--orange);color:#fff}
+.lot .ph{position:relative}
+.leasedribbon{position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font:800 14px Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border:2px solid #fff;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.lot .ph{overflow:hidden}
+.homebox .leasedtag{background:var(--orange);color:#fff}
+/* map */
+.mapbox{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--green);background:var(--green);color:var(--stone);font:600 14px Figtree;cursor:pointer}
+.chip[aria-pressed=false]{background:transparent;color:var(--green)}
+.imap{position:relative;line-height:0;background:#2d4a22;container-type:inline-size}
+.imap img{width:100%;height:auto;display:block}
+.mapexp{position:absolute;z-index:3;right:12px;bottom:12px;line-height:1;background:var(--orange);color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font:700 14.5px Figtree,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#mapfs{position:fixed;inset:0;z-index:330;background:#1d2a1a;display:none;flex-direction:column}
+#mapfs.on{display:flex}
+#mapfs .fsbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#253421;color:#f3efe2;flex-wrap:wrap}
+#mapfs .fsbar b{font:600 17px Fraunces,Georgia,serif;margin-right:6px}
+#mapfs .fshint{font-size:13px;opacity:.8;flex:1;min-width:150px}
+#mapfs .fsbar button{background:#f3efe2;color:#1d2a1a;border:0;border-radius:8px;min-width:40px;height:38px;font:700 18px Figtree,sans-serif;cursor:pointer;padding:0 12px}
+#mapfs .fsbar .fsx{font-size:14.5px;background:var(--orange);color:#fff}
+#mapfs .fsview{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;cursor:grab}
+#mapfs .fsview.drag{cursor:grabbing}
+#mapfs .fsinner{position:relative}
+#mapfs .imap{border-radius:0}
+#mapfs .mapexp{display:none}
+.ihot{position:absolute;background:transparent;border:2px solid transparent;border-radius:10px;cursor:pointer;padding:0;transition:border-color .15s,box-shadow .15s}
+.ihot:hover,.ihot:focus-visible,.ihot.on{border-color:#fff3c4;box-shadow:0 0 0 3px rgba(184,86,40,.75);outline:none}
+.ilabel.ctr{transform:translateX(-50%)}
+.icompass{position:absolute;left:2.2%;top:2.6%;width:9.5cqw;height:9.5cqw;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.icompass svg{width:100%;height:100%;display:block}
+.iroad{position:absolute;right:.8%;top:29.5%;pointer-events:none;line-height:1;white-space:nowrap;font:italic 600 1.3cqw Georgia,serif;color:#fbf0d3;background:rgba(45,36,24,.78);border-radius:.3em;padding:.4em .6em;letter-spacing:.02em}
+.ipin{position:absolute;width:2.1cqw;height:2.1cqw;transform:translate(-50%,-50%);border-radius:50%;background:#b5462a;border:.22cqw solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);display:grid;place-items:center;pointer-events:none}.ipin svg{width:72%;height:72%}
+.mkey{position:absolute;left:64%;top:71.5%;pointer-events:none;line-height:1;font:500 1.25cqw Georgia,'Times New Roman',serif;color:#2b2116;background:linear-gradient(#fbf0d3,#f0dfb5);border:1px solid #8a6a3c;border-radius:.45em;padding:.7em .9em .45em;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.mkey b{display:block;font:italic 600 1.5cqw Georgia,serif;margin-bottom:.55em;text-align:center;border-bottom:1px solid #b99a64;padding-bottom:.4em}
+.mkey span{display:flex;align-items:center;gap:.6em;margin-bottom:.55em}.mkey i{display:inline-block;width:2.8em;border-top:.32em dashed}.mkey em{margin-left:auto;padding-left:1.2em;font-style:normal;color:#5c4a33}
+.tkey{padding:14px 16px 4px;border-top:1px solid var(--line);background:var(--white)}.tkey b{display:block;font-size:15px;margin-bottom:8px}
+.tkrow{display:flex;flex-wrap:wrap;gap:8px}.tkrow button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--stone);border-radius:30px;padding:7px 13px;font:600 13.5px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.tkrow button em{font-style:normal;font-weight:500;color:var(--muted)}.tkrow i,.tsw{display:inline-block;width:26px;border-top:4px dashed}.tsw{width:30px;margin-right:10px;vertical-align:middle}
+.tkrow button:hover,.tkrow button.on{border-color:var(--orange)}
+.ilabel{position:absolute;pointer-events:none;line-height:1;white-space:nowrap;font:500 1.3cqw Georgia,'Times New Roman',serif;color:#2b2116;background:linear-gradient(#fbf0d3,#f0dfb5);border:1px solid #8a6a3c;border-radius:.35em;padding:.42em .5em;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.moreplaces{padding:14px 16px;border-top:1px solid var(--line);background:var(--white)}
+.moreplaces b{display:block;font-size:15px}.mpnote{display:block;color:var(--muted);font-size:13.5px;margin:2px 0 10px}
+.mpchips{display:flex;flex-wrap:wrap;gap:8px}
+.mpchips button{border:1.5px solid var(--line);background:var(--stone);border-radius:30px;padding:7px 13px;font:600 13.5px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.mpchips button:hover,.mpchips button.on{border-color:var(--orange);color:var(--orange)}
+.minimap{display:block;position:relative;line-height:0;container-type:inline-size}.minimap img{width:100%;height:auto;display:block}
+.minimap .mmcta{position:absolute;right:12px;bottom:12px;line-height:1;background:var(--orange);color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:30px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.mapsvg{width:100%;height:auto;background:#e4e2cf;touch-action:manipulation}
+.panel{padding:22px;border-left:1px solid var(--line);background:var(--stone)}
+@media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
+.hot{cursor:pointer}
+.hot:hover .halo,.hot.sel .halo{opacity:1}
+.halo{opacity:0;transition:opacity .15s}
+.mapsvg{background:#c9d1ad}
+.lotshape{cursor:pointer}
+.lotshape:hover rect,.lotshape.sel rect{fill:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;padding:12px 14px;border-top:1px solid var(--line)}
+.lnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;margin-right:6px;vertical-align:middle}
+.legend i{display:inline-block;width:26px;height:0;border-top:4px dashed;vertical-align:middle;margin-right:6px}
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal>*{flex:0 0 min(80%,340px);scroll-snap-align:start}
+.photo{border-radius:10px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+.photo .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#eef0e4;font-size:14px}
+.photo p{padding:12px 14px;margin:0;font-size:15px}
+/* forms */
+form .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label{font-weight:600;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:110px}
+.ok{display:none;background:#dfe8d6;border-radius:8px;padding:14px 16px;margin-top:12px}
+/* faq */
+details.q{background:var(--white);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+details.q summary{cursor:pointer;padding:16px 18px;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.q summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
+details.q[open] summary::after{content:"–"}
+details.q div{padding:0 18px 16px}
+/* sitemap */
+.tree{list-style:none;padding:0;margin:0}
+.tree>li{border-left:3px solid var(--orange);padding:4px 0 10px 18px;margin-bottom:8px}
+.tree a{font-weight:700;font-size:18px}
+.tree ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+/* footer */
+footer{background:var(--deep);color:#cfd5c8;padding:56px max(5vw,16px) 30px;font-size:15px}
+footer .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0}footer li{padding:4px 0}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+/* review drawer (preview only) */
+.revbtn{position:fixed;right:16px;bottom:16px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--white);z-index:60;box-shadow:-10px 0 40px rgba(0,0,0,.25);padding:24px;overflow-y:auto;transform:translateX(105%);transition:transform .25s}
+.drawer.open{transform:none}
+.drawer ol{padding-left:20px}.drawer li{margin-bottom:8px}
+.x{float:right;background:none;border:1.5px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;font:600 14px Figtree;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glow 4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.75}to{opacity:1}}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>Tennessee River · Linden, Tennessee · 140-acre private nature reserve</span><span><a href="tel:8473409400">847-340-9400</a> · <a href="mailto:Info@bluffsnewera.com">Info@bluffsnewera.com</a> · <a href="https://www.instagram.com/bluffsnewera" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/bluffsnewera" target="_blank" rel="noopener">Facebook</a></span></div></div>
+
+<header><div class="hbar">
+  <a class="logo" href="#home" aria-label="The Bluffs at New Era home">
+    <img src="logo.png" alt="Bluffs at New Era">
+  </a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#community">The Community</a><a href="#homesites">Homes &amp; Homesites</a><a href="#amenities">One Life. One Bill.</a><a href="#upgrades">Lifestyle Upgrades</a><a href="#map">Site Map</a><a href="#rental">Rental Program</a><a href="#gallery">Gallery</a><a class="soon" aria-disabled="true" title="Coming soon">Events</a><a class="soon" aria-disabled="true" title="Coming soon">Yoga</a><a class="soon" aria-disabled="true" title="The Bluffs Animal Conservancy: coming soon">Animal Conservancy</a><a href="#location">Location</a><a href="#distances">Distances</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn or" href="#tour">Schedule a Tour</a>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section data-page="home">
+  <div class="hero">
+    <div class="stage" id="stage"><video id="herovid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video><div class="veil"></div>
+      <div class="hl" id="hl-bubba"><div class="ring"></div><div class="tag">Bubba's Bluff</div></div>
+      <div class="hl" id="hl-falls"><div class="ring"></div><div class="tag">Fonzi&#39;s Falls</div></div>
+    </div>
+    <div class="copy"><div class="wrap" style="width:100%"><div class="inner">
+      <h1>A quieter kind of living.</h1>
+      <p>12 private homesites inside a 140-acre private nature reserve, high on the limestone bluffs overlooking the Tennessee River in Linden, Tennessee.</p>
+      <p style="font-size:14px;color:#d9dccf;margin:0">Drone view looking east, above Bubba's Bluff and Fonzi's Falls.</p>
+    </div></div></div>
+  </div>
+  <div class="facts">
+    <div><b>140</b><span>acres of private nature reserve</span></div>
+    <div><b>12</b><span>private homesites, about 6,000 sq. ft. each</span></div>
+    <div><b>½ mile</b><span>of limestone bluff overlooking the Tennessee River</span></div>
+    <div><b style="font-size:clamp(22px,2.2vw,30px)">One Life. One Bill.</b><span>utilities and services in one monthly lease</span></div>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <div class="kicker">Homes &amp; living options</div>
+    <h2>Three paths to residency.</h2>
+    <p class="lead">Includes: <button type="button" class="olobbtn" data-olobpop>One Life. One Bill.</button></p>
+    <div class="grid g3 opts" style="margin-top:26px"></div>
+    <div class="row" style="margin-top:22px"><a class="btn ghost" href="#homesites" style="color:var(--green)">See the full pricing breakdown</a></div>
+  </div></div>
+
+  <div class="band dark"><div class="wrap olob" data-olob="full"></div></div>
+
+  <div class="band"><div class="wrap grid g2" style="align-items:center">
+    <div>
+      <div class="kicker">The community</div>
+      <h2>Space to live life your way.</h2>
+      <p>The Bluffs at New Era is a refined way to live in nature, with upscale amenities and a boutique feel. Only 12 homes share 140 private acres, so every day feels unhurried and every homesite feels like your own retreat.</p>
+      <p><em>"This is not a high-density village. This is not a neighborhood. This is a sanctuary."</em></p>
+      <div class="row"><a class="btn" href="#community">Meet the Community</a><a class="btn ghost" href="#map">View the Interactive Site Map</a></div>
+    </div>
+    <a class="mapbox minimap" href="#map" aria-label="Open the interactive site map"><img src="site-map-sm.jpg" alt="Illustrated map of The Bluffs at New Era" loading="lazy"><span class="ilabel" style="left:14.53%;top:39.42%">Bubba&#39;s Bluff</span><span class="mmcta">Explore the map →</span></a><svg data-mini style="display:none"></svg>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:22px"><div><div class="kicker">Homesites</div><h2 style="margin:0">Featured homesites</h2></div><a class="btn ghost" href="#homesites">View all 12 homesites</a></div>
+    <div class="grid g3" data-lots="featured"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap grid g2" style="align-items:center">
+    <div>
+      <div class="kicker">Managed rental program</div>
+      <h2>Your home earns while you're away.</h2>
+      <p>Rent your tiny home for short stays or longer terms when you're traveling. You choose the dates, and on-site management handles guests, cleaning and check-in.</p>
+    </div>
+    <div class="card"><h3>What The Bluffs manages for you</h3><ul class="ticks" data-list="feecover"></ul><p class="fineprint" style="margin-bottom:16px">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn" href="#rental">How the Rental Program Works</a></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><div class="kicker">Gallery</div><h2 style="margin:0">Life among the bluffs</h2></div><a class="btn ghost" href="#gallery">View Full Gallery</a></div>
+    <div class="gal" data-gal="6"></div>
+  </div></div>
+
+  <div class="band deep" style="text-align:center"><div class="wrap">
+    <h2>Your next chapter starts here.</h2>
+    <p class="lead" style="margin:0 auto 22px">Walk the trails, explore the bluffs and see the river valley in person. Private tours are by appointment.</p>
+    <div class="row" style="justify-content:center"><a class="btn or" href="#tour">Schedule a Private Tour</a><a class="btn ghost" href="tel:8473409400">Call 847-340-9400</a></div>
+  </div></div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section data-page="community">
+  <div class="phero"><div class="wrap"><div class="kicker">The community</div><h1>A private retreat for 12 homes.</h1><p class="lead">With only 12 homes sharing 140 acres, you get real privacy, room to breathe and modern comfort, with neighbors when you want them.</p></div></div>
+  <div class="band"><div class="wrap">
+    <h2>A day at The Bluffs</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><div class="kicker">Morning</div><h3>Quiet and uninterrupted</h3><p>Coffee on the porch as the light comes up over half a mile of the Tennessee River below the bluff. No traffic. No sirens.</p></div>
+      <div class="card"><div class="kicker">Midday</div><h3>Room to grow and explore</h3><p>Tend your garden plot, collect eggs from your chicken coop, walk or ride miles of trails, or do nothing at all. On-site management is always nearby.</p></div>
+      <div class="card"><div class="kicker">Evening</div><h3>Community when you want it</h3><p>Gather at a bluff-top fire circle, share honey from the apiary, or enjoy the sunset alone from a bluff lookout.</p></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap grid g2">
+    <div><div class="kicker">Life here includes</div><h2>Life Simplified. Living Amplified.</h2><p>Each homesite has about 6,000 sq. ft. of private space with forested back yards.</p><div class="row"><a class="btn" href="#amenities">See Everything Included</a><a class="btn ghost" href="#map">Explore the Site Map</a></div><div class="stack-cards" data-benefits></div></div>
+    <div class="stack-cards"><div class="card"><ul class="ticks" data-list="amenities"></ul></div>
+      <div class="card"><div class="kicker">Getting around</div><h3>SCATS public transit</h3><p>South Central Area Transit Service (SCATS) is a public transit provider operated through the South Central Tennessee Development District across 13 South Central Tennessee counties, offering curb-to-curb on-demand rides and select multi-county deviated fixed routes.</p><p style="margin:0">For bookings, routes, and schedules, check the <a href="https://www.sctdd.org/transportation/scats/" target="_blank" rel="noopener" style="color:var(--orange)">South Central TN Development District SCATS page</a>.</p></div></div>
+  </div></div>
+  <div class="band"><div class="wrap grid g2" style="align-items:center">
+    <div class="vidcard"><video src="eaglecam.mp4" poster="eaglecam-poster.jpg" muted autoplay loop playsinline controls preload="none"></video></div>
+    <div><div class="kicker">Wildlife</div><h2>The Bluffs Eagle Cam</h2><p>Bald eagles nest at The Bluffs. Residents get access to the eagle-nest camera, so you can check in on the nest from your porch or from anywhere in the world.</p><p class="fine">To protect the eagles, the nest location is not disclosed.</p><a class="btn ghost" href="#gallery" style="color:var(--green)">See more in the Gallery</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Places to explore</h2>
+    <div class="grid g3" data-poicards style="margin-top:20px"></div>
+  </div></div>
+</section>
+
+<!-- ============ HOMESITES ============ -->
+<section data-page="homesites">
+  <div class="phero"><div class="wrap"><div class="kicker">Homes &amp; homesites</div><h1>12 private homesites. Three paths to residency.</h1><p class="lead">Every homesite is about 6,000 sq. ft. and includes everything in One Life. One Bill.</p></div></div>
+  <div class="band"><div class="wrap"><div class="kicker">Three paths to residency</div><h2>Your home. Your lifestyle. Your choice.</h2><div class="grid g3 opts" style="margin-top:22px"></div></div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="kicker">Full pricing transparency</div><h2>Monthly breakdown</h2>
+    <div class="scroll"><table class="price-t"><thead><tr><th></th><th>Option 1<br><span>Homesite Lease</span></th><th>Option 2<br><span>Home &amp; Homesite Lease</span></th><th>Option 3<br><span>Lease-to-Own</span></th></tr></thead><tbody>
+      <tr><td>Homesite lease</td><td>$1,500</td><td>$1,500</td><td>$1,500</td></tr>
+      <tr><td>Tiny home payment</td><td>Resident-owned</td><td>$500<br><span style="font-size:13px;color:var(--muted)">448 sq. ft. home</span></td><td>$1,035.79</td></tr>
+      <tr><td>Utilities &amp; community amenities</td><td>Included</td><td>Included</td><td>Included</td></tr>
+      <tr class="tot"><td>Monthly total</td><td>$1,500</td><td>$2,000</td><td>$2,535.79</td></tr>
+      <tr><td>First/last/security deposit</td><td>$4,500</td><td>$4,500</td><td>$4,500</td></tr>
+      <tr><td>Home purchase down payment</td><td>None</td><td>None</td><td>$16,250</td></tr>
+      <tr><td>Homeownership</td><td>Resident-owned</td><td>Not included</td><td>After 5 years*</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:34px">Lease-to-Own purchase terms</h3>
+    <div class="terms"><div><span>Purchase price</span><b>$65,000</b></div><div><span>25% down</span><b>$16,250</b></div><div><span>Amount financed</span><b>$48,750</b></div><div><span>Annual interest</span><b>10%</b></div><div><span>Term</span><b>60 months</b></div></div>
+    <p class="fine">*Homeownership upon successful completion of purchase terms. Home purchase payments are fixed. Annual lease increases, deposits and any other required or optional charges will be disclosed before signing; final terms pending.</p>
+    <p style="font:italic 20px Fraunces,serif;margin:18px 0 0">One Life. One Bill. Full transparency. No hidden costs.</p>
+  </div></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:22px"><div><div class="kicker">All homesites</div><h2 style="margin:0">Choose your homesite</h2></div><a class="btn ghost" href="#map">See them on the Site Map</a></div>
+    <div class="grid g3" data-lots="all"></div>
+  </div></div>
+</section>
+
+<!-- ============ AMENITIES / OLOB ============ -->
+<section data-page="amenities">
+  <div class="band dark" style="padding-top:clamp(28px,3.5vw,48px)"><div class="wrap olob" data-olob="page"></div></div>
+  <div class="band alt"><div class="wrap row" style="justify-content:space-between"><h3 style="margin:0;max-width:62ch">Need extra onsite storage? A place to create, tinker or hobby? How about a small livestock area for your mini goat? Check out the Bluffs Lifestyle Upgrades.</h3><a class="btn" href="#upgrades">See Lifestyle Upgrades</a></div></div>
+</section>
+<!-- ============ LIFESTYLE UPGRADES ============ -->
+<section data-page="upgrades">
+  <div class="phero"><div class="wrap"><div class="kicker">Lifestyle upgrades</div><h1>Make it yours.</h1><p class="lead">Optional upgrades available for a monthly fee.</p></div></div>
+  <div class="band"><div class="wrap grid g3">
+    <div class="card"><div class="kicker">Barns</div><h3>Private barn</h3><p>Enjoy the convenience of having your own private barn space just steps away.</p><p>Storage, creative, hobby or maker spaces. Can be outfitted with a solar package and insulation.</p><p><b>Two location options for you to choose:</b> directly on your private homesite, or with your private coop and garden area.</p><div class="thumbs"><button data-lb="barnS" aria-label="Small barn photo"><img src="barn-small.jpg" alt="Small 8 by 12 barn"></button><button data-lb="barnL" aria-label="Large barn photo"><img src="barn-large.jpg" alt="Large 12 by 24 barn"></button></div><div data-addons="barn"></div></div>
+    <div class="card"><div class="kicker">Animals</div><h3>Private livestock areas</h3><p>Enjoy the pleasures of small-scale farm life without owning a farm. Private livestock areas are available for monthly lease, with pricing based on enclosure size, animal type, shelter, fencing and infrastructure requirements.</p><p style="font-size:14.5px;color:var(--muted)">All livestock and enclosure arrangements are subject to management approval, available space, appropriate animal care standards and compatibility with the surrounding community.</p><p style="font:italic 19px Fraunces,Georgia,serif;margin:4px 0 12px">A little farm life. A lot more freedom.</p><p style="font-weight:700;margin:0 0 6px">Potential small livestock</p><ul class="lvlist"><li>Miniature goats</li><li>Miniature sheep</li><li>Miniature donkeys</li><li>Miniature horses</li><li>Miniature pigs</li><li>Alpacas</li><li>Llamas</li><li>Chickens</li><li>Ducks</li><li>Geese</li><li>Turkeys</li><li>Guinea fowl</li><li>Quail</li><li>Rabbits</li></ul><div data-addons="livestock"></div></div>
+    <div class="card"><div class="kicker">On the water</div><h3>Boat slip</h3><p>Keep your boat at The Bluffs.</p><div data-addons="boat"></div></div>
+  </div>
+  <div class="wrap"><p class="fine">Barns come in two sizes. Livestock area lease pricing and installed solar &amp; insulation pricing are to be determined. Boat slips are coming in phase 2.</p></div></div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section data-page="map">
+  <div class="phero"><div class="wrap"><div class="kicker">Interactive site map</div><h1>Explore all 140 acres.</h1><p class="lead">Tap a place on the map to see photos and learn what's there. Tap The Bluffs Community to see the homesites.</p></div></div>
+  <div class="band"><div class="wrap">
+    <div class="mapbox">
+      <div class="mapgrid">
+        <div class="imap"><button type="button" class="mapexp" data-mapexp aria-label="Open the map full screen">⤢ Full screen</button><img src="site-map.jpg" alt="Illustrated map of The Bluffs at New Era: the Tennessee River on the west, Bubba's Bluff, the waterfall, apiary, wildflower meadow, chicken coops, gardens, the community, the gate, helipad and yoga, with trails through the forest.">
+          <span class="ipin" style="left:21.77%;top:21.45%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="15" r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17" cy="15" r="4.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M5 11 7 5h3l1 6M19 11l-2-6h-3l-1 6M11 14h2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="ilabel ctr" style="left:21.77%;top:23.9%">George &amp; Lulu&#39;s Lookout</span><button type="button" class="ihot" data-poi2="lulu" style="left:12.9%;top:18.6%;width:17.8%;height:9.4%" aria-label="George &amp; Lulu&#39;s Lookout"></button><div class="mkey" aria-hidden="true"><b>Trail Key</b><span><i style="border-color:#e7680a"></i>Henry&#39;s Holler<em>¼ mi</em></span><span><i style="border-color:#1f62bd"></i>Momma&#39;s Shady Lane<em>¼ mi</em></span><span><i style="border-color:#7d3c98"></i>Smoosh Pass<em>¼ mi</em></span><span><i style="border-color:#2fa3a0"></i>Fonzi&#39;s Trail<em>¼ mi</em></span></div><span class="icompass" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f6e8c4" stroke="#6d5130" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#a8875a" stroke-width="1"/><g fill="#6d5130"><path d="M50 50 64 36 50 46 36 36Z" opacity=".55" transform="rotate(45 50 50)"/><path d="M50 50 64 36 50 46 36 36Z" opacity=".55" transform="rotate(135 50 50)"/><path d="M50 50 64 36 50 46 36 36Z" opacity=".55" transform="rotate(225 50 50)"/><path d="M50 50 64 36 50 46 36 36Z" opacity=".55" transform="rotate(315 50 50)"/></g><path d="M50 14 57 50H43Z" fill="#b5462a"/><path d="M50 86 57 50H43Z" fill="#3b2c1a"/><path d="M86 50 50 57V43Z" fill="#7a5c36"/><path d="M14 50 50 57V43Z" fill="#7a5c36"/><circle cx="50" cy="50" r="4" fill="#f6e8c4" stroke="#3b2c1a" stroke-width="1.5"/><g font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#3b2c1a"><text x="50" y="11" font-size="11" fill="#b5462a">N</text><text x="50" y="98" font-size="9">S</text><text x="94" y="53.5" font-size="9">E</text><text x="6" y="53.5" font-size="9">W</text></g></svg></span><span class="iroad" aria-hidden="true">Old Lego School Rd →</span><span class="ilabel" style="left:13.0%;top:52.7%">Fonzi&#39;s Falls</span><span class="ilabel" style="left:14.53%;top:39.42%">Bubba&#39;s Bluff</span><button type="button" class="ihot" data-poi2="bubba" style="left:10.88%;top:39.03%;width:13.76%;height:4.67%" aria-label="Bubba&#39;s Bluff"></button><button type="button" class="ihot" data-poi2="falls" style="left:8.64%;top:53.43%;width:11.08%;height:6.16%" aria-label="Fonzi&#39;s Falls"></button><button type="button" class="ihot" data-poi2="bees" style="left:17.41%;top:69.51%;width:10.12%;height:4.77%" aria-label="Apiary"></button><button type="button" class="ihot" data-poi2="meadow" style="left:14.85%;top:84.61%;width:15.75%;height:4.97%" aria-label="Wildflower Meadow"></button><button type="button" class="ihot" data-poi2="coop" style="left:41.10%;top:27.81%;width:12.55%;height:7.55%" aria-label="Chicken Coops"></button><button type="button" class="ihot" data-poi2="coop" style="left:45.58%;top:33.76%;width:11.40%;height:5.36%" aria-label="Gardens"></button><button type="button" class="ihot" data-go="#homesites" style="left:44.05%;top:39.52%;width:17.93%;height:4.37%" aria-label="The Bluffs Community"></button><button type="button" class="ihot" data-poi2="gate" style="left:63.89%;top:51.44%;width:9.22%;height:7.35%" aria-label="Gate"></button><button type="button" class="ihot" data-poi2="heli" style="left:71.45%;top:58.99%;width:9.48%;height:4.77%" aria-label="Helipad"></button><button type="button" class="ihot" data-poi2="office" style="left:76.31%;top:41.51%;width:14.47%;height:8.34%" aria-label="Future Bluffs Yoga"></button></div>
+        <div class="panel" id="panel"></div>
+      </div>
+      <div class="tkey"><b>Trail Key</b><div class="tkrow"><button type="button" data-trail2="4"><i style="border-color:#e7680a"></i>Henry&#39;s Holler <em>¼ mile</em></button><button type="button" data-trail2="2"><i style="border-color:#1f62bd"></i>Momma&#39;s Shady Lane <em>¼ mile</em></button><button type="button" data-trail2="3"><i style="border-color:#7d3c98"></i>Smoosh Pass <em>¼ mile</em></button><button type="button" data-trail2="1"><i style="border-color:#2fa3a0"></i>Fonzi&#39;s Trail <em>¼ mile</em></button></div></div>
+      <div class="moreplaces"><b>More places on the property</b><span class="mpnote">Map pins coming soon. Tap to learn more.</span><div class="mpchips" data-more></div></div>
+      <div hidden aria-hidden="true"><svg class="mapsvg" data-full viewBox="0 0 1000 700"></svg><div data-legend></div></div>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Illustrated map, not to scale. More photos of each spot are coming soon.</p>
+  </div></div>
+</section>
+
+<!-- ============ RENTAL ============ -->
+<section data-page="rental">
+  <div class="phero"><div class="wrap"><div class="kicker">Managed rental program</div><h1>Your home. Your freedom. Its own income stream.</h1><p class="lead">Rent your tiny home for short stays (Airbnb, VRBO) or longer terms and offset your living costs while you travel.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div><h2>How it works</h2><ol style="padding-left:22px;font-size:17px"><li style="margin-bottom:10px">You choose when your home is available.</li><li style="margin-bottom:10px">Management lists your home and screens every guest.</li><li><b>Bluffs staff handles the rest!</b></li></ol>
+      <div class="card" style="margin-top:22px;padding:0;overflow:hidden"><img src="homeB-1.jpg" alt="A Bluffs tiny home" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px 20px"><h3 style="margin-bottom:8px">Good to know</h3><ul class="ticks"><li>Short stays or longer terms: you decide</li><li>Your dates come first. Block off time for yourself whenever you like.</li><li>Home Stewardship Program: daily exterior checks while you're away</li><li>A monthly owner statement shows every booking and payout</li></ul><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Rental%20program">Ask About the Rental Program</a></div></div></div>
+    <div class="card"><h3>What The Bluffs manages for you</h3><ul class="ticks" data-list="feecover"></ul><p style="color:var(--muted);font-size:14.5px;margin:0">A management fee of 30% of gross rent applies. The Bluffs does not guarantee occupancy or rental income.</p></div>
+  </div></div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section data-page="gallery">
+  <div class="phero"><div class="wrap"><div class="kicker">Gallery</div><h1>The Bluffs in pictures.</h1><p class="lead">Photos and drone footage from around the property.</p></div></div>
+  <div class="band"><div class="wrap grid g3" data-galgrid></div></div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section data-page="events">
+  <div class="phero"><div class="wrap"><div class="kicker">Events at The Bluffs</div><h1>Good fun for a good cause.</h1><p class="lead">All proceeds from Bluffs events go to The Bluffs Animal Sanctuary, Perry County and Linden.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div class="card evcard"><div class="kicker">Annual treasure hunt</div><h3>The Lost Ounce</h3><p>An expert-level scavenger hunt. The beginning clues only require being clever, and you don't need to be in Perry County to solve them. Later clues will require in-person check-ins.</p><ul class="ticks"><li>The treasure: <b>1 troy ounce of gold</b></li><li>Every year after the first, the treasure grows by ½ ounce of gold</li><li>All participants must register</li></ul><p class="fine">Dates and official rules are coming soon.</p><a class="btn" href="#lostounce">Discover The Lost Ounce</a></div>
+    <div class="card evcard"><div class="kicker">Fitness competition</div><h3>Run, Swim, Bike</h3><p>A fitness competition that combines swimming, biking and running, in Linden and right here on the Bluffs property.</p><ul class="ticks"><li>Swim, bike and run legs</li><li>Courses in Linden and on the Bluffs property</li></ul><p class="fine">Dates, registration and course details are coming soon.</p></div>
+  </div>
+  <div class="wrap row" style="margin-top:24px"><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Bluffs%20events">Get event updates</a><a class="btn ghost" href="#map" style="color:var(--green)">See the property map</a></div></div>
+</section>
+
+<!-- ============ LOST OUNCE REGISTRATION ============ -->
+<section data-page="lostounce">
+<div class="lo lo-only"><div class="lowrap">
+  <div class="lobar"><figure class="lofig"><img src="lost-ounce-bar.jpg" alt="A gold bar stamped with the oval Bluffs at New Era logo, 1 TROY OZ and 999.9, with a blank serial-number plate."><button id="loplate" type="button" aria-haspopup="dialog" aria-label="Tap the gold bar for your first clue"></button><span id="lodigits" aria-label="Serial number"></span></figure></div>
+  <dialog id="lopanel" aria-labelledby="lotitle"><form id="lohunt"><h2 id="lotitle"></h2><p id="loverse"></p><div id="loanswerrow"><label for="loanswer">Your answer</label><input id="loanswer" autocomplete="off"></div><div id="loslots"></div><p id="lofeedback" role="status"></p><button id="losubmit">Check answer</button><button id="loclose" type="button">Close</button></form></dialog>
+  <div hidden aria-hidden="true">
+  <form id="loform">
+    <p class="lohint">Fields marked * are required. You must be at least 18 years of age to register.</p>
+    <fieldset><legend>01 / Participant information</legend><div class="log">
+      <label>Full legal name *<input name="full_name" autocomplete="name" required maxlength="150"></label>
+      <label>Treasure hunter alias<input name="alias" autocomplete="nickname" maxlength="100"></label>
+      <label>Email address *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Cell phone *<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+      <label>City *<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+      <label>State / Province *<input name="state" autocomplete="address-level1" required maxlength="100"></label>
+      <label>ZIP / Postal code<input name="postal_code" autocomplete="postal-code" maxlength="20"></label>
+      <label>Country *<input name="country" autocomplete="country-name" required maxlength="100"></label>
+    </div></fieldset>
+    <fieldset><legend>02 / Treasure hunting profile</legend>
+      <label>Have you participated in a treasure hunt before? *<select name="prior_experience" required><option value="">Select an answer</option><option>Yes</option><option>No</option></select></label>
+      <div style="height:14px"></div>
+      <label>Experience level *<select name="experience_level" required><option value="">Select your experience level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label>
+      <p style="font-weight:600;margin:16px 0 2px">Areas of expertise</p><p class="lohint">Select all that apply (optional).</p>
+      <div class="lochoices">
+        <label class="lochoice"><input type="checkbox" name="skills" value="Riddles and puzzles">Riddles and puzzles</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Cryptography and codebreaking">Cryptography and codebreaking</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="History and research">History and research</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Maps and navigation">Maps and navigation</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Outdoor exploration">Outdoor exploration</label>
+        <label class="lochoice"><input type="checkbox" name="skills" value="Geocaching">Geocaching</label>
+      </div>
+      <label>Other expertise<input name="other_expertise" maxlength="200"></label>
+      <div style="height:14px"></div>
+      <label>What makes you believe you can find The Lost Ounce?<textarea name="motivation" maxlength="2000" placeholder="Tell us what sets you apart..."></textarea></label>
+    </fieldset>
+    <fieldset><legend>03 / Emergency contact</legend>
+      <p class="lohint">Optional. Provide only with the contact person's permission. For use in an emergency related to the hunt.</p>
+      <div class="log"><label class="lofull">Contact name<input name="emergency_name" maxlength="150"></label><label>Relationship<input name="emergency_relationship" maxlength="100"></label><label>Phone number<input name="emergency_phone" type="tel" maxlength="40"></label></div>
+    </fieldset>
+    <fieldset><legend>04 / Participant agreement</legend>
+      <p class="lohint">Please confirm each statement before submitting your registration.</p>
+      <div class="loagree">
+        <label class="lochoice"><input type="checkbox" name="age_confirmed" value="yes" required>I confirm that I am at least 18 years of age. *</label>
+        <label class="lochoice"><input type="checkbox" name="rules_agreed" value="yes" required>I agree to read and comply with the official rules of The Lost Ounce (coming soon) before participating. *</label>
+        <label class="lochoice"><input type="checkbox" name="safety_agreed" value="yes" required>I will conduct myself safely and legally, respect private property, avoid trespassing, and refrain from damaging property or disturbing wildlife. *</label>
+        <label class="lochoice"><input type="checkbox" name="fair_play_agreed" value="yes" required>I will not intentionally interfere with other participants. *</label>
+        <label class="lochoice"><input type="checkbox" name="prize_agreed" value="yes" required>I understand that registration does not guarantee a prize and that eligibility and discovery must be verified before the prize is awarded. *</label>
+        <label class="lochoice"><input type="checkbox" name="communications_agreed" value="yes" required>I agree to receive official communications related to The Lost Ounce. *</label>
+      </div>
+      <div class="log" style="margin-top:20px"><label>Electronic signature (type full legal name) *<input name="signature" required maxlength="150"></label><label>Date *<input name="signature_date" type="date" required></label></div>
+    </fieldset>
+    <p class="lohint">Official rules and privacy notice: coming soon.</p>
+    <button type="submit">Register for The Lost Ounce</button>
+    <p id="lostatus" role="status" aria-live="polite"></p>
+  </form>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ YOGA ============ -->
+<section data-page="yoga">
+  <div class="phero"><div class="wrap"><div class="kicker">Yoga at The Bluffs</div><h1>Breathe deep above the river.</h1><p class="lead">All proceeds from yoga go to The Bluffs Animal Sanctuary.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div class="card"><h3>Where</h3><p>The yoga space is at the Office &amp; Yoga building on the property.</p><a class="btn ghost" href="#map" style="color:var(--green)">Find it on the site map</a></div>
+    <div class="card"><h3>Schedule</h3><p>Class times, pricing and how to book are coming soon.</p><a class="btn" href="mailto:Info@bluffsnewera.com?subject=Yoga%20at%20The%20Bluffs">Ask about yoga</a></div>
+  </div></div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section data-page="location">
+  <div class="phero"><div class="wrap"><div class="kicker">Location</div><h1>Linden, Perry County, Tennessee.</h1><p class="lead">High on the western limestone bluffs above the Tennessee River, at the end of a private mile-long driveway.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <div>
+      <h2>Two rivers close to home</h2>
+      <p><b>The Tennessee River</b> runs along the property's half mile of bluff frontage. It's known for bass, crappie and catfish fishing and long-distance boating, with two public boat launches just minutes away (2.2 and 5.1 miles by road).</p>
+      <p><b>The Buffalo River</b> also flows through Perry County. It's popular for kayaking, canoeing, fly-fishing and float trips.</p>
+      <div class="card" style="margin-top:20px"><h3>Find us</h3><p style="margin:0">555 New Era Bluff, Linden, TN 37096<br>Gate GPS: 35.508258, -87.965430<br><span style="font-size:13.5px;color:var(--muted)">This is a newly assigned address and may not show on every map app yet. Use the gate GPS if it doesn't.</span><br>Directions are sent when your tour is confirmed.</p></div>
+    </div>
+    <div><h3>Nearby</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:16px"><tbody data-dist="short"></tbody></table><a class="btn ghost" href="#distances" style="color:var(--green);margin-top:16px">See all distances</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ DISTANCES ============ -->
+<section data-page="distances">
+  <div class="phero"><div class="wrap"><div class="kicker">Distances</div><h1>Close to everything you need.</h1><p class="lead">Driving distances and times from the gate at The Bluffs to towns, parks, hospitals, cities and airports.</p></div></div>
+  <div class="band"><div class="wrap" data-distgroups></div>
+  <div class="wrap"><p class="fine">Approximate driving distances and typical drive times, calculated by road from the Bluffs gate (35.508258, -87.965430). Actual times vary with traffic, weather and route.</p></div></div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section data-page="faq">
+  <div class="phero"><div class="wrap"><div class="kicker">FAQ</div><h1>Questions, answered.</h1></div></div>
+  <div class="band"><div class="wrap" style="max-width:860px" data-faq></div></div>
+</section>
+
+<!-- ============ TOUR / CONTACT ============ -->
+<section data-page="tour">
+  <div class="phero"><div class="wrap"><div class="kicker">Schedule a tour</div><h1>Come see The Bluffs.</h1><p class="lead">Tours are private and by appointment. Tell us a little about yourself and we'll confirm a time.</p></div></div>
+  <div class="band"><div class="wrap grid g2">
+    <form class="card" id="tourform" novalidate>
+      <div class="f"><label for="tn">Full name</label><input id="tn" required autocomplete="name"></div>
+      <div class="grid g2" style="gap:0 16px"><div class="f"><label for="te">Email</label><input id="te" type="email" required autocomplete="email"></div><div class="f"><label for="tp">Phone</label><input id="tp" type="tel" autocomplete="tel"></div></div>
+      <fieldset class="f opts-f"><legend>I'm interested in</legend>
+        <label class="radio"><input type="radio" name="opt" value="I own a home already: homesite lease only" checked> I own a home already: homesite lease only</label>
+        <label class="radio"><input type="radio" name="opt" value="Leasing a home (Home &amp; Homesite Lease)"> Leasing a home (Home &amp; Homesite Lease)</label>
+        <label class="radio"><input type="radio" name="opt" value="Lease-to-Own"> Lease-to-Own</label>
+        <label class="radio"><input type="radio" name="opt" value="Unsure, would like more info"> Unsure, would like more info</label>
+      </fieldset>
+        <div class="f"><label for="tmsg">Questions or comments</label><textarea id="tmsg" rows="4" maxlength="2000" placeholder="Tell us anything that would help: which homesite you like, the home you're considering, questions about the lease..."></textarea></div>
+      <fieldset class="f opts-f"><legend>Move-in timing</legend>
+        <div class="radrow"><label class="radio"><input type="radio" name="mv" value="ASAP" checked> ASAP</label><label class="radio"><input type="radio" name="mv" value="3–6 months"> 3–6 months</label><label class="radio"><input type="radio" name="mv" value="Next year"> Next year</label></div>
+      </fieldset>
+      <button class="btn or" type="submit">Send My Request</button>
+      <div class="ok" id="tourok" role="status"></div>
+    </form>
+    <div>
+      <h2>Talk to us directly</h2>
+      <p>Jakes Dioguardi</p>
+      <div class="row" style="margin-bottom:18px"><a class="btn" href="mailto:Info@bluffsnewera.com?subject=The%20Bluffs%20at%20New%20Era">Email Info@bluffsnewera.com</a><a class="btn ghost" href="tel:8473409400" style="color:var(--green)">Call 847-340-9400</a><a class="btn ghost" href="sms:8473409400" style="color:var(--green)">Text</a></div>
+      <p>Follow along: <a href="https://www.instagram.com/bluffsnewera" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/bluffsnewera" target="_blank" rel="noopener">Facebook</a> (@bluffsnewera)</p>
+      <div class="card"><h3>What to expect</h3><ul class="ticks"><li>A walk along the bluff to Bubba's Bluff</li><li>A look at available homesites</li><li>Time on the trails and at the gardens and coops</li><li>Lease details and your questions answered</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+
+<!-- ============ SITEMAP ============ -->
+<section data-page="sitemap">
+  <div class="phero"><div class="wrap"><div class="kicker">Website sitemap</div><h1>Every page on the site.</h1><p class="lead">Tap any page to go straight to it.</p></div></div>
+  <div class="band"><div class="wrap" style="max-width:900px"><ul class="tree" data-tree></ul></div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="logo.png" alt="Bluffs at New Era" style="height:96px;width:auto;margin-bottom:12px"><h4>The Bluffs at New Era</h4><p>A boutique tiny-home community of 12 homesites inside a 140-acre private nature reserve on the bluffs of the Tennessee River in Linden, Tennessee.</p><p>Gate GPS: 35.508258, -87.965430</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#community">The Community</a></li><li><a href="#homesites">Homes &amp; Homesites</a></li><li><a href="#amenities">One Life. One Bill.</a></li><li><a href="#upgrades">Lifestyle Upgrades</a></li><li><a href="#map">Interactive Site Map</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#distances">Distances</a></li></ul></div>
+    <div><h4>Living here</h4><ul><li><a href="#rental">Managed Rental Program</a></li><li><span class="fsoon">Events (coming soon)</span></li><li><span class="fsoon">Yoga (coming soon)</span></li><li><span class="fsoon">The Bluffs Animal Conservancy (coming soon)</span></li><li><a href="#location">Location</a></li><li><a href="#faq">FAQ</a></li><li><a href="#tour">Schedule a Tour</a></li><li><a href="#sitemap">Website Sitemap</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:8473409400">847-340-9400</a></li><li><a href="mailto:Info@bluffsnewera.com">Info@bluffsnewera.com</a></li><li><a href="https://www.instagram.com/bluffsnewera" target="_blank" rel="noopener">Instagram @bluffsnewera</a></li><li><a href="https://www.facebook.com/bluffsnewera" target="_blank" rel="noopener">Facebook @bluffsnewera</a></li></ul></div>
+  </div>
+  <p style="margin:30px 0 0;font-size:13.5px;color:#9aa293">© 2026 The Bluffs at New Era · Linden, Tennessee</p>
+</div></footer>
+
+<div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
+<div id="mapfs" role="dialog" aria-modal="true" aria-label="Site map, full screen"><div class="fsbar"><b>Site Map</b><span class="fshint">Tap a label to learn more. Drag to move around.</span><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="fsx">Close ✕</button></div><div class="fsview"><div class="fsinner"></div></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v24)</button>
+<aside class="drawer" id="drawer" aria-label="Review notes">
+  <button class="x" id="xbtn">Close</button>
+  <h3 style="margin-top:6px">Preview v24</h3>
+  <ol style="font-size:15px"><li><b>Homesites are now about 6,000 sq. ft. (+/-)</b> everywhere on the site.</li>
+  <li><b>Fonzi's Falls</b> on the Site Map now plays your waterfall video instead of the photo.</li>
+  <li><b>Home page:</b> "Three paths to residency" now reads "Includes: One Life. One Bill." Tap it for a pop-up of everything included.</li>
+  <li><b>Schedule a Tour form:</b> new "Questions or comments" box, included in the email and text the form sends.</li></ol>
+  <h3>Preview v23</h3>
+  <ol style="font-size:15px"><li><b>Lease-to-Own card:</b> "Home value: $65,000 (560 sq. ft. home)".</li></ol>
+  <h3>Preview v22: your final review</h3>
+  <ol style="font-size:15px"><li><b>Pricing:</b> the $500 home now reads "448 sq. ft." (card, link and table). "Option 2 is proposed" is removed.</li>
+  <li><b>The Community:</b> "Places to explore" heading; "Life Simplified. Living Amplified."; "forested back yards"; septic, wooded privacy buffers and the pole barn and gazebo are removed. The garden plot and chicken coop now describe what The Bluffs provides, with "View photos" (photos coming soon).</li>
+  <li><b>Lifestyle Upgrades:</b> barn location options and "Installed solar &amp; insulation: TBD (one-time charge)"; the new Private Livestock Areas text and animal list (monthly lease TBD); boat slip reads "Keep your boat at The Bluffs."</li>
+  <li><b>Site Map:</b> compass rose top left, "Fonzi's Falls", "Old Lego School Rd →" on the east edge; "11 available" removed; Common Area Pole Barn, Community Board and Kellys Landing removed from the list under the map.</li>
+  <li><b>Rental Program:</b> "Maintenance coordination" removed. A suggested "Good to know" card fills the space under How it works.</li>
+  <li><b>Menu:</b> Events and Yoga are grayed out, and The Bluffs Animal Conservancy is added, grayed out.</li></ol>
+  <h3>Preview v21: pricing wording</h3>
+  <ol style="font-size:15px"><li><b>"Initial" removed</b> everywhere it described the monthly payment (option cards, monthly breakdown table, pop-up, fine print and FAQ).</li>
+  <li><b>Home &amp; Homesite Lease:</b> the $500 tiny home payment now says it's the 14 × 32 ft home, with a link "See the $500 home (14 × 32 ft) →" that jumps to that home on Homesite 12.</li>
+  <li><b>Lease-to-Own card:</b> now reads "$2,535.79 / Monthly payment / *Example based on a home value of $65,000 / Finance your tiny home over 5 years while leasing your homesite."</li></ol>
+  <h3>Preview v20: lookout and trail key</h3>
+  <ol style="font-size:15px"><li><b>George &amp; Lulu's Lookout</b> is pinned on the map where you marked it, with a binoculars icon. Tap it to see the photo.</li>
+  <li><b>Trail Key:</b> a map-style key in the lower right of the map: Henry's Holler (orange), Momma's Shady Lane (blue), Smoosh Pass (purple) and Fonzi's Trail (light blue), each ¼ mile for now. The same key sits under the map, larger, so it's easy to read on phones; tap a trail there to see its details.</li></ol>
+  <h3>Preview v19: bigger map</h3>
+  <ol style="font-size:15px"><li><b>Full-screen map:</b> tap the orange "Full screen" button on the Site Map to open it full screen, with + and − zoom buttons. On phones it opens zoomed in so the labels are easy to read. Drag (or swipe) to move around, and tap any label to see its details.</li></ol>
+  <h3>Preview v18: Homesite 7 is leased!</h3>
+  <ol style="font-size:15px"><li><b>Homesite 7</b> is marked <b>Leased</b> with an orange "Leased" ribbon, your three images of the 1,000 sq. ft. modern residence and its details. Images are noted as renderings. It's the first featured homesite on the home page, and the button reads "Ask About Similar Homes."</li>
+  <li>"12 homesites, all available" now reads "12 homesites, 11 available."</li></ol>
+  <h3>Preview v17: new site map</h3>
+  <ol style="font-size:15px"><li><b>Your illustrated map</b> is now the Site Map (and the map preview on the home page). The boundary line is removed and "Bluff" now reads "Bubba's Bluff."</li>
+  <li><b>Tap any label:</b> Bubba's Bluff, the Waterfall, Apiary, Wildflower Meadow, Chicken Coops, Gardens, Gate, Helipad and Yoga open a panel with details and photos where we have them. <b>The Bluffs Community</b> goes to the homesites page.</li>
+  <li><b>Places not on the drawing yet</b> (George &amp; Lulu's Lookout, fire circles, camping, pole barn, gazebo, sanctuary and more) are listed under the map for now, until you tell me where to pin them.</li></ol>
+  <h3>Preview v16: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce page</b> now shows only the interactive gold bar. The title, facts, intro and "Registration opens soon" box are removed. The registration form is still hidden in the page, ready to be unlocked.</li></ol>
+  <h3>Preview v15: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce riddle game</b> is now on the Lost Ounce page: tap the gold bar, solve each clue and stamp the recovered digit into the serial plate. Your six sample clues and the final-clue preview are in, using your higher-resolution gold bar.</li></ol>
+  <h3>Preview v14: what changed</h3>
+  <ol style="font-size:15px"><li><b>Rent vs. Lease-to-Own pop-up:</b> each column is now split into Upfront (the $4,500 first/last/security deposit, plus the 25% down payment for Lease-to-Own) and Monthly; "Down payment: None" and "Flexible. The home stays Bluffs-owned." removed; the Lease-to-Own note now reads "You own the home after 60 payments."</li>
+  <li><b>Home photos</b> now note "This is the actual home for this site, pictured before delivery."</li></ol>
+  <h3>Preview v13: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce</b> is now a landing page built around your gold bar image ("Discover The Lost Ounce" on the Events page). The registration form is hidden for now and ready to switch back on when you are.</li></ol>
+  <h3>Preview v12: what changed</h3>
+  <ol style="font-size:15px">
+    <li><b>"See the math" is now a big orange button</b> on each home ("Rent or Lease-to-Own? Tap to see the math"). It opens a large, easy-to-read pop-up with both options side by side.</li>
+    <li><b>Home photos</b> on the homesite cards are taller and centered on the porch and front door.</li>
+    <li><b>"The 30% management fee covers"</b> is now "What The Bluffs manages for you." The 30% fee note stays in the fine print.</li>
+    <li><b>Option buttons</b> now just say "Inquire."</li>
+  </ol>
+  <h3>Preview v11: what changed</h3>
+  <ol style="font-size:15px">
+    <li><b>Lease-to-Own math:</b> each home now has "See the math: rent vs. Lease-to-Own." Hover (computer) or tap (phone) to open it. Homesite 1: rent $1,900/mo total, or Lease-to-Own $10,000 down and $2,137.41/mo. Homesite 12: rent $2,000/mo total, or Lease-to-Own $13,750 down and $2,376.44/mo.</li>
+    <li><b>Full-size photos:</b> both homes (3 photos each), Bubba's Bluff, the waterfall, the eagles and the driveway.</li>
+    <li><b>"Earn while you're away" card:</b> the fine print and the "See the Rental Program" button are now easy to read on the dark green background.</li>
+    <li><b>Home page rental section:</b> the "How the Rental Program Works" button now sits below the management fee list.</li>
+  </ol>
+  <h3>Preview v10: new</h3>
+  <ol style="font-size:15px"><li><b>The Lost Ounce registration form</b> is now its own page, linked from the Lost Ounce card on Events ("Preview the registration form"). It keeps your form's questions and gold look. It's marked as a preview and doesn't send anything yet. When you're ready, we'll connect it so registrations email Info@bluffsnewera.com, and link the official rules and a privacy notice.</li></ol>
+  <h3>Preview v9: what changed</h3>
+  <p style="font-size:15px;color:var(--muted)">Jakes, this version applies your answers from the v8 review. Every page is listed on the <a href="#sitemap">Website Sitemap</a>.</p>
+  <ol style="font-size:15px">
+    <li><b>14 × 32 home</b> moved to <b>Homesite 12</b> (cards, Site Map, Gallery and the home page's featured homesites).</li>
+    <li><b>Home prices added:</b> Homesite 1 home is $400/mo to rent or $40,000 to buy; Homesite 12 home is $500/mo to rent or $55,000 to buy. Rent is shown as "plus the $1,500/mo homesite lease."</li>
+    <li><b>Barns:</b> medium barn removed. Two sizes only: small 8 × 12 ft ($160/mo) and large 12 × 24 ft ($400/mo).</li>
+    <li><b>Lease-to-Own:</b> 25% down ($16,250) confirmed. No change needed.</li>
+    <li><b>Address:</b> 555 New Era Bluff stays, with a note that it's newly assigned and the gate GPS works if a map app can't find it.</li>
+    <li><b>Events, Run, Swim, Bike, The Bluffs Animal Sanctuary, Yoga tab and Eagle Cam time stamp</b> all stay as they are, per your answers.</li>
+  </ol>
+  <h3>Still open</h3>
+  <ol style="font-size:15px">
+    <li><b>Boat launch distances:</b> the site says 2.2 and 5.1 miles by road (about 7 and 12 minutes). OK as written?</li>
+    <li><b>Home purchase:</b> is the purchase price paid outright, or through Lease-to-Own terms (25% down, 10%, 60 months)?</li>
+    <li><b>Full-size photos:</b> see the note in the message about the shared album.</li>
+  </ol>
+</aside>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- One source of truth: edit here, it updates everywhere ---- */
+const SERVICES=["Electricity included (underground power)","City water included","High-speed fiber internet included","Weekly garbage pickup included","Daily mail and package delivery to your door","Weekly grocery and pharmacy pickup runs","No separate utility bills or accounts to set up"];
+const AMENITIES=["12 homesites within a 140-acre private nature reserve","Private homesite of about 6,000 sq. ft.",{t:"Private garden plot",sub:"The Bluffs provides a 10 × 10 ft fenced area and a 5 × 5 ft raised bed.",soon:"Garden plot"},{t:"Private chicken coop",sub:"The Bluffs provides a custom-built Amish 5-bird chicken coop.",soon:"Chicken coop"},"24/7 onsite management and resident support","AirMedCare Network membership","Onsite LifeFlight-approved helipad","Home Stewardship Program (daily exterior checks while you're away)","Gated entrance","Private driveways","Common grounds, roads and trails maintained","Miles of walking, hiking and riding trails","Half-mile of Tennessee River frontage","Fishing","Overlooks","Bluff-top fire circles","Open meadows","Wildlife viewing","Community apiary","Eagle-nest camera access"];
+const ADDONS={barn:[["Small barn, 8 × 12 ft","$160 / mo","barnS"],["Large barn, 12 × 24 ft","$400 / mo","barnL"],["Installed solar & insulation (one-time charge)","TBD"]],livestock:[["Monthly lease","TBD"]],boat:[["Boat slip","Coming in phase 2"]]};
+const FEECOVER=["VRBO or other platform listing creation and optimization","Photography and marketing coordination","Nightly pricing and calendar management","Guest screening and communications","Reservations, check-in and checkout","Cleaning coordination","Monthly owner statements and accounting"];
+const LIFEFLIGHT=`<div class="card"><h3>AirMedCare Life Flight membership</h3><p><b>Your escape comes with a backup plan.</b> Every lease includes AirMedCare Network emergency air ambulance membership, plus international Fly-U-Home benefits, for you and eligible members of your household.</p><p>The Bluffs also has an onsite, LifeFlight-approved helipad for emergency medical evacuation, steps from your home.</p><p class="fineprint">Membership benefits apply for one year and are subject to enrollment, household eligibility and program terms. Helicopter service is subject to medical necessity, aircraft availability, weather and safe landing conditions. Learn more at AirMedCareNetwork.com.</p></div>`;
+const STEW=`<div class="card"><h3>Home Stewardship Program</h3><p>Away for a while? Staff at The Bluffs look after your home and homesite while you're gone, and keep you posted that everything looks great.</p><ul class="ticks" style="margin:0"><li>Daily exterior checks of your home</li><li>Your homesite kept maintained</li><li>Any issues noted and reported to you</li><li>Regular updates while you're away</li></ul></div>`;
+const EARN=`<div class="card"><h3>Earn while you're away</h3><p>Traveling for a while? Put your home in the Managed Rental Program and let it earn for you. You choose the dates; Bluffs staff screens every guest and handles check-in, cleaning and turnover.</p><p class="fineprint">A management fee of 30% of gross rent applies. Occupancy and rental income are not guaranteed.</p><a class="btn ghost earnbtn" href="#rental">See the Rental Program</a></div>`;
+const BENEFITS=LIFEFLIGHT+STEW;
+const RENTAL=["Guest messaging and screening","Home readiness checks before every stay","Check-in and gate access","Cleaning and turnover","Seasonal home prep","Enforcing community quiet hours"];
+const OPTIONS=[
+ {id:"lease",num:"Option 01",tag:"Bring your own tiny home",name:"Homesite Lease",price:"$1,500",unit:"Monthly payment",intro:"Lease any private homesite and provide your own approved tiny home.",items:["Homesite lease: $1,500","Tiny home: resident-owned","Utilities and community amenities included","$4,500 down (first/last/security)"],btn:"Inquire"},
+ {id:"thl",num:"Option 02",tag:"Simply move in",name:"Home & Homesite Lease",price:"$2,000",unit:"Monthly payment",intro:"Lease a tiny home provided by the Bluffs along with your private homesite.",items:["Homesite lease: $1,500","Tiny home payment: $500 (448 sq. ft. home)","Utilities and community amenities included","$4,500 down (first/last/security)"],link:["12","See the 448 sq. ft. home →"],btn:"Inquire"},
+ {id:"lto",num:"Option 03",tag:"Your path to ownership",name:"Lease-to-Own",price:"$2,535.79",unit:"Monthly payment",note:"*Example based on a home value of $65,000",intro:"Finance your tiny home over 5 years while leasing your homesite.",items:["Homesite lease: $1,500","Tiny home payment: $1,035.79 (fixed)","Utilities and community amenities included","Home value: $65,000 (560 sq. ft. home)","$16,250 down","+ $4,500 down (first/last/security)","You own your tiny home after 5 years*"],btn:"Inquire"}
+];
+const LEASED=[7];
+const LOTS=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>({n,status:LEASED.includes(n)?"Leased":"Available"}));
+const HOMES={
+ 7:{title:"1,000 sq. ft. modern residence",lb:"home7",img:"home7-1.jpg",leased:1,feats:["2 bedrooms, 2 bathrooms","Open living, dining and kitchen","Vaulted ceilings, 9 to 14 ft","Expansive front windows","Covered front deck, 40 × 10 ft","Overall size 40 × 25 ft"]},
+ 1:{title:"12 × 24 ft tiny home",lb:"home1",rent:"$400 / mo",buy:"$40,000",rentN:400,buyN:40000,img:"homeB-1.jpg",feats:["12 × 24 ft, plus a 4 × 8 ft porch","221 sq. ft., open concept","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","12,000 BTU mini-split heating and cooling"]},
+ 12:{title:"14 × 32 ft tiny home",lb:"home12",rent:"$500 / mo",buy:"$55,000",rentN:500,buyN:55000,img:"homeA-1.jpg",feats:["14 × 32 ft, plus a 4 ft porch","351 sq. ft., 1 bedroom, 1 bath","Full bathroom","Spray foam insulation","Tankless water heater","Electric stove hookup","Refrigerator water hookup","12,000 BTU mini-split heating and cooling","Fully inspected"]}
+};
+const LB={
+ home1:[["homeB-1.jpg","Homesite 1 home: 12 × 24 ft, 221 sq. ft."],["homeB-2.jpg","Homesite 1 home"],["homeB-3.jpg","Homesite 1 home"]],
+ home7:[["home7-1.jpg","Homesite 7: 1,000 sq. ft. modern residence (rendering)"],["home7-2.jpg","Homesite 7 at dusk (rendering)"],["home7-3.jpg","Homesite 7 floor plan and details (rendering)"]],
+ home12:[["homeA-1.jpg","Homesite 12 home: 14 × 32 ft, 351 sq. ft."],["homeA-2.jpg","Homesite 12 home"],["homeA-3.jpg","Homesite 12 home"]],
+ barnS:[["barn-small.jpg","Small barn, 8 × 12 ft: $160 / mo"]],
+ barnL:[["barn-large.jpg","Large barn, 12 × 24 ft: $400 / mo"]]
+};
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ltoMath=h=>`<button type="button" class="mathbtn" data-math="${h.lb}"><span class="mi" aria-hidden="true">＄</span><span><b>Rent or Lease-to-Own?</b><small>Tap to see the math, side by side</small></span><span class="ma" aria-hidden="true">→</span></button>`;
+const mathHTML=h=>{const dn=h.buyN*.25,P=h.buyN-dn,r=.10/12,pm=P*r/(1-Math.pow(1+r,-60)),dep=4500;
+ const row=(a,b,c='')=>`<div class="lrow${c}"><span>${a}</span><b>${b}</b></div>`;
+ return `<div class="mcols"><div class="mcol"><h5>Rent the home</h5>
+ <div class="msub">Upfront</div>${row('First/last/security deposit',money(dep))}${row('Total upfront',money(dep),' tot')}
+ <div class="msub">Monthly</div>${row('Home rent',money(h.rentN))}${row('Homesite lease','$1,500.00')}${row('Monthly total',money(h.rentN+1500),' tot')}</div>
+ <div class="mcol lto"><h5>Lease-to-Own</h5>${row('Home price',money(h.buyN))}${row('Amount financed (10%, 60 months)',money(P))}
+ <div class="msub">Upfront</div>${row('25% down payment',money(dn))}${row('First/last/security deposit',money(dep))}${row('Total upfront',money(dn+dep),' tot')}
+ <div class="msub">Monthly</div>${row('Home payment',money(pm))}${row('Homesite lease','$1,500.00')}${row('Monthly total',money(pm+1500),' tot')}<p class="mnote">You own the home after 60 payments.</p></div></div>
+ <p class="mfine">Final terms are confirmed before signing.</p>`};
+const homeBox=n=>{const h=HOMES[n];if(!h)return'';if(h.leased)return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2 leasedtag">Leased</span><ul class="ticks">${ticks(h.feats)}</ul><p class="hnote">Images are renderings of the planned home.</p><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`;return `<div class="homebox"><h4>Home on this site: ${esc(h.title)}</h4><span class="tag2">State inspected · Can be relocated</span><p class="hnote">This is the actual home for this site, pictured before delivery.</p><div class="homeprice"><div><span>Rent the home</span><b>${esc(h.rent)}</b><small>plus the $1,500 / mo homesite lease</small></div><div><span>Or buy the home</span><b>${esc(h.buy)}</b><small>Lease-to-Own available</small></div></div>${ltoMath(h)}<ul class="ticks">${ticks(h.feats)}</ul><div class="thumbs">${LB[h.lb].map((x,i)=>`<button data-lb="${h.lb}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${x[0]}" alt="${esc(x[1])}" loading="lazy"></button>`).join('')}</div></div>`};
+const POIS=[
+ {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
+ {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall.",img:"bubba-west.jpg",cap:"Bubba's Bluff, facing west"},
+ {id:"falls",name:"Fonzi's Falls",x:118,y:392,ic:"water",d:"A waterfall spilling over the limestone ledges near Bubba's Bluff. You can see it in the drone video on our home page.",img:"falls-top.jpg",cap:"Fonzi and Smoosh at the top of the waterfall, facing southwest",vid:"falls-video.mp4",vposter:"falls-video-poster.jpg",vcap:"Fonzi's Falls in spring"},
+ {id:"ramp1",name:"Phillips Rd Boat Launch",x:58,y:668,ic:"boat",off:1,d:"Public boat launch near 468 Phillips Rd: 2.2 miles, about 7 minutes by road."},
+ {id:"ramp2",name:"Kellys Landing Boat Launch",x:62,y:36,ic:"boat",off:1,d:"Public boat launch at 1575 Kellys Landing Rd: 5.1 miles, about 12 minutes by road."},
+ {id:"fire",name:"Bluff-Top Fire Circles",x:142,y:462,ic:"fire",d:"Fire circles along the bluff edge for evenings above the river."},
+ {id:"camp",name:"Camping Spots",x:168,y:566,ic:"camp",d:"Campsites along the bluff for nights under the stars."},
+ {id:"barn",name:"Common Area Pole Barn",x:338,y:505,ic:"barn",d:"The community common area: a pole barn for gatherings, music and celebrations."},
+ {id:"coop",name:"Garden & Coops",x:690,y:236,ic:"coop",d:"Each resident's private garden plot and chicken coop."},
+ {id:"bees",name:"Apiary",x:290,y:626,ic:"bee",d:"Staff-managed bee colonies that produce honey for residents.",img:"dogs.jpg",cap:"George, Lulu and Fonzi in the grove by the apiary"},
+ {id:"heli",name:"Helipad",x:380,y:632,ic:"heli",d:"Onsite, LifeFlight-approved helicopter landing pad for emergency medical evacuation."},
+ {id:"board",name:"Community Board",x:792,y:292,ic:"board",d:"Community notice board, with bird and bat boxes nearby."},
+ {id:"office",name:"Office & Yoga",x:872,y:268,ic:"office",d:"The management office and yoga space. All proceeds from yoga go to The Bluffs Animal Sanctuary."},
+ {id:"trash",name:"Trash Enclosure",x:862,y:352,ic:"trash",d:"Enclosed collection point for weekly garbage pickup."},
+ {id:"gazebo",name:"Gazebo",x:806,y:410,ic:"gazebo",d:"A shaded gazebo along the main drive."},
+ {id:"sanct",name:"The Bluffs Animal Sanctuary",x:706,y:566,ic:"paw",d:"The planned Bluffs Animal Sanctuary. Proceeds from Bluffs events and yoga go to the sanctuary."},
+ {id:"meadow",name:"Wildflower Meadow",x:330,y:660,ic:"camp",d:"An open meadow of native wildflowers along the trail, a favorite of the bees from the apiary."},
+{id:"gate",name:"Entrance & Driveway",x:822,y:622,ic:"gate",d:"The gated entrance and the mile-long private driveway into the community.",img:"driveway.jpg",cap:"Just inside the driveway, looking north"}
+];
+const TRAILS=[
+ {num:1,name:"Fonzi's Trail",c:"#2fa3a0",dist:"¼ mile",info:"A walking trail through the forest, from the wildflower meadow up the hollow toward the community and the gate.",bx:612,by:566,d:"M772 446 C700 500 610 566 520 615 C440 655 330 668 250 664"},
+ {num:2,name:"Momma's Shady Lane",c:"#1f62bd",dist:"¼ mile",img:"momma.jpg",info:"A shaded lane under the hardwoods along the river side of the property, past the waterfall.",bx:278,by:548,d:"M425 470 C375 468 320 458 292 500 C270 535 292 565 262 598 C238 624 212 640 195 652"},
+ {num:3,name:"Smoosh Pass",c:"#7d3c98",dist:"¼ mile",info:"A walking trail from Bubba's Bluff up through the forest to the north ridge.",bx:438,by:300,d:"M440 455 C445 360 430 240 448 160 C462 118 512 122 522 165 C562 172 622 196 660 246 C686 280 708 298 730 308"},
+ {num:4,name:"Henry's Holler",c:"#e7680a",dist:"¼ mile",info:"A walking trail from the north ridge down past the chicken coops and gardens to the gate and Bluffs Yoga.",bx:-50,by:-50,d:"M0 0"}
+];
+const GAL=[
+ ["Bubba's Bluff, looking southwest","The Tennessee River from the bluff edge","bubba-river.jpg"],
+ ["Bubba's Bluff, facing west","On top of the bluff","bubba-west.jpg"],
+ ["Fonzi's Falls","Fonzi and Smoosh at the top of the falls, facing southwest","falls-top.jpg"],
+ ["George & Lulu's Lookout","Facing north","lookout.jpg"],
+ ["Bluffs Eagle Cam","Live view from the eagle-nest camera","eaglecam.mp4","eaglecam-poster.jpg"],
+ ["Bubba's Bluff, southwest to northwest","Walking the bluff top above the river","bubba-pan.mp4","bubba-pan-poster.jpg"],
+ ["Momma's Shady Lane","Trail 2","momma.jpg"],
+ ["The driveway","Just inside the entrance, looking north","driveway.jpg"],
+ ["George, Lulu and Fonzi","In the grove by the apiary","dogs.jpg"],
+ ["Bluffs eagles","Location not disclosed to protect the nest","eagles.jpg"],
+ ["Limestone ledges at Bubba's Bluff","Layered rock along the bluff top","bubba-ledges.jpg"],
+ ["Homesite 1 home","12 × 24 ft, 221 sq. ft.","homeB-1.jpg"],
+ ["Homesite 12 home","14 × 32 ft, 351 sq. ft.","homeA-1.jpg"],
+ ["Homesite 7: leased!","1,000 sq. ft. modern residence (rendering)","home7-1.jpg"],
+ ["Above Bubba's Bluff, looking east","Drone view of the limestone bluff","still-3.jpg"],
+ ["Fall color at Bubba's Bluff","Hardwoods above the river, looking east","still-12.jpg"],
+ ["Bubba's Bluff and the waterfall","Drone view, looking east","still-20.jpg"]
+];
+const DIST=[
+ ["Towns, groceries and health care",[["Clifton, TN","11 mi","about 30 min","Tennessee River town and marina"],["Linden, TN","14 mi","about 30 min","Groceries, pharmacy, dining and Perry County Community Hospital"],["Parsons, TN","20 mi","about 50 min","Shopping and dining across the river"],["Lobelville, TN","28 mi","about 55 min","Buffalo River canoeing and kayaking"],["Hohenwald, TN","32 mi","about 55 min","Walmart Supercenter, shopping and dining"]]],
+ ["Parks and attractions",[["Mousetail Landing State Park","19 mi","about 55 min","Trails, camping and boat slips on the Tennessee River"],["Natchez Trace Parkway (Meriwether Lewis site)","40 mi","about 70 min","Historic parkway, monument and trails"],["Loretta Lynn's Ranch, Hurricane Mills","41 mi","about 70 min","Ranch, museum and campground"]]],
+ ["Cities and regional hospitals",[["Columbia, TN","65 mi","about 1 hr 35 min","Maury Regional Medical Center, shopping"],["Jackson, TN","65 mi","about 1 hr 55 min","Jackson-Madison County General Hospital, shopping"],["Franklin, TN","97 mi","about 2 hr 10 min","Historic downtown, shopping and dining"],["Nashville, TN","102 mi","about 2 hr 15 min","Music City: arts, dining and major hospitals"]]],
+ ["On the water",[["Phillips Rd public boat launch","2.2 mi","about 7 min","Tennessee River boat launch near 468 Phillips Rd"],["Kellys Landing public boat launch","5.1 mi","about 12 min","Tennessee River boat launch at 1575 Kellys Landing Rd"]]],
+ ["Airports",[["Nashville International Airport (BNA)","111 mi","about 2 hr 30 min","Nonstop flights nationwide"],["Memphis International Airport (MEM)","148 mi","about 3 hr 30 min","Second major airport option"]]]
+];
+const PAGES=[["home","Home","Drone video banner, three paths to residency, One Life. One Bill., community, site map preview, featured homesites, rental program, gallery, tour"],["community","The Community","A day at The Bluffs, what life here includes, Life Flight, Home Stewardship, earning while away, SCATS transit, Eagle Cam and named places on the property"],["homesites","Homes & Homesites","Three paths to residency, full pricing breakdown, Lease-to-Own terms and all 12 homesites"],["amenities","One Life. One Bill.","Every included service and amenity, Life Flight benefit and Home Stewardship Program"],["upgrades","Lifestyle Upgrades","Private barns, small livestock area and boat slips (phase 2)"],["map","Interactive Site Map","Homesites, trails and places you can tap"],["rental","Managed Rental Program","How renting your home works, the 30% management fee and what it covers"],["gallery","Gallery","Photos, Eagle Cam and drone footage"],["events","Events","The Lost Ounce and Run, Swim, Bike: proceeds to The Bluffs Animal Sanctuary, Perry County and Linden"],["lostounce","The Lost Ounce","Landing page for the gold treasure hunt (linked from Events); registration opens soon"],["yoga","Yoga","Yoga at The Bluffs: all proceeds to The Bluffs Animal Sanctuary"],["location","Location","Two rivers, address and GPS"],["distances","Distances","Driving distances to towns, parks, hospitals, cities and airports"],["faq","FAQ","Common questions"],["tour","Schedule a Tour","Simple tour request form and direct contact"],["sitemap","Website Sitemap","This page"]];
+
+/* ---- renderers ---- */
+const ticks=a=>a.map(t=>typeof t==='string'?`<li>${esc(t)}</li>`:`<li>${esc(t.t)}<span class="tsub">${esc(t.sub)}</span><button type="button" class="soonlink" data-soon="${esc(t.soon)}">View photos</button></li>`).join('');
+const olobHTML=`<div>
+  <div class="olobtitle">ONE LIFE. ONE BILL.</div>
+  <div class="tagline">Your home. Your privacy. Your business.</div>
+  <p><b style="color:var(--orange2)">All included in your monthly lease.</b> Your home should come with a view, not another login. No utility companies to call. No City to notify. No separate accounts, passwords, banking access, apps to download or billing emails. Fewer companies needing your personal information. Disappear.</p>
+  <div class="olobsign"><i>One life.</i> <i>One bill.</i> <i>Private.</i> <i>Simple.</i></div>
+  <div class="row" style="margin-top:20px"><a class="btn light" href="#amenities">See Everything Included &amp; the Life Flight Benefit</a></div>
+ </div>
+ <div><h3>Utilities &amp; services</h3><ul class="ticks">${ticks(SERVICES)}</ul><h3>Amenities</h3><ul class="ticks cols2">${ticks(AMENITIES)}</ul></div>`;
+$$('[data-olob]').forEach(e=>{e.innerHTML=olobHTML;e.firstElementChild.insertAdjacentHTML('beforeend','<div class="stack-cards">'+(e.dataset.olob==='page'?BENEFITS+EARN:STEW+EARN)+'</div>')});
+$$('[data-benefits]').forEach(e=>e.innerHTML=BENEFITS+EARN);
+$$('[data-list=feecover]').forEach(e=>e.innerHTML=ticks(FEECOVER));
+$$('[data-list=amenities]').forEach(e=>e.innerHTML=ticks([...SERVICES,...AMENITIES]));
+$$('[data-addons]').forEach(e=>e.innerHTML=(ADDONS[e.dataset.addons]||[]).map(a=>`<div class="addon"><span>${esc(a[0])}${a[2]?` <button class="imglink" data-lb="${a[2]}">View image</button>`:''}</span><b>${esc(a[1])}</b></div>`).join(''));
+$$('[data-list=rental]').forEach(e=>e.innerHTML=ticks(RENTAL));
+
+const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
+  <h3 style="margin-bottom:6px">${esc(o.name)}</h3><div class="sub">${esc(o.tag)}</div>
+  <div class="price">${esc(o.price)}</div><div style="color:var(--muted);font-size:14.5px">${esc(o.unit)}</div>${o.note?`<div class="optnote">${esc(o.note)}</div>`:''}
+  <p style="font-size:15.5px;margin-top:10px">${esc(o.intro)}</p>
+  <div class="grow"><ul class="ticks">${ticks(o.items)}</ul>${o.link?`<a class="optlink" href="#homesites" data-golot="${o.link[0]}">${esc(o.link[1])}</a>`:''}</div>
+  <a class="btn" href="#tour" data-pick="${esc(o.name)}" style="justify-content:center">${esc(o.btn)}</a>
+ </div>`).join('');
+$$('.opts').forEach(e=>e.innerHTML=optHTML);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-golot]');if(!a)return;e.preventDefault();const go=()=>{const c=document.getElementById('hs-'+a.dataset.golot);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)}};if(location.hash!=='#homesites'){location.hash='#homesites';setTimeout(go,120)}else go()});
+
+const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>6,000 sq. ft. (+/-)</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
+const lotCard=(l,id)=>`<div class="card lot"${id?` id="hs-${l.n}"`:''}><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill${l.status==='Leased'?' leased':''}">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${l.status==='Leased'?'Welcome home!':HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
+  <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
+  <div class="row">${l.status==='Leased'?`<a class="btn" href="#tour">Ask About Similar Homes</a>`:`<a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a>`}<a class="btn ghost" href="#map" style="color:var(--green)">Site Map</a></div></div></div>`;
+$$('[data-lots=all]').forEach(e=>e.innerHTML=LOTS.map(l=>lotCard(l,1)).join(''));
+$$('[data-lots=featured]').forEach(e=>e.innerHTML=[LOTS[6],LOTS[0],LOTS[11]].map(l=>lotCard(l)).join(''));
+
+$$('[data-poicards]').forEach(e=>e.innerHTML=POIS.filter(p=>!['gate','barn','board'].includes(p.id)).map(p=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" loading="lazy" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:12px;cursor:zoom-in">`:''}<h3>${esc(p.name)}</h3><p style="margin:0">${esc(p.d)}</p></div>`).join(''));
+const galTile=g=>`<div class="photo">${g[3]?`<video src="${g[2]}" poster="${g[3]}" muted loop playsinline controls preload="none"></video>`:g[2]?`<img src="${g[2]}" alt="${esc(g[0])}" loading="lazy" data-lbsrc="${g[2]}" data-cap="${esc(g[0]+'. '+g[1])}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo from The Bluffs album:<br>${esc(g[0])}</div>`}<p><b>${esc(g[0])}</b><br><span style="color:var(--muted)">${esc(g[1])}</span></p></div>`;
+$$('[data-gal]').forEach(e=>e.innerHTML=GAL.filter(g=>!g[3]).slice(0,8).map(galTile).join(''));
+$$('[data-galgrid]').forEach(e=>e.innerHTML=GAL.map(galTile).join(''));
+const distRow=d=>`<tr><td><b>${esc(d[0])}</b><small>${esc(d[3])}</small></td><td class="n">${esc(d[1])}<small>${esc(d[2])}</small></td></tr>`;
+$('[data-distgroups]').innerHTML=DIST.map(g=>`<div class="dgroup"><h3>${esc(g[0])}</h3><table class="dtab"><tbody>${g[1].map(distRow).join('')}</tbody></table></div>`).join('');
+const DSHORT=[DIST[0][1][1],DIST[1][1][0],DIST[2][1][3],DIST[3][1][0]];
+$('[data-dist]').innerHTML=DSHORT.map(d=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:12px 0"><b>${esc(d[0])}</b><br><span style="color:var(--muted);font-size:14.5px">${esc(d[3])}</span></td><td style="text-align:right;white-space:nowrap;font-weight:700">${esc(d[1])}<br><span style="color:var(--muted);font-size:14px;font-weight:400">${esc(d[2])}</span></td></tr>`).join('');
+$('[data-tree]').innerHTML=PAGES.map(p=>`<li><a href="#${p[0]}">${esc(p[1])}</a><ul><li>${esc(p[2])}</li></ul></li>`).join('');
+
+const FAQ=[
+ ["What is The Bluffs at New Era?","A boutique tiny-home community of 12 homesites inside a 140-acre private nature reserve, with half a mile of limestone bluff above the Tennessee River in Linden, Perry County, Tennessee."],
+ ["How large are the homesites?","Every homesite is about 6,000 sq. ft. (+/-) of your own private space."],
+ ["What are the three paths to residency?","1) Homesite Lease, $1,500 monthly payment: bring your own approved tiny home. 2) Home & Homesite Lease, $2,000: lease a tiny home provided by the Bluffs with your homesite. 3) Lease-to-Own, $2,535.79 with $16,250 down (example based on a $65,000 home): finance your tiny home over 5 years while leasing your homesite. Utilities and community amenities are included in all three."],
+ ["How does Lease-to-Own work?","The tiny home's purchase price is $65,000. You put 25% down ($16,250) and finance $48,750 at 10% annual interest over 60 months, which is $1,035.79 a month (fixed), plus the $1,500 homesite lease. The home is yours after the purchase terms are completed. Homesites are leased, not sold."],
+ ["Can I bring my own tiny home?","Yes. That's the Homesite Lease, for any approved tiny home. If you'd rather not bring one, the Home & Homesite Lease includes a tiny home provided by the Bluffs."],
+ ["What does \"One Life. One Bill.\" mean?","Everything below is included in your monthly lease, in one payment:<ul class='ticks' style='margin-top:10px'>"+ticks([...SERVICES,...AMENITIES])+"</ul>"],
+ ["What internet is available?","High-speed fiber internet runs to every homesite and is included in your lease."],
+ ["Are there hidden costs?","No. One Life. One Bill. Utilities, internet, garbage and community amenities are all included. Every option has a $4,500 first/last/security deposit. Annual lease increases and any other required or optional charges are disclosed before signing."],
+ ["Are there Lifestyle Upgrades?","Yes. Private barns (for storage, creative, hobby or maker space, with an optional solar package and insulation): small 8 × 12 ft at $160 a month and large 12 × 24 ft at $400 a month, on your homesite or by your coop and garden area. Installed solar and insulation is a one-time charge (pricing TBD). Private livestock areas are available for monthly lease (pricing TBD). Boat slips are coming in phase 2."],
+ ["What is the Home Stewardship Program?","When you're away for a while, staff at The Bluffs look after your home: daily exterior checks, keeping your homesite maintained, noting any issues and keeping you informed. It's included at no cost."],
+ ["How does the Managed Rental Program work?","You choose when your home is available. Management lists your home and screens every guest, and Bluffs staff handles the rest. A management fee of 30% of gross rent will be applied."],
+ ["What does the management fee cover?","The 30% management fee covers VRBO or other platform listing creation and optimization; photography and marketing coordination; nightly pricing and calendar management; guest screening and communications; reservations, check-in and checkout; cleaning coordination; maintenance coordination; and monthly owner statements and accounting."],
+ ["Is rental income guaranteed?","No. The Bluffs does not guarantee occupancy or rental income."],
+ ["Where is it, and what's nearby?","Linden, TN 37096: about 14 miles from Linden and about 100 miles from Nashville. The Tennessee and Buffalo Rivers are both close by. See the Distances page for more."],
+ ["Can I tour before deciding?","Yes. Private tours are by appointment. Book on the Schedule a Tour page or call 847-340-9400."]
+];
+$('[data-faq]').innerHTML=FAQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><div>${q[1].includes('<ul')?q[1]:`<p style="margin:0">${esc(q[1])}</p>`}</div></details>`).join('');
+
+/* ---- map ---- */
+const ICON={
+ water:'<path d="M0 -8 C4 -2 6 1 6 3.5 A6 6 0 0 1 -6 3.5 C-6 1 -4 -2 0 -8z" fill="#3f86a8"/><path d="M-2 2 a2 2 0 0 0 2 2" stroke="#fff" stroke-width="1.2" fill="none"/>',
+ boat:'<path d="M-8 1 H8 L5 6 H-5z" fill="#2f3b30"/><path d="M0 1 V-8 L6 -1 H0" fill="#b5562a"/>',
+ fire:'<path d="M0 6 C-7 2 -3 -5 0 -9 C1 -4 7 -3 4 3 Z" fill="#e0782f"/><path d="M0 6 C-3 3 -1 -1 0 -3 C1 0 3 2 1.5 5z" fill="#ffd27a"/>',
+ look:'<path d="M-6 6V-2l6-6 6 6v8z" fill="#2f3b30"/><circle r="2.4" cy="0" fill="#ffd27a"/>',
+ camp:'<path d="M-8 6L0 -7 8 6z" fill="#4f7a4a"/><path d="M0 6L0 -7" stroke="#fff" stroke-width="1.2"/>',
+ barn:'<path d="M-8 7V-2L0 -8 8 -2V7z" fill="#9a3a2a"/><rect x="-3" y="1" width="6" height="6" fill="#fff"/>',
+ coop:'<rect x="-8" y="-2" width="16" height="9" fill="#7a8f3e"/><path d="M-9 -2L0 -8 9 -2z" fill="#5a3a22"/>',
+ bee:'<ellipse rx="7" ry="5" fill="#e3b23c"/><path d="M-2 -5V5M2 -5V5" stroke="#3a2a10" stroke-width="1.6"/>',
+ heli:'<text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Figtree">H</text>',
+ horse:'<path d="M-7 6L-6 -1 C-4 -5 2 -6 5 -4L7 -6 7 -1 4 0 4 6" fill="none" stroke="#5a3a22" stroke-width="2.4" stroke-linejoin="round"/>',
+ gazebo:'<path d="M-9 -1L0 -8 9 -1z" fill="#5a3a22"/><path d="M-6 -1V7M6 -1V7" stroke="#5a3a22" stroke-width="2"/>',
+ board:'<rect x="-7" y="-6" width="14" height="9" fill="#8a5a3a"/><path d="M-4 3V8M4 3V8" stroke="#5a3a22" stroke-width="2"/>',
+ office:'<rect x="-7" y="-4" width="14" height="10" fill="#2f3b30"/><path d="M-8 -4L0 -9 8 -4z" fill="#b5562a"/>',
+ trash:'<rect x="-6" y="-5" width="12" height="12" rx="1" fill="#6b6b6b"/><path d="M-7 -6H7" stroke="#3a3a3a" stroke-width="2"/>',
+ paw:'<circle cy="3" r="4" fill="#8a5a3a"/><circle cx="-5" cy="-3" r="2" fill="#8a5a3a"/><circle cx="5" cy="-3" r="2" fill="#8a5a3a"/><circle cx="-2" cy="-7" r="2" fill="#8a5a3a"/><circle cx="2" cy="-7" r="2" fill="#8a5a3a"/>',
+ gate:'<path d="M-7 7V-6M7 7V-6M-7 -2H7M-7 3H7" stroke="#2f3b30" stroke-width="2"/>'
+};
+const lotPos=()=>{ // two rows along the driveway, like the plat
+ const out={};const top=[7,8,9,10,11,12],bot=[6,5,4,3,2,1];
+ top.forEach((n,i)=>out[n]=[4+i*68,-46]); bot.forEach((n,i)=>out[n]=[4+i*68,22]); return out;};
+const LP=lotPos();
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PROP="M115 140 L470 105 L640 175 L945 245 L880 300 L850 620 L700 645 L560 690 L110 660 L82 420Z";
+const ROAD="M500 112 C540 170 600 230 660 280 C700 312 730 335 748 384 C790 450 818 530 822 612";
+function mapSVG(full){
+ const k=full?'f':'m', r=rng(7), pal=['#7f9a5e','#8aa468','#6f8c52','#98b073','#7a9459'];
+ let outT='',inT='';
+ for(let i=0;i<520;i++){const x=r()*1000,y=r()*700,rr=6+r()*7,c=pal[i%5];
+  const t=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${c}"/><circle cx="${(x-rr*.3).toFixed(1)}" cy="${(y-rr*.3).toFixed(1)}" r="${(rr*.45).toFixed(1)}" fill="#b4c88e" opacity=".55"/>`;
+  if(i%2)inT+=t;else outT+=t}
+ const meadows=[[330,500,70,42],[690,250,85,46],[340,630,80,30],[830,320,70,60],[200,470,40,90]].map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}" fill="#d8e0b4" opacity=".92"/>`).join('');
+ const contours=[0,1,2,3].map(i=>`<path d="M${170+i*40} ${150+i*45} C${330+i*25} ${190+i*35} ${520-i*12} ${200+i*35} ${860-i*30} ${270+i*25}" fill="none" stroke="#5f7448" stroke-width="1" opacity=".22"/>`).join('');
+ const lots=LOTS.map(l=>{const [x,y]=LP[l.n];return `<g class="lotshape" data-lot="${l.n}" tabindex="0" role="button" aria-label="Homesite ${l.n}"><rect x="${x}" y="${y}" width="58" height="22" rx="3" fill="#c96a38" stroke="#fff" stroke-width="1.5"/><text x="${x+29}" y="${y+16}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Figtree">${l.n}</text></g>`}).join('');
+ const lab=(t,y)=>`<text y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2620" stroke="#fbf8ee" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Figtree">${t}</text>`;
+ const pois=POIS.map(p=>`<g class="hot" data-poi="${p.id}" transform="translate(${p.x} ${p.y})" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle class="halo" r="23" fill="#d07a4a"/><circle r="15" fill="${p.ic==='heli'?'#2f5fa8':'#fffdf8'}" stroke="#2f3b30" stroke-width="1.6" filter="url(#sh${k})"/>${ICON[p.ic]}${p.num?`<g transform="translate(12 -12)"><circle r="8" fill="#b5562a" stroke="#fff" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Figtree">${p.num}</text></g>`:''}${full?lab(esc(p.name),32):''}</g>`).join('');
+ const trails=TRAILS.map(t=>`<g class="trail" data-trail="${t.num}" tabindex="0" role="button" aria-label="${esc(t.name)}"><path class="hitp" d="${t.d}"/><path d="${t.d}" fill="none" stroke="#fbf8ee" stroke-width="8" stroke-linecap="round" opacity=".85"/><path class="tline" d="${t.d}" fill="none" stroke="${t.c}" stroke-width="4" stroke-dasharray="11 7" stroke-linecap="round"/><g transform="translate(${t.bx} ${t.by})"><circle r="11" fill="${t.c}" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Figtree">${t.num}</text></g></g>`).join('');
+ return `<defs>
+  <linearGradient id="wat${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8f9a"/><stop offset=".6" stop-color="#7fa9ae"/><stop offset="1" stop-color="#a5c5c2"/></linearGradient>
+  <radialGradient id="hill${k}" cx=".55" cy=".45" r=".7"><stop offset="0" stop-color="#fff8dc" stop-opacity=".35"/><stop offset="1" stop-color="#2f3b30" stop-opacity=".18"/></radialGradient>
+  <clipPath id="clip${k}"><path d="${PROP}"/></clipPath>
+  <filter id="sh${k}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#1f2620" flood-opacity=".35"/></filter>
+ </defs>
+ <rect width="1000" height="700" fill="#c9d1ad"/>
+ <g opacity=".45">${outT}</g>
+ <path d="M0 0 H128 C96 150 66 300 76 420 C84 520 66 620 46 700 H0z" fill="url(#wat${k})"/>
+ <path d="M30 60 C45 140 25 240 38 330 M58 420 C66 500 50 590 34 670 M14 180 C24 250 10 330 18 400" stroke="#d9ecea" stroke-width="1.6" fill="none" opacity=".6"/>
+ <text x="44" y="380" transform="rotate(-84 44 380)" font-family="Fraunces" font-style="italic" font-size="22" fill="#eef6f4" letter-spacing="1">Tennessee River</text>
+ <path d="${PROP}" fill="#a9bd86"/>
+ <g clip-path="url(#clip${k})">${inT}${meadows}${contours}<rect width="1000" height="700" fill="url(#hill${k})"/></g>
+ <path d="M115 140 C98 260 84 360 82 420 C84 520 96 600 110 660" stroke="#a8977a" stroke-width="16" fill="none" opacity=".9"/>
+ <path d="M115 140 C98 260 84 360 82 420 C84 520 96 600 110 660" stroke="#6e604c" stroke-width="16" stroke-dasharray="2 5" fill="none" opacity=".7"/>
+ <path d="${PROP}" fill="none" stroke="#fbf8ee" stroke-width="6" opacity=".7"/>
+ <path d="${PROP}" fill="none" stroke="#2f3b30" stroke-width="2.5" stroke-dasharray="9 5"/>
+ <path d="${ROAD}" stroke="#9c8a6a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${ROAD}" stroke="#efe5cc" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+ <g data-layer="trails">${trails}</g>
+ <g data-layer="lots" transform="translate(430 560) rotate(-28) scale(.85)">
+   <rect x="-16" y="-64" width="440" height="118" rx="12" fill="#e8e3c6" stroke="#fbf8ee" stroke-width="3" filter="url(#sh${k})"/>
+   <rect x="-16" y="-14" width="440" height="24" fill="#efe5cc"/>
+   <text x="204" y="3" text-anchor="middle" font-size="11" fill="#7d745b" font-family="Figtree" letter-spacing="2">PRIVATE DRIVE</text>
+   ${lots}
+ </g>
+ <g data-layer="poi">${pois}</g>
+ ${full?`<g transform="translate(948 84)"><circle r="26" fill="#fffdf8" stroke="#2f3b30" stroke-width="1.5" filter="url(#sh${k})"/><path d="M0 -20 L6 4 L0 0 L-6 4z" fill="#b5562a"/><path d="M0 20 L6 -4 L0 0 L-6 -4z" fill="#2f3b30" opacity=".35"/><text y="-28" text-anchor="middle" font-size="11" font-weight="800" font-family="Figtree" fill="#2f3b30" dy="-4">N</text></g>
+ <g transform="translate(600 30)"><rect x="0" y="0" width="300" height="48" rx="8" fill="#fffdf8" opacity=".94" filter="url(#sh${k})"/><text x="150" y="21" text-anchor="middle" font-family="Fraunces" font-size="17" font-weight="600" fill="#1f2620">The Bluffs at New Era</text><text x="150" y="38" text-anchor="middle" font-family="Figtree" font-size="11.5" fill="#5d655b">140-acre private nature reserve · Linden, TN</text></g>`:''}`;
+}
+const mini=$('[data-mini]'), full=$('[data-full]'), panel=$('#panel');
+mini.innerHTML=mapSVG(false); full.innerHTML=mapSVG(true);
+mini.style.cursor='pointer'; mini.addEventListener('click',()=>{location.hash='map'});
+$('[data-legend]').innerHTML=TRAILS.map(t=>`<span><b class="lnum" style="background:${t.c}">${t.num}</b>${esc(t.name)}</span>`).join('')+POIS.filter(p=>p.num).map(p=>`<span><b class="lnum" style="background:#b5562a">${p.num}</b>${esc(p.name)}</span>`).join('')+`<span><i style="border:0;width:16px;height:10px;background:#c96a38;border-radius:2px"></i>Homesite (all 12 available)</span>`;
+const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acres, 12 homesites and miles of trails along the Tennessee River.</p><p style="color:var(--muted);font-size:15px">Tap any label on the map, or a trail in the Trail Key, to see details and photos here. Tap <b>The Bluffs Community</b> to see the homesites.</p><ul class="ticks">${ticks(['12 homesites',"Bubba's Bluff and Fonzi's Falls above the river","Trails winding through the forest","Gardens, chicken coops and an apiary"])}</ul><a class="btn" href="#homesites" style="margin-top:6px">View the Homesites</a>`};
+function sel(el){$$('.sel',full).forEach(e=>e.classList.remove('sel'));el&&el.classList.add('sel')}
+function showLot(n){const l=LOTS.find(x=>x.n==n);if(!l)return;sel($(`.lotshape[data-lot="${n}"]`,full));
+ panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px">${HOMES[l.n]?`<img src="${HOMES[l.n].img}" alt="Home on Homesite ${l.n}" data-lb="${HOMES[l.n].lb}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div>`}</div>${lotSpec(l)}${homeBox(l.n)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
+function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.vid?`<video class="pvid" src="${p.vid}" poster="${p.vposter}" controls autoplay muted loop playsinline preload="metadata"></video><p>${esc(p.vcap)}</p>`:p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
+function showTrail(n){const t=TRAILS.find(x=>x.num==n);sel($(`.trail[data-trail="${n}"]`,full));panel.innerHTML=`<div class="kicker">Trail · ${t.dist}</div><h3><i class="tsw" style="border-color:${t.c}"></i>${esc(t.name)}</h3><p><b>Distance:</b> ${t.dist}</p><p>${esc(t.info)}</p><div class="photo">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" data-lbsrc="${t.img}" data-cap="${esc(t.name)}"><p>${esc(t.name)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(t.name)} coming soon</div>`}</div>`}
+{const fs=$('#mapfs'),fv=$('.fsview',fs),fi=$('.fsinner',fs);let z=1,clone=null;
+ const fit=()=>{const r=fv.getBoundingClientRect(),ar=1007/1562;return Math.min(r.width,r.height/ar)};
+ const apply=keep=>{const w=fit()*z,cx=(fv.scrollLeft+fv.clientWidth/2)/(fi.offsetWidth||1),cy=(fv.scrollTop+fv.clientHeight/2)/(fi.offsetHeight||1);fi.style.width=w+'px';fi.style.margin=z===1?'0 auto':'0';if(keep){fv.scrollLeft=cx*fi.offsetWidth-fv.clientWidth/2;fv.scrollTop=cy*fi.offsetHeight-fv.clientHeight/2}};
+ const openFs=()=>{if(!clone){clone=$('.imap').cloneNode(true);fi.appendChild(clone)}fs.classList.add('on');document.body.style.overflow='hidden';{const r=fv.getBoundingClientRect(),fh=(r.height/(1007/1562))/fit();z=innerWidth<700?Math.max(1,Math.min(4,fh)):1}apply(false);if(z>1){fv.scrollLeft=(fi.offsetWidth-fv.clientWidth)*.06;fv.scrollTop=(fi.offsetHeight-fv.clientHeight)*.35}};
+ const closeFs=()=>{fs.classList.remove('on');document.body.style.overflow=''};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-mapexp]')){openFs();return}
+  if(e.target.closest('#mapfs .fsx')){closeFs();return}
+  const zb=e.target.closest('#mapfs [data-z]');if(zb){z=Math.max(1,Math.min(4,z*(zb.dataset.z==='1'?1.5:1/1.5)));if(z<1.05)z=1;apply(true);return}
+  const h=e.target.closest('#mapfs .ihot');if(h){e.stopPropagation();closeFs();const orig=$(`.mapgrid .ihot[aria-label="${h.getAttribute('aria-label').replace(/"/g,'\\"')}"]`);if(orig)orig.click();return}},true);
+ let dr=null;fv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('.ihot'))return;dr={x:e.clientX,y:e.clientY,l:fv.scrollLeft,t:fv.scrollTop};fv.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!dr)return;fv.scrollLeft=dr.l-(e.clientX-dr.x);fv.scrollTop=dr.t-(e.clientY-dr.y)});
+ addEventListener('pointerup',()=>{dr=null;fv.classList.remove('drag')});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
+ addEventListener('hashchange',closeFs);addEventListener('resize',()=>{if(fs.classList.contains('on'))apply(true)});}
+{const im=$('.imap'),mp=$('[data-more]');
+ const offmap=['fire','camp','trash','gazebo','sanct','ramp1'];
+ mp.innerHTML=offmap.map(id=>{const p=POIS.find(x=>x.id===id);return p?`<button type="button" data-poi2="${id}">${esc(p.name)}</button>`:''}).join('');
+ const mark=el=>{$$('.ihot.on,.mpchips .on,.tkrow .on').forEach(e=>e.classList.remove('on'));el&&el.classList.add('on')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-poi2]');if(b&&(im.contains(b)||mp.contains(b))){mark(b);showPoi(b.dataset.poi2);if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const tb=e.target.closest('[data-trail2]');if(tb){mark(tb);showTrail(tb.dataset.trail2);if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const g=e.target.closest('.imap [data-go]');if(g){location.hash=g.dataset.go}});}
+full.addEventListener('click',e=>{const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l)showLot(l.dataset.lot);else if(p)showPoi(p.dataset.poi);else if(t)showTrail(t.dataset.trail)});
+full.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const l=e.target.closest('.lotshape'),p=e.target.closest('.hot'),t=e.target.closest('.trail');if(l||p||t){e.preventDefault();l?showLot(l.dataset.lot):p?showPoi(p.dataset.poi):showTrail(t.dataset.trail)}});
+$$('[data-layer]').forEach(b=>{if(b.tagName!=='BUTTON')return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const g=$(`g[data-layer="${b.dataset.layer}"]`,full);if(g)g.style.display=on?'':'none'})});
+panelIntro();
+
+/* ---- routing ---- */
+let pendingLot=null;
+const ids=PAGES.map(p=>p[0]);
+function route(){let h=location.hash.slice(1);if(!ids.includes(h))h='home';
+ $$('section[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===h));
+ $$('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);
+ if(h==='map'){if(pendingLot){showLot(pendingLot);pendingLot=null}}
+ document.title=(PAGES.find(p=>p[0]===h)||PAGES[0])[1]+' · The Bluffs at New Era';
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-det]');if(d){const box=$('#det-'+d.dataset.det,d.parentElement);const o=box.classList.toggle('open');d.setAttribute('aria-expanded',o);d.textContent=o?'Hide Details':'Details';return}
+ const pk=e.target.closest('[data-pick]');if(pk){const v=pk.dataset.pick,rb=$$('input[name=opt]').find(i=>v==='Homesite Lease'?i.value.startsWith('I own'):v.startsWith('Home &')?i.value.startsWith('Leasing'):i.value==='Lease-to-Own');if(rb)rb.checked=true}
+ 
+ const sl=e.target.closest('[data-showlot]');if(sl){pendingLot=sl.dataset.showlot;if(location.hash==='#map'){showLot(pendingLot);pendingLot=null}}
+});
+const hdr=$('header'),nv=$('#nav'),hb=$('.hbar');function fitNav(){nv.classList.remove('open');hdr.classList.remove('compact','tight','tighter','tightest');if(innerWidth<1000){hdr.classList.add('compact');return}for(const c of ['tight','tighter','tightest']){if(nv.scrollHeight<=64)return;hdr.classList.add(c)}if(nv.scrollHeight>64){hdr.classList.remove('tight','tighter','tightest');hdr.classList.add('compact')}}
+addEventListener('resize',fitNav);document.fonts&&document.fonts.ready.then(fitNav);fitNav();
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+const dr=$('#drawer');
+$('#revbtn').addEventListener('click',()=>dr.classList.add('open'));
+$('#xbtn').addEventListener('click',()=>dr.classList.remove('open'));
+dr.addEventListener('click',e=>{if(e.target.closest('a'))dr.classList.remove('open')});
+
+/* ---- forms (preview: shows confirmation) ---- */
+$('#tourform').addEventListener('submit',e=>{e.preventDefault();const n=$('#tn').value.trim(),m=$('#te').value.trim(),ph=$('#tp').value.trim(),ok=$('#tourok');ok.style.display='block';
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.style.background='#f6dccf';ok.textContent='Please add your name and a valid email.';return}
+ const opt=($('input[name=opt]:checked')||{}).value||'',dt=($('input[name=mv]:checked')||{}).value||'Not sure yet';
+ const msg=$('#tmsg').value.trim();const body=`Name: ${n}\nEmail: ${m}\nPhone: ${ph}\nInterested in: ${opt}\nMove-in timing: ${dt}`+(msg?`\n\nQuestions or comments:\n${msg}`:'');
+ const mail='mailto:Info@bluffsnewera.com?subject='+encodeURIComponent('Tour request: '+n)+'&body='+encodeURIComponent(body);
+ const sms='sms:8473409400?&body='+encodeURIComponent('Tour request from '+n+' ('+opt+', move-in '+dt+'). '+m+' '+ph+(msg?'. '+msg:''));
+ ok.style.background='';ok.innerHTML='Thank you, '+esc(n)+'! Your email app should open with your request to Info@bluffsnewera.com: just press Send. You can also <a href="'+sms+'" style="font-weight:700">text it to Jakes at 847-340-9400</a>.';
+ location.href=mail;});
+
+/* ---- soft highlights that follow Bubba's Bluff and the waterfall in the hero video ---- */
+const KF_LIFT=[[0,-11],[8,-12],[16,-13],[24,-15],[30,-18]];
+const liftAt=t=>{let a=KF_LIFT[0],b=KF_LIFT[KF_LIFT.length-1];for(let i=0;i<KF_LIFT.length-1;i++)if(t>=KF_LIFT[i][0]&&t<=KF_LIFT[i+1][0]){a=KF_LIFT[i];b=KF_LIFT[i+1];break}const f=b[0]===a[0]?0:Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f};
+const KF_FALLS=[[0,32.0,72.8],[4,32.0,68.0],[8,32.8,59.7],[12,31.3,51.4],[16,30.5,43.1],[20,29.7,33.3],[24,28.9,33.3],[28,27.3,30.6],[30,26.6,19.4]];
+const HV=$('#herovid'),ST=$('#stage'),HB=$('#hl-bubba'),HF=$('#hl-falls');
+function kfAt(t){let a=KF_FALLS[0],b=KF_FALLS[KF_FALLS.length-1];for(let i=0;i<KF_FALLS.length-1;i++){if(t>=KF_FALLS[i][0]&&t<=KF_FALLS[i+1][0]){a=KF_FALLS[i];b=KF_FALLS[i+1];break}}const f=b[0]===a[0]?0:(t-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+function placeHL(){if(!HV||!ST)return;const W=ST.clientWidth,H=ST.clientHeight,vw=HV.videoWidth||1280,vh=HV.videoHeight||720,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc,ox=(W-dw)/2,oy=(H-dh)/2,t=HV.currentTime||0;
+ const [fx,fy]=kfAt(t),pts=[[HF,fx+0.6,fy+liftAt(t)],[HB,fx-15.6,fy+4.2]],live=t>0.6&&t<29.6&&!HV.paused;
+ for(const [el,px,py] of pts){const x=ox+dw*px/100,y=oy+dh*py/100,ok=live&&x>40&&x<W*0.6&&y>60&&y<H-60;el.style.transform=`translate(${x}px,${y}px)`;el.classList.toggle('on',ok)}
+ requestAnimationFrame(placeHL)}
+if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:true});requestAnimationFrame(placeHL)}
+{const clues=[
+  {title:'The Waterfall',text:'Follow the first drop of each line.\n\nRain gathers at the edge of the bluff.\nIn a silver thread, it falls.\nVines cling to the ledge.\nEchoes rise from below.\nRipples carry the sound away.\n\nWhat five-letter word is hidden here?',answer:'river',slot:3,digit:'8'},
+  {title:'The Overlook',text:'Face the sunrise. Turn left a quarter turn. Which compass direction are you facing?',answer:'north',slot:0,digit:'4'},
+  {title:'The Ledger',text:'A ledger lists four deliveries in ounces: 3, 6, 12, 24. Each weighs twice the last. Enter the weight of the next delivery in digits.',answer:'48',slot:5,digit:'6'},
+  {title:'The Mirror',text:'The engraver cut this word backward into his die: FFULB. What word appears when he stamps it?',answer:'bluff',slot:2,digit:'7'},
+  {title:'The Letter Scale',text:'On this scale A weighs 1, B weighs 2, and each letter gains one. Weigh G, O, L and D together. Enter the total in digits.',answer:'38',slot:1,digit:'1'},
+  {title:'The Maker\u2019s Mark',text:'Look at the stamp on the bar. What four digits mark its purity? Enter them with the decimal point exactly as stamped.',answer:'999.9',slot:4,digit:'3'}];
+ const g=id=>document.getElementById(id),panel=g('lopanel');let ix=0,earned=false,verified=false,mode;const serial=Array(6).fill('');
+ const upd=()=>{g('lodigits').textContent=serial.map(d=>d||'\uFF3F').join('');const st=g('lostat');if(st)st.textContent=ix+' of 6 digits stamped';
+  const lbl=verified?'Read final clue':ix===6?'Verify serial':earned?'Stamp recovered digit':ix?'Open next clue':'Tap the gold bar for your first clue';
+  g('loplate').setAttribute('aria-label',lbl);const tp=document.querySelector('.lo .lotap');if(tp)tp.textContent=lbl};
+ const show=nx=>{mode=nx;const c=clues[ix];g('loanswerrow').hidden=nx!=='clue';g('loslots').style.display=nx==='stamp'?'flex':'none';g('lofeedback').textContent='';g('loanswer').value='';
+  if(nx==='clue'){g('lotitle').textContent='Clue 0'+(ix+1)+' \u00b7 '+c.title;g('loverse').textContent=c.text;g('losubmit').textContent='Check answer'}
+  else if(nx==='reward'||nx==='stamp'){g('lotitle').textContent=nx==='reward'?'A digit recovered':'Stamp the gold bar';g('loverse').textContent='Your digit is '+c.digit+'. Enter it in space '+(c.slot+1)+' from the left.';g('losubmit').textContent=nx==='reward'?'Return to gold bar':'Stamp digit';
+   if(nx==='stamp')g('loslots').replaceChildren(...serial.map((d,i)=>{const el=document.createElement('input');el.value=d;el.disabled=!!d;el.maxLength=1;el.inputMode='numeric';el.setAttribute('aria-label','Serial space '+(i+1));return el}))}
+  else{g('lotitle').textContent=nx==='verify'?'The completed serial':'The reverse of the bar';g('loverse').textContent=nx==='verify'?serial.join(' '):'Preview final clue\n\nI wear the river as a ribbon at my feet. Find my name on the map where the bluff and the skyline meet.';g('losubmit').textContent=nx==='verify'?'Verify serial':'Back to the bar'}
+  if(!panel.open)panel.showModal();(nx==='clue'?g('loanswer'):nx==='stamp'?g('loslots').children[c.slot]:g('losubmit')).focus()};
+ g('loplate').onclick=()=>show(verified?'final':ix===6?'verify':earned?'stamp':'clue');
+ g('loclose').onclick=()=>panel.close();
+ g('lohunt').onsubmit=e=>{e.preventDefault();const c=clues[ix];
+  if(mode==='clue'){if(g('loanswer').value.trim().toLowerCase()!==c.answer){g('lofeedback').textContent='That answer doesn\u2019t unlock the digit. Try again.';return}earned=true;upd();show('reward')}
+  else if(mode==='reward'){panel.close()}
+  else if(mode==='stamp'){const sl=[...g('loslots').children];if(sl.some((el,i)=>el.value!==(i===c.slot?c.digit:serial[i]))){g('lofeedback').textContent='Check the digit and its numbered space.';return}serial[c.slot]=c.digit;ix++;earned=false;upd();panel.close()}
+  else if(mode==='verify'&&clues.every(c=>serial[c.slot]===c.digit)){verified=true;upd();show('final')}
+  else panel.close()};
+ addEventListener('hashchange',()=>{if(panel.open)panel.close()});
+ upd();}
+{const lf=$('#loform'),ls=$('#lostatus'),d=new Date(),ld=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ lf.elements.signature_date.value=ld;lf.elements.signature_date.max=ld;
+ lf.addEventListener('submit',e=>{e.preventDefault();ls.textContent='This is a registration preview. Submissions are not connected yet. No information has been sent.'});}
+{const lb=$('#lb'),li=$('img',lb),lc=$('p',lb);let set=[],k=0;
+ const show=()=>{li.src=set[k][0];lc.textContent=set[k][1];$$('.lbn',lb).forEach(b=>b.style.display=set.length>1?'':'none')};
+ const open=(a,i)=>{set=a;k=i||0;show();lb.classList.add('on')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){e.preventDefault();open(LB[b.dataset.lb],+(b.dataset.i||0));return}
+  const im=e.target.closest('[data-lbsrc]');if(im){open([[im.dataset.lbsrc,im.dataset.cap||'']],0);return}
+  if(e.target===lb||e.target.closest('.lbx'))lb.classList.remove('on');
+  if(e.target.closest('.lbn')){k=(k+(e.target.closest('.next')?1:set.length-1))%set.length;show()}});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight'){k=(k+1)%set.length;show()}if(e.key==='ArrowLeft'){k=(k+set.length-1)%set.length;show()}});}
+addEventListener('hashchange',()=>$('#lb').classList.remove('on'));
+{const mm=$('#mathmodal'),mb=$('.mbody',mm),mt=$('h3',mm);
+ const close=()=>{mm.classList.remove('on');document.body.style.overflow=''};
+ document.addEventListener('click',e=>{const ob=e.target.closest('[data-olobpop]');if(ob){$('.mkick',mm).textContent='Included in every option';mt.textContent='One Life. One Bill.';mb.innerHTML=`<p style="margin:0 0 6px">Everything below is included in your monthly lease. No separate utility bills or accounts to set up.</p><h5 style="margin-top:16px">Utilities &amp; services</h5><ul class="ticks">${ticks(SERVICES)}</ul><h5 style="margin-top:18px">Amenities</h5><ul class="ticks cols2">${ticks(AMENITIES)}</ul><p style="margin:16px 0 18px"><a href="#amenities" style="color:var(--orange);font-weight:700">See the full One Life. One Bill. page →</a></p>`;mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+  const sl=e.target.closest('[data-soon]');if(sl){$('.mkick',mm).textContent='Photos';mt.textContent=sl.dataset.soon;mb.innerHTML=`<p style="font-size:17px;margin:0 0 18px">Photos of the ${esc(sl.dataset.soon.toLowerCase())} are coming soon.</p>`;mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+  const b=e.target.closest('.mathbtn');if(b)$('.mkick',mm).textContent='Rent vs. Lease-to-Own';if(b){const n=Object.keys(HOMES).find(k=>HOMES[k].lb===b.dataset.math),h=HOMES[n];mt.textContent=`Homesite ${n}: ${h.title}`;mb.innerHTML=mathHTML(h);mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+  if(e.target===mm||e.target.closest('#mathmodal .mx'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('on'))close()});
+ addEventListener('hashchange',close);}
+route();
+}
+</script>
+</body>
+</html>
