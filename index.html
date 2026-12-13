@@ -118,6 +118,7 @@ button.imglink{background:none;border:0;border-bottom:1px dashed var(--orange);c
 .mathbtn b{display:block;font-size:16px}.mathbtn small{display:block;font-size:13px;opacity:.92}.mathbtn .ma{margin-left:auto;font-size:22px;font-weight:700}
 @keyframes mpulse{0%,100%{box-shadow:0 6px 18px rgba(184,86,40,.35)}50%{box-shadow:0 6px 26px rgba(184,86,40,.7)}}
 @media(prefers-reduced-motion:reduce){.mathbtn{animation:none}}
+.photo video.pvid{display:block;width:100%!important;height:auto!important;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#111;border-radius:10px 10px 0 0}
 #mathmodal{position:fixed;inset:0;z-index:320;background:rgba(15,20,16,.78);display:none;align-items:center;justify-content:center;padding:18px}
 #mathmodal.on{display:flex}
 #mathmodal .mbox{position:relative;background:#fbf8ef;color:var(--ink);border-radius:16px;width:min(820px,100%);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -280,6 +281,8 @@ section[data-page].on{display:block}
 .opt .sub{color:var(--orange);font-weight:700;margin:-4px 0 10px}
 .price{font:600 36px/1 Fraunces,serif;margin:6px 0 4px}.price small{font:500 15px Figtree;color:var(--muted)}
 .opt .grow{flex:1}
+.olobbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#mathmodal .ticks.cols2{columns:2;column-gap:28px}@media(max-width:640px){#mathmodal .ticks.cols2{columns:1}}
 .optnote{font-size:13.5px;font-style:italic;color:var(--muted);margin-top:4px}
 .optlink{display:inline-block;margin:0 0 16px;color:var(--orange);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .lot.flash{box-shadow:0 0 0 4px var(--orange);transition:box-shadow .3s}
@@ -430,7 +433,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
   <div class="facts">
     <div><b>140</b><span>acres of private nature reserve</span></div>
-    <div><b>12</b><span>private homesites, 4,000 sq. ft. each</span></div>
+    <div><b>12</b><span>private homesites, about 6,000 sq. ft. each</span></div>
     <div><b>½ mile</b><span>of limestone bluff overlooking the Tennessee River</span></div>
     <div><b style="font-size:clamp(22px,2.2vw,30px)">One Life. One Bill.</b><span>utilities and services in one monthly lease</span></div>
   </div>
@@ -438,7 +441,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="band"><div class="wrap">
     <div class="kicker">Homes &amp; living options</div>
     <h2>Three paths to residency.</h2>
-    <p class="lead">Your home. Your lifestyle. Your choice. Every option includes everything in One Life. One Bill.</p>
+    <p class="lead">Includes: <button type="button" class="olobbtn" data-olobpop>One Life. One Bill.</button></p>
     <div class="grid g3 opts" style="margin-top:26px"></div>
     <div class="row" style="margin-top:22px"><a class="btn ghost" href="#homesites" style="color:var(--green)">See the full pricing breakdown</a></div>
   </div></div>
@@ -494,7 +497,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
   </div></div>
   <div class="band alt"><div class="wrap grid g2">
-    <div><div class="kicker">Life here includes</div><h2>Life Simplified. Living Amplified.</h2><p>Each homesite has 4,000 sq. ft. of private space with forested back yards.</p><div class="row"><a class="btn" href="#amenities">See Everything Included</a><a class="btn ghost" href="#map">Explore the Site Map</a></div><div class="stack-cards" data-benefits></div></div>
+    <div><div class="kicker">Life here includes</div><h2>Life Simplified. Living Amplified.</h2><p>Each homesite has about 6,000 sq. ft. of private space with forested back yards.</p><div class="row"><a class="btn" href="#amenities">See Everything Included</a><a class="btn ghost" href="#map">Explore the Site Map</a></div><div class="stack-cards" data-benefits></div></div>
     <div class="stack-cards"><div class="card"><ul class="ticks" data-list="amenities"></ul></div>
       <div class="card"><div class="kicker">Getting around</div><h3>SCATS public transit</h3><p>South Central Area Transit Service (SCATS) is a public transit provider operated through the South Central Tennessee Development District across 13 South Central Tennessee counties, offering curb-to-curb on-demand rides and select multi-county deviated fixed routes.</p><p style="margin:0">For bookings, routes, and schedules, check the <a href="https://www.sctdd.org/transportation/scats/" target="_blank" rel="noopener" style="color:var(--orange)">South Central TN Development District SCATS page</a>.</p></div></div>
   </div></div>
@@ -510,7 +513,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- ============ HOMESITES ============ -->
 <section data-page="homesites">
-  <div class="phero"><div class="wrap"><div class="kicker">Homes &amp; homesites</div><h1>12 private homesites. Three paths to residency.</h1><p class="lead">Every homesite is 4,000 sq. ft. and includes everything in One Life. One Bill.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="kicker">Homes &amp; homesites</div><h1>12 private homesites. Three paths to residency.</h1><p class="lead">Every homesite is about 6,000 sq. ft. and includes everything in One Life. One Bill.</p></div></div>
   <div class="band"><div class="wrap"><div class="kicker">Three paths to residency</div><h2>Your home. Your lifestyle. Your choice.</h2><div class="grid g3 opts" style="margin-top:22px"></div></div></div>
   <div class="band alt"><div class="wrap">
     <div class="kicker">Full pricing transparency</div><h2>Monthly breakdown</h2>
@@ -705,6 +708,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <label class="radio"><input type="radio" name="opt" value="Lease-to-Own"> Lease-to-Own</label>
         <label class="radio"><input type="radio" name="opt" value="Unsure, would like more info"> Unsure, would like more info</label>
       </fieldset>
+        <div class="f"><label for="tmsg">Questions or comments</label><textarea id="tmsg" rows="4" maxlength="2000" placeholder="Tell us anything that would help: which homesite you like, the home you're considering, questions about the lease..."></textarea></div>
       <fieldset class="f opts-f"><legend>Move-in timing</legend>
         <div class="radrow"><label class="radio"><input type="radio" name="mv" value="ASAP" checked> ASAP</label><label class="radio"><input type="radio" name="mv" value="3–6 months"> 3–6 months</label><label class="radio"><input type="radio" name="mv" value="Next year"> Next year</label></div>
       </fieldset>
@@ -742,10 +746,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <div id="mathmodal" role="dialog" aria-modal="true" aria-label="Rent vs. Lease-to-Own"><div class="mbox"><button class="mx" type="button">Close ✕</button><div class="mkick">Rent vs. Lease-to-Own</div><h3></h3><div class="mbody"></div><a class="btn or" href="#tour">Schedule a Tour</a></div></div>
 <div id="mapfs" role="dialog" aria-modal="true" aria-label="Site map, full screen"><div class="fsbar"><b>Site Map</b><span class="fshint">Tap a label to learn more. Drag to move around.</span><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="fsx">Close ✕</button></div><div class="fsview"><div class="fsinner"></div></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx">Close</button><button class="lbn prev" aria-label="Previous">‹</button><img alt=""><p></p><button class="lbn next" aria-label="Next">›</button></div>
-<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v23)</button>
+<button class="btn or revbtn" id="revbtn" aria-controls="drawer">Review notes for Jakes (v24)</button>
 <aside class="drawer" id="drawer" aria-label="Review notes">
   <button class="x" id="xbtn">Close</button>
-  <h3 style="margin-top:6px">Preview v23</h3>
+  <h3 style="margin-top:6px">Preview v24</h3>
+  <ol style="font-size:15px"><li><b>Homesites are now about 6,000 sq. ft. (+/-)</b> everywhere on the site.</li>
+  <li><b>Fonzi's Falls</b> on the Site Map now plays your waterfall video instead of the photo.</li>
+  <li><b>Home page:</b> "Three paths to residency" now reads "Includes: One Life. One Bill." Tap it for a pop-up of everything included.</li>
+  <li><b>Schedule a Tour form:</b> new "Questions or comments" box, included in the email and text the form sends.</li></ol>
+  <h3>Preview v23</h3>
   <ol style="font-size:15px"><li><b>Lease-to-Own card:</b> "Home value: $65,000 (560 sq. ft. home)".</li></ol>
   <h3>Preview v22: your final review</h3>
   <ol style="font-size:15px"><li><b>Pricing:</b> the $500 home now reads "448 sq. ft." (card, link and table). "Option 2 is proposed" is removed.</li>
@@ -820,7 +829,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---- One source of truth: edit here, it updates everywhere ---- */
 const SERVICES=["Electricity included (underground power)","City water included","High-speed fiber internet included","Weekly garbage pickup included","Daily mail and package delivery to your door","Weekly grocery and pharmacy pickup runs","No separate utility bills or accounts to set up"];
-const AMENITIES=["12 homesites within a 140-acre private nature reserve","Private 4,000 sq. ft. homesite",{t:"Private garden plot",sub:"The Bluffs provides a 10 × 10 ft fenced area and a 5 × 5 ft raised bed.",soon:"Garden plot"},{t:"Private chicken coop",sub:"The Bluffs provides a custom-built Amish 5-bird chicken coop.",soon:"Chicken coop"},"24/7 onsite management and resident support","AirMedCare Network membership","Onsite LifeFlight-approved helipad","Home Stewardship Program (daily exterior checks while you're away)","Gated entrance","Private driveways","Common grounds, roads and trails maintained","Miles of walking, hiking and riding trails","Half-mile of Tennessee River frontage","Fishing","Overlooks","Bluff-top fire circles","Open meadows","Wildlife viewing","Community apiary","Eagle-nest camera access"];
+const AMENITIES=["12 homesites within a 140-acre private nature reserve","Private homesite of about 6,000 sq. ft.",{t:"Private garden plot",sub:"The Bluffs provides a 10 × 10 ft fenced area and a 5 × 5 ft raised bed.",soon:"Garden plot"},{t:"Private chicken coop",sub:"The Bluffs provides a custom-built Amish 5-bird chicken coop.",soon:"Chicken coop"},"24/7 onsite management and resident support","AirMedCare Network membership","Onsite LifeFlight-approved helipad","Home Stewardship Program (daily exterior checks while you're away)","Gated entrance","Private driveways","Common grounds, roads and trails maintained","Miles of walking, hiking and riding trails","Half-mile of Tennessee River frontage","Fishing","Overlooks","Bluff-top fire circles","Open meadows","Wildlife viewing","Community apiary","Eagle-nest camera access"];
 const ADDONS={barn:[["Small barn, 8 × 12 ft","$160 / mo","barnS"],["Large barn, 12 × 24 ft","$400 / mo","barnL"],["Installed solar & insulation (one-time charge)","TBD"]],livestock:[["Monthly lease","TBD"]],boat:[["Boat slip","Coming in phase 2"]]};
 const FEECOVER=["VRBO or other platform listing creation and optimization","Photography and marketing coordination","Nightly pricing and calendar management","Guest screening and communications","Reservations, check-in and checkout","Cleaning coordination","Monthly owner statements and accounting"];
 const LIFEFLIGHT=`<div class="card"><h3>AirMedCare Life Flight membership</h3><p><b>Your escape comes with a backup plan.</b> Every lease includes AirMedCare Network emergency air ambulance membership, plus international Fly-U-Home benefits, for you and eligible members of your household.</p><p>The Bluffs also has an onsite, LifeFlight-approved helipad for emergency medical evacuation, steps from your home.</p><p class="fineprint">Membership benefits apply for one year and are subject to enrollment, household eligibility and program terms. Helicopter service is subject to medical necessity, aircraft availability, weather and safe landing conditions. Learn more at AirMedCareNetwork.com.</p></div>`;
@@ -862,7 +871,7 @@ const homeBox=n=>{const h=HOMES[n];if(!h)return'';if(h.leased)return `<div class
 const POIS=[
  {id:"lulu",num:4,name:"George & Lulu's Lookout",x:232,y:172,ic:"look",d:"A bluff-top lookout at the north end of the property, high above the Tennessee River.",img:"lookout.jpg",cap:"George & Lulu's Lookout, facing north"},
  {id:"bubba",num:5,name:"Bubba's Bluff",x:150,y:330,ic:"look",d:"A bluff-top lookout above the Tennessee River, next to the waterfall. The drone footage on our home page looks east over Bubba's Bluff and the waterfall.",img:"bubba-west.jpg",cap:"Bubba's Bluff, facing west"},
- {id:"falls",name:"Fonzi's Falls",x:118,y:392,ic:"water",d:"A waterfall spilling over the limestone ledges near Bubba's Bluff. You can see it in the drone video on our home page.",img:"falls-top.jpg",cap:"Fonzi and Smoosh at the top of the waterfall, facing southwest"},
+ {id:"falls",name:"Fonzi's Falls",x:118,y:392,ic:"water",d:"A waterfall spilling over the limestone ledges near Bubba's Bluff. You can see it in the drone video on our home page.",img:"falls-top.jpg",cap:"Fonzi and Smoosh at the top of the waterfall, facing southwest",vid:"falls-video.mp4",vposter:"falls-video-poster.jpg",vcap:"Fonzi's Falls in spring"},
  {id:"ramp1",name:"Phillips Rd Boat Launch",x:58,y:668,ic:"boat",off:1,d:"Public boat launch near 468 Phillips Rd: 2.2 miles, about 7 minutes by road."},
  {id:"ramp2",name:"Kellys Landing Boat Launch",x:62,y:36,ic:"boat",off:1,d:"Public boat launch at 1575 Kellys Landing Rd: 5.1 miles, about 12 minutes by road."},
  {id:"fire",name:"Bluff-Top Fire Circles",x:142,y:462,ic:"fire",d:"Fire circles along the bluff edge for evenings above the river."},
@@ -940,7 +949,7 @@ const optHTML=OPTIONS.map(o=>`<div class="card opt ${o.id==='lease'?'core':''}">
 $$('.opts').forEach(e=>e.innerHTML=optHTML);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-golot]');if(!a)return;e.preventDefault();const go=()=>{const c=document.getElementById('hs-'+a.dataset.golot);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)}};if(location.hash!=='#homesites'){location.hash='#homesites';setTimeout(go,120)}else go()});
 
-const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>4,000 sq. ft.</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
+const lotSpec=l=>`<div class="spec"><div><span>Private homesite</span><b>6,000 sq. ft. (+/-)</b></div><div><span>Homesite Lease</span><b>$1,500 / mo</b></div><div><span>Includes</span><b><a href="#amenities" style="color:var(--orange)">All amenities</a></b></div><div><span>Status</span><b>${esc(l.status)}</b></div></div>`;
 const lotCard=(l,id)=>`<div class="card lot"${id?` id="hs-${l.n}"`:''}><div class="ph${HOMES[l.n]?' hasimg':''}"${HOMES[l.n]?` style="background-image:url(${HOMES[l.n].img})"`:''}><span class="pill${l.status==='Leased'?' leased':''}">${esc(l.status)}</span><span style="font-size:13px;opacity:.85;margin-left:8px">${l.status==='Leased'?'Welcome home!':HOMES[l.n]?'Home included':'Photo coming soon'}</span><b>${l.n}</b></div><div class="body">
   <h3 style="margin-bottom:2px">Homesite ${l.n}</h3>${lotSpec(l)}${homeBox(l.n)}
   <div class="row">${l.status==='Leased'?`<a class="btn" href="#tour">Ask About Similar Homes</a>`:`<a class="btn" href="#tour" data-lot="${l.n}">Tour This Homesite</a>`}<a class="btn ghost" href="#map" style="color:var(--green)">Site Map</a></div></div></div>`;
@@ -959,7 +968,7 @@ $('[data-tree]').innerHTML=PAGES.map(p=>`<li><a href="#${p[0]}">${esc(p[1])}</a>
 
 const FAQ=[
  ["What is The Bluffs at New Era?","A boutique tiny-home community of 12 homesites inside a 140-acre private nature reserve, with half a mile of limestone bluff above the Tennessee River in Linden, Perry County, Tennessee."],
- ["How large are the homesites?","Every homesite is 4,000 sq. ft. of your own private space."],
+ ["How large are the homesites?","Every homesite is about 6,000 sq. ft. (+/-) of your own private space."],
  ["What are the three paths to residency?","1) Homesite Lease, $1,500 monthly payment: bring your own approved tiny home. 2) Home & Homesite Lease, $2,000: lease a tiny home provided by the Bluffs with your homesite. 3) Lease-to-Own, $2,535.79 with $16,250 down (example based on a $65,000 home): finance your tiny home over 5 years while leasing your homesite. Utilities and community amenities are included in all three."],
  ["How does Lease-to-Own work?","The tiny home's purchase price is $65,000. You put 25% down ($16,250) and finance $48,750 at 10% annual interest over 60 months, which is $1,035.79 a month (fixed), plus the $1,500 homesite lease. The home is yours after the purchase terms are completed. Homesites are leased, not sold."],
  ["Can I bring my own tiny home?","Yes. That's the Homesite Lease, for any approved tiny home. If you'd rather not bring one, the Home & Homesite Lease includes a tiny home provided by the Bluffs."],
@@ -1051,7 +1060,7 @@ const panelIntro=()=>{panel.innerHTML=`<h3>Welcome to The Bluffs</h3><p>140 acre
 function sel(el){$$('.sel',full).forEach(e=>e.classList.remove('sel'));el&&el.classList.add('sel')}
 function showLot(n){const l=LOTS.find(x=>x.n==n);if(!l)return;sel($(`.lotshape[data-lot="${n}"]`,full));
  panel.innerHTML=`<span class="pill">${esc(l.status)}</span><h3 style="margin-top:10px">Homesite ${l.n}</h3><div class="photo" style="margin:6px 0 12px">${HOMES[l.n]?`<img src="${HOMES[l.n].img}" alt="Home on Homesite ${l.n}" data-lb="${HOMES[l.n].lb}">`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Current photo of Homesite ${l.n} coming soon</div>`}</div>${lotSpec(l)}${homeBox(l.n)}<p style="font-size:15px">Includes everything in One Life. One Bill.</p><div class="row"><a class="btn or" href="#tour">Tour Homesite ${l.n}</a><a class="btn ghost" href="#amenities" style="color:var(--green)">What's Included</a></div>`}
-function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
+function showPoi(id){const p=POIS.find(x=>x.id==id);sel($(`.hot[data-poi="${id}"]`,full));panel.innerHTML=`<div class="kicker">Place on the property</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><div class="photo">${p.vid?`<video class="pvid" src="${p.vid}" poster="${p.vposter}" controls autoplay muted loop playsinline preload="metadata"></video><p>${esc(p.vcap)}</p>`:p.img?`<img src="${p.img}" alt="${esc(p.cap)}" data-lbsrc="${p.img}" data-cap="${esc(p.cap)}"><p>${esc(p.cap)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(p.name)} goes here</div>`}</div>`}
 function showTrail(n){const t=TRAILS.find(x=>x.num==n);sel($(`.trail[data-trail="${n}"]`,full));panel.innerHTML=`<div class="kicker">Trail · ${t.dist}</div><h3><i class="tsw" style="border-color:${t.c}"></i>${esc(t.name)}</h3><p><b>Distance:</b> ${t.dist}</p><p>${esc(t.info)}</p><div class="photo">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" data-lbsrc="${t.img}" data-cap="${esc(t.name)}"><p>${esc(t.name)}</p>`:`<div class="ph" style="background:linear-gradient(150deg,#6d7b55,#2f3b30)">Photo of ${esc(t.name)} coming soon</div>`}</div>`}
 {const fs=$('#mapfs'),fv=$('.fsview',fs),fi=$('.fsinner',fs);let z=1,clone=null;
  const fit=()=>{const r=fv.getBoundingClientRect(),ar=1007/1562;return Math.min(r.width,r.height/ar)};
@@ -1109,9 +1118,9 @@ dr.addEventListener('click',e=>{if(e.target.closest('a'))dr.classList.remove('op
 $('#tourform').addEventListener('submit',e=>{e.preventDefault();const n=$('#tn').value.trim(),m=$('#te').value.trim(),ph=$('#tp').value.trim(),ok=$('#tourok');ok.style.display='block';
  if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.style.background='#f6dccf';ok.textContent='Please add your name and a valid email.';return}
  const opt=($('input[name=opt]:checked')||{}).value||'',dt=($('input[name=mv]:checked')||{}).value||'Not sure yet';
- const body=`Name: ${n}\nEmail: ${m}\nPhone: ${ph}\nInterested in: ${opt}\nMove-in timing: ${dt}`;
+ const msg=$('#tmsg').value.trim();const body=`Name: ${n}\nEmail: ${m}\nPhone: ${ph}\nInterested in: ${opt}\nMove-in timing: ${dt}`+(msg?`\n\nQuestions or comments:\n${msg}`:'');
  const mail='mailto:Info@bluffsnewera.com?subject='+encodeURIComponent('Tour request: '+n)+'&body='+encodeURIComponent(body);
- const sms='sms:8473409400?&body='+encodeURIComponent('Tour request from '+n+' ('+opt+', move-in '+dt+'). '+m+' '+ph);
+ const sms='sms:8473409400?&body='+encodeURIComponent('Tour request from '+n+' ('+opt+', move-in '+dt+'). '+m+' '+ph+(msg?'. '+msg:''));
  ok.style.background='';ok.innerHTML='Thank you, '+esc(n)+'! Your email app should open with your request to Info@bluffsnewera.com: just press Send. You can also <a href="'+sms+'" style="font-weight:700">text it to Jakes at 847-340-9400</a>.';
  location.href=mail;});
 
@@ -1167,7 +1176,8 @@ if(HV){HV.addEventListener('playing',()=>requestAnimationFrame(placeHL),{once:tr
 addEventListener('hashchange',()=>$('#lb').classList.remove('on'));
 {const mm=$('#mathmodal'),mb=$('.mbody',mm),mt=$('h3',mm);
  const close=()=>{mm.classList.remove('on');document.body.style.overflow=''};
- document.addEventListener('click',e=>{const sl=e.target.closest('[data-soon]');if(sl){$('.mkick',mm).textContent='Photos';mt.textContent=sl.dataset.soon;mb.innerHTML=`<p style="font-size:17px;margin:0 0 18px">Photos of the ${esc(sl.dataset.soon.toLowerCase())} are coming soon.</p>`;mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+ document.addEventListener('click',e=>{const ob=e.target.closest('[data-olobpop]');if(ob){$('.mkick',mm).textContent='Included in every option';mt.textContent='One Life. One Bill.';mb.innerHTML=`<p style="margin:0 0 6px">Everything below is included in your monthly lease. No separate utility bills or accounts to set up.</p><h5 style="margin-top:16px">Utilities &amp; services</h5><ul class="ticks">${ticks(SERVICES)}</ul><h5 style="margin-top:18px">Amenities</h5><ul class="ticks cols2">${ticks(AMENITIES)}</ul><p style="margin:16px 0 18px"><a href="#amenities" style="color:var(--orange);font-weight:700">See the full One Life. One Bill. page →</a></p>`;mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
+  const sl=e.target.closest('[data-soon]');if(sl){$('.mkick',mm).textContent='Photos';mt.textContent=sl.dataset.soon;mb.innerHTML=`<p style="font-size:17px;margin:0 0 18px">Photos of the ${esc(sl.dataset.soon.toLowerCase())} are coming soon.</p>`;mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
   const b=e.target.closest('.mathbtn');if(b)$('.mkick',mm).textContent='Rent vs. Lease-to-Own';if(b){const n=Object.keys(HOMES).find(k=>HOMES[k].lb===b.dataset.math),h=HOMES[n];mt.textContent=`Homesite ${n}: ${h.title}`;mb.innerHTML=mathHTML(h);mm.classList.add('on');document.body.style.overflow='hidden';$('.mx',mm).focus();return}
   if(e.target===mm||e.target.closest('#mathmodal .mx'))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('on'))close()});
